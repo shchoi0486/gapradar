@@ -2,7 +2,7 @@
 
 Play 스토어 공개 리뷰(1~5점)를 **별점별로** 분석해 1인 개발자가 진입할 수 있는 틈새 앱 기회와, 경쟁 앱에서 **따라할 강점 · 3★가 말하는 장단점 · 1~2★ 개선 기회**를 한 화면에서 보여주는 실무형 웹 서비스입니다. 서버·DB·API 키 비용 0원(정적 사이트 + GitHub Actions 배치)으로 동작합니다.
 
-- 라이브: https://gapradar.pages.dev
+- 라이브: https://gapradar-1nk.pages.dev
 - 저장소: https://github.com/shchoi0486/gapradar
 - 브랜드명은 `assets/i18n.js` 상단의 `GAPRADAR_CONFIG.APP_NAME` 한 곳에서 바꾸면 됩니다 (`index.html`의 `<span id="brandName">`은 JS가 덮어씀).
 
