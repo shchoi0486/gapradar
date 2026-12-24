@@ -1,0 +1,58 @@
+name: Weekly review collection
+
+# 매주 월요일 09:00 KST (일요일 24:00 UTC) 자동 수집 · 수동 실행 가능
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gapradar-weekly-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Configure git identity
+        run: |
+          git config user.name "gapradar-bot"
+          git config user.email "seriessnap.co@gmail.com"
+
+      - name: Collect reviews (1.0–1.5s pace + 429 exponential backoff) and rebuild data
+        env:
+          GAPRADAR_RESEARCH_DIR: ${{ runner.temp }}/gapradar-research
+        run: python scripts/weekly-update.py --commit --branch "${GITHUB_REF_NAME}"
+
+      - name: Job summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          p = "data/meta.json"
+          if os.path.exists(p):
+              m = json.load(open(p, encoding="utf-8"))
+              t = m["totals"]
+              print("## GapRadar weekly collection")
+              print(f"- generated: {m['generatedAt']}")
+              print(f"- apps: {t['apps']} · reviews: {t['reviews']} (1~2★ {t['low']} / 3★ {t['mid']} / 4~5★ {t['high']})")
+          else:
+              print("data/meta.json not found")
+          PY
