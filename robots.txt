@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gapradar.pages.dev/sitemap.xml

@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-12-25T01:40:00+09:00",
+  "method": "google-play-scraper 1.4.0 (search/app/reviews) + Google suggest; 90 keywords(ko/en), 1,881 unique apps -> 212 details -> 123 candidates -> 73 addressable -> 6,908 low-star reviews(1-2★)",
+  "top5": [
+    {
+      "rank": 1,
+      "theme": "광고 없는 미션 알람 (한국)",
+      "app": "알람몬",
+      "appId": "com.malangstudio.alarmmon",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.malangstudio.alarmmon",
+      "installs": 10000000, "score": 3.66, "ratings": 189432, "reviews": 45085,
+      "lowStarShare": 0.307, "lowStarCount": 58142, "lastUpdated": "2026-12-11",
+      "collectedLowReviews": 150, "fresh2026": 0.90,
+      "topComplaints": [
+        {"label": "광고 과다", "count": 130, "share": 0.867},
+        {"label": "기능 제거·부재(알람 종료 불가)", "count": 16, "share": 0.107},
+        {"label": "UI·사용성 불편", "count": 16, "share": 0.107}
+      ],
+      "demandSignals": ["광고 없는 알람 어플", "알람 앱 추천 디시", "alarm app without ads", "free alarm clock app without ads"],
+      "feasible": "Yes (SCHEDULE_EXACT_ALARM / USE_FULL_SCREEN_INTENT allowed for alarm apps)",
+      "positioning": "광고 0 미션 알람, 광고제거 1회 결제 ₩3,900"
+    },
+    {
+      "rank": 2,
+      "theme": "광고·구독 없는 오프라인 수면 사운드 (글로벌)",
+      "app": "White Noise Generator",
+      "appId": "net.relaxio.relaxio",
+      "storeUrl": "https://play.google.com/store/apps/details?id=net.relaxio.relaxio",
+      "installs": 1000000, "score": 3.03, "ratings": 65684, "reviews": 8811,
+      "lowStarShare": 0.479, "lowStarCount": 31448, "lastUpdated": "2026-03-26",
+      "collectedLowReviews": 150, "fresh2026": 0.50,
+      "topComplaints": [
+        {"label": "광고 과다", "count": 97, "share": 0.647},
+        {"label": "기능 제거·부재/불가", "count": 49, "share": 0.327},
+        {"label": "구독·유료화 강제", "count": 40, "share": 0.267}
+      ],
+      "companionKr": {"app": "Renight(나이틀리)", "appId": "com.munice.miraclenight_android", "score": 3.44, "installs": 100000, "ratings": 1590, "lowStarShare": 0.342, "topComplaint": "구독·유료화 강제 37.3%"},
+      "demandSignals": ["white noise app no ads", "white noise app no commercials", "offline white noise app android", "화이트 노이즈 앱"],
+      "feasible": "Yes (foreground service type mediaPlayback)",
+      "positioning": "No ads. No subscription. Works offline. 1회 결제 $4.99"
+    },
+    {
+      "rank": 3,
+      "theme": "구독 없는 가족 공유 육아 기록 (글로벌)",
+      "app": "Nara Baby & Pregnancy Tracker",
+      "appId": "com.naraorganics.nara",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.naraorganics.nara",
+      "installs": 100000, "score": 2.97, "ratings": 7419, "reviews": 1880,
+      "lowStarShare": 0.496, "lowStarCount": 3675, "lastUpdated": "2026-12-04",
+      "collectedLowReviews": 150, "fresh2026": 0.92,
+      "topComplaints": [
+        {"label": "구독·유료화 강제", "count": 99, "share": 0.660},
+        {"label": "기능 제거·부재/불가", "count": 34, "share": 0.227},
+        {"label": "결제·가격 불만", "count": 25, "share": 0.167}
+      ],
+      "companion": {"app": "Baby Tracker App | Glow", "appId": "com.glow.android.baby", "score": 3.91, "installs": 1000000, "ratings": 14721, "lowStarShare": 0.242},
+      "demandSignals": ["baby tracker app free no subscription", "free baby tracking app no subscription", "pregnancy tracker app without subscription"],
+      "competitionNote": "2026-10 Nara 유료 전환 후 Gaia·Pebbi·Ours·Kuma Baby·Tiny Baby Tracker 등 무료 대체 앱 다수 등장(iPhone/웹 우선) → Android·오프라인 빈틈",
+      "feasible": "Yes (local-first + optional family sync)",
+      "positioning": "Android 네이티브·오프라인 우선·가족 2인 무료·Nara CSV 가져오기·평생 $14.99"
+    },
+    {
+      "rank": 4,
+      "theme": "백업·복원이 실제로 되는 일기·노트 (한국)",
+      "app": "해마 일기 (+ 플렉슬, 네이버 메모)",
+      "appId": "com.marchlab.haema",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.marchlab.haema",
+      "installs": 1000000, "score": 3.06, "ratings": 6401, "reviews": 4225,
+      "lowStarShare": 0.407, "lowStarCount": 2600, "lastUpdated": "2024-10-21",
+      "collectedLowReviews": 150, "fresh2026": 0.26,
+      "topComplaints": [
+        {"label": "데이터 손실·동기화/백업 오류", "count": 110, "share": 0.733},
+        {"label": "구독·유료화 강제", "count": 48, "share": 0.320},
+        {"label": "버그·튕김·느려짐", "count": 35, "share": 0.233}
+      ],
+      "companions": [
+        {"app": "플렉슬 노트 & PDF 뷰어", "appId": "com.flexcil.flexcilnote", "score": 3.84, "installs": 1000000, "ratings": 12523, "lowStarShare": 0.230, "dataComplaintShare": 0.360, "fresh2026": 0.94},
+        {"app": "네이버 메모", "appId": "com.nhn.android.navermemo", "score": 2.87, "installs": 5000000, "ratings": 23806, "lowStarShare": 0.474, "fresh2026": 0.19}
+      ],
+      "demandSignals": ["일기 앱 추천", "무료 일기 앱 추천", "아이폰 일기 앱 백업", "메모 앱 삭제 복구"],
+      "feasible": "Yes (SAF export, encrypted zip, Drive drive.file scope, restore test)",
+      "positioning": "매일 자동백업 + 복원 테스트 + PDF/마크다운 내보내기 + 구독 없음(1회 결제 ₩4,900)"
+    },
+    {
+      "rank": 5,
+      "theme": "구독 함정 없는 문서 스캐너 (글로벌+한국)",
+      "app": "PDF 스캐너 - 문서스캔, 스캐너 어플, PDF 스캔",
+      "appId": "pdfscanner.scan.pdf.scanner.free",
+      "storeUrl": "https://play.google.com/store/apps/details?id=pdfscanner.scan.pdf.scanner.free",
+      "installs": 50000000, "score": 3.13, "ratings": 492439, "reviews": 474,
+      "lowStarShare": 0.447, "lowStarCount": 220024, "lastUpdated": "2026-11-30",
+      "collectedLowReviews": 100, "fresh2026": 0.40,
+      "topComplaints": [
+        {"label": "고객지원·환불 무응답", "count": 34, "share": 0.340},
+        {"label": "구독·유료화 강제", "count": 28, "share": 0.280},
+        {"label": "광고 과다", "count": 26, "share": 0.260}
+      ],
+      "companion": {"app": "모바일 스캐너 - PDF파일로 스캔하기", "appId": "com.glority.everlens", "score": 3.92, "installs": 10000000, "ratings": 111591, "lowStarShare": 0.258, "refundComplaintShare": 0.567},
+      "demandSignals": ["pdf scanner app no subscription", "free pdf scanner app no subscription", "무료 pdf 스캔 앱", "무료 문서 스캔 앱 추천"],
+      "competitionNote": "Google Drive 내장 스캔 무료, OSS 스캐너 다수(FairScan, OSS Document Scanner, OpenScan, Bazlo Scan) → 품질·속도·PDF 도구·무계정·오프라인으로 차별화",
+      "feasible": "Yes (ML Kit Document Scanner API + OCR, on-device, free)",
+      "positioning": "No subscription. No watermark. No account. Offline. 무료 스캔·OCR, PDF 도구 1회 결제 ₩4,900"
+    }
+  ]
+}
