@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GapRadar 데이터 번들 빌더.
+"""AppRadar 데이터 번들 빌더.
 입력: work/app-gap-research/ 의 실측 수집 파일(selected_apps, raw_reviews, raw_reviews_high, raw_suggest*, opportunities_top5)
 출력: work/gapradar/data/{apps.json, meta.json, reviews/<appId>.json}
 사용: python3 build_data.py [--research DIR] [--out DIR]

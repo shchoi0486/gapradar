@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GapRadar 분석 코어 — 리뷰 태그 분류(수익화/운영 vs 제품 본질 · 긍정/부정)와 앱별 집계.
+"""AppRadar 분석 코어 — 리뷰 태그 분류(수익화/운영 vs 제품 본질 · 긍정/부정)와 앱별 집계.
 표준 라이브러리만 사용한다. build_data.py / weekly-update.py 가 import 한다.
 """
 import re, math

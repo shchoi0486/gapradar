@@ -1,20 +1,43 @@
-/* GapRadar — config & i18n (ko/en/ja). Brand name / email / links are constants here. */
-window.GAPRADAR_CONFIG = {
-  APP_NAME: "GapRadar",
+/* AppRadar — config & i18n (ko/en/ja). Brand name / email / links are constants here. */
+window.APPRADAR_CONFIG = {
+  APP_NAME: "AppRadar",
   COMPANY: "SeriesSnap",
   EMAIL: "seriessnap.co@gmail.com",
   PACKLOOP_URL: "https://packloop.seriescalc.com",
   DATA_BASE: "data/",
-  STORAGE_BOOKMARKS: "gapradar.bookmarks.v1",
-  STORAGE_COMPARE: "gapradar.compare.v1",
-  STORAGE_LANG: "gapradar.lang.v1",
-  STORAGE_THEME: "gapradar.theme.v1"
+  STORAGE_BOOKMARKS: "appradar.bookmarks.v1",
+  STORAGE_COMPARE: "appradar.compare.v1",
+  STORAGE_LANG: "appradar.lang.v1",
+  STORAGE_THEME: "appradar.theme.v1"
 };
 
-window.GAPRADAR_I18N = {
+window.APPRADAR_I18N = {
   ko: {
-    meta: { title: "GapRadar — Play 스토어 리뷰 틈새 레이더", tagline: "Play 리뷰 틈새 레이더" },
-    nav: { explorer: "기회 탐색", trends: "트렌드·히트맵", weekly: "위클리 리포트", pro: "PRO" },
+    meta: { title: "AppRadar — Play 스토어 리뷰 틈새 레이더", tagline: "Play 리뷰 틈새 레이더" },
+    nav: { explore: "탐색", trends: "트렌드", saved: "저장", report: "리포트", home: "홈" },
+    app: {
+      chipsAll: "전체", chipsLens: "제품 본질만", chipsLow50: "1~2★ 50%+", chipsHot: "인기 기회",
+      filter: "필터", filterTitle: "필터", count: "{n}개 앱", nApps: "{n}개 앱 보기", clear: "초기화", noResults: "조건에 맞는 앱이 없습니다",
+      quickReset: "필터 초기화", quickHint: "필터 적용됨"
+    },
+    sheet: {
+      category: "카테고리", language: "언어", installs: "최소 설치", rating: "평점 구간", productPain: "제품 불만 유형",
+      monoPain: "수익화 불만", sort: "정렬", savedOnly: "★ 북마크한 앱만", reset: "초기화", apply: "적용", title: "필터"
+    },
+    detail: { back: "뒤로", exportApp: "앱 리포트", exportAppMd: "이 앱 리포트 내보내기" },
+    saved: {
+      title: "저장", tabBookmarks: "북마크", tabCompare: "비교",
+      bookmarksEmpty: "아직 저장한 앱이 없습니다. 앱 상세 화면에서 저장을 누르면 여기에 모입니다.",
+      goExplore: "앱 탐색하기", notePlaceholder: "이 앱에 대한 메모 (예: 1차 후보, 다음 주 확인)", note: "메모", open: "상세 보기", remove: "삭제", export: "북마크 JSON 내보내기",
+      compareEmpty: "비교할 앱을 2개 이상 담아 보세요. 앱 상세 화면에서 비교 추가를 누르면 최대 4개까지 나란히 비교합니다.",
+      compareFull: "비교함은 최대 4개까지입니다", compareRemove: "빼기", compareAdded: "비교함에 담았습니다", compareRemoved: "비교함에서 뺐습니다",
+      bookmarksSaved: "북마크에 저장했습니다", bookmarksRemoved: "북마크에서 삭제했습니다"
+    },
+    report: {
+      title: "리포트", exportTitle: "내보내기", exportSub: "현재 탐색 필터 {n}개 앱 기준 — CSV·JSON·Markdown으로 저장합니다.",
+      exportSubAll: "전체 앱 기준 — CSV·JSON·Markdown으로 저장합니다.", exportCsv: "CSV", exportJson: "JSON", exportMd: "Markdown 리포트",
+      exportBookmarks: "북마크 JSON", weeklySub: "주간 요약", nextIssue: "다음 자동 수집", issue: "이슈"
+    },
     kpi: {
       apps: "진입 가능 앱", reviews: "분석 리뷰", low: "1~2★", mid: "3★", high: "4~5★", updated: "업데이트", method: "수집 간격 1.0~1.5초·429 백오프"
     },
@@ -22,7 +45,7 @@ window.GAPRADAR_I18N = {
       productCore: "제품 본질", monoOps: "수익화·운영", productCoreSub: "기능·디자인·안정성·백업",
       monoSub: "광고·구독·환불·계정",
       strength45: "4~5★ 따라할 강점", balanced3: "3★ 현실 장단점", pain12: "1~2★ 개선 기회", reviewsAll: "전체 리뷰",
-      overview: "개요", strengths: "따라할 강점", balanced: "3★ 장단점", pain: "1~2★ 개선 기회", reviews: "전체 리뷰",
+      overview: "개요", strengths: "4~5★ 강점", balanced: "3★ 장단점", pain: "1~2★ 개선 기회", reviews: "전체 리뷰",
       lowShare: "1~2★ 비중", installs: "설치", rating: "평점", ratings: "평점 수", updated: "최근 업데이트",
       openPlay: "Google Play ↗", save: "북마크", saved: "북마크됨", compareAdd: "비교함 추가", compareIn: "비교함에 있음",
       close: "닫기", top5: "TOP", none: "—", all: "전체", yes: "가능", caution: "주의", no: "제한",
@@ -71,7 +94,7 @@ window.GAPRADAR_I18N = {
       posTags: "4~5★ 강점 태그", negTags: "1~2★ 불만 태그", midTags: "3★ 아쉬움 태그", tagCol: "태그", highCol: "4~5★", midCol: "3★", lowCol: "1~2★", coverCol: "앱"
     },
     weekly: {
-      title: "Weekly Gap Report", sub: "매주 월요일 자동 수집되는 주간 틈새 리포트 (서버비 0원 GitHub Actions 파이프라인)",
+      title: "AppRadar 주간 리포트", sub: "매주 월요일 자동 수집되는 주간 틈새 리포트 (서버비 0원 GitHub Actions 파이프라인)",
       issue: "이슈", preview: "무료 미리보기", pro: "PRO",
       heroTitle: "이번 주, 기능·디자인으로 이길 수 있는 틈새 Top", heroSub: "광고·구독 불만을 걷어내고 제품 본질 결함과 4~5★ 강점만으로 다시 계산한 주간 기회 목록입니다.",
       topOpportunities: "제품 기준 기회 Top 5", topOpportunitiesSub: "제품 기회 점수 = log₁₀(평점 수) × (1 − 평점/5) × 1~2★ 비중 × 제품 불만 집중도 × 신선도",
@@ -169,14 +192,37 @@ window.GAPRADAR_I18N = {
   },
 
   en: {
-    meta: { title: "GapRadar — Play Store review niche radar", tagline: "Play review niche radar" },
-    nav: { explorer: "Explorer", trends: "Trends & Heatmap", weekly: "Weekly Report", pro: "PRO" },
+    meta: { title: "AppRadar — Play Store review niche radar", tagline: "Play review niche radar" },
+    nav: { explore: "Explore", trends: "Trends", saved: "Saved", report: "Report", home: "Home" },
+    app: {
+      chipsAll: "All", chipsLens: "Product core only", chipsLow50: "1–2★ 50%+", chipsHot: "Popular picks",
+      filter: "Filter", filterTitle: "Filter", count: "{n} apps", nApps: "Show {n} apps", clear: "Clear", noResults: "No app matches these filters",
+      quickReset: "Clear filters", quickHint: "Filters applied"
+    },
+    sheet: {
+      category: "Category", language: "Language", installs: "Min installs", rating: "Rating", productPain: "Product pain type",
+      monoPain: "Monetization pain", sort: "Sort", savedOnly: "★ Saved only", reset: "Reset", apply: "Apply", title: "Filter"
+    },
+    detail: { back: "Back", exportApp: "App report", exportAppMd: "Export this app report" },
+    saved: {
+      title: "Saved", tabBookmarks: "Bookmarks", tabCompare: "Compare",
+      bookmarksEmpty: "No saved apps yet. Tap Save on an app detail page to collect them here.",
+      goExplore: "Explore apps", notePlaceholder: "Note for this app (e.g. shortlist, revisit next week)", note: "Note", open: "Open", remove: "Remove", export: "Export bookmarks JSON",
+      compareEmpty: "Add two or more apps to compare. Tap Add to compare on a detail page — up to four side by side.",
+      compareFull: "Compare holds up to 4 apps", compareRemove: "Remove", compareAdded: "Added to compare", compareRemoved: "Removed from compare",
+      bookmarksSaved: "Saved to bookmarks", bookmarksRemoved: "Removed from bookmarks"
+    },
+    report: {
+      title: "Report", exportTitle: "Export", exportSub: "Based on the {n} apps matching your current explore filters — download CSV · JSON · Markdown.",
+      exportSubAll: "Based on all apps — download CSV · JSON · Markdown.", exportCsv: "CSV", exportJson: "JSON", exportMd: "Markdown report",
+      exportBookmarks: "Bookmarks JSON", weeklySub: "Weekly summary", nextIssue: "Next auto-collection", issue: "Issue"
+    },
     kpi: { apps: "Addressable apps", reviews: "Reviews analyzed", low: "1–2★", mid: "3★", high: "4–5★", updated: "Updated", method: "1.0–1.5s pacing · 429 backoff" },
     labels: {
       productCore: "Product core", monoOps: "Monetization & ops", productCoreSub: "Features · design · stability · backup",
       monoSub: "Ads · subscription · refund · account",
       strength45: "4–5★ strengths to copy", balanced3: "3★ real trade-offs", pain12: "1–2★ improvement openings", reviewsAll: "All reviews",
-      overview: "Overview", strengths: "Copy strengths", balanced: "3★ trade-offs", pain: "1–2★ pain", reviews: "All reviews",
+      overview: "Overview", strengths: "4–5★ strengths", balanced: "3★ trade-offs", pain: "1–2★ openings", reviews: "All reviews",
       lowShare: "1–2★ share", installs: "Installs", rating: "Rating", ratings: "Ratings", updated: "Last update",
       openPlay: "Google Play ↗", save: "Save", saved: "Saved", compareAdd: "Add to compare", compareIn: "In compare",
       close: "Close", top5: "TOP", none: "—", all: "All", yes: "Feasible", caution: "Caution", no: "Limited",
@@ -225,7 +271,7 @@ window.GAPRADAR_I18N = {
       posTags: "4–5★ strength tags", negTags: "1–2★ complaint tags", midTags: "3★ friction tags", tagCol: "Tag", highCol: "4–5★", midCol: "3★", lowCol: "1–2★", coverCol: "Apps"
     },
     weekly: {
-      title: "Weekly Gap Report", sub: "Auto-collected every Monday — zero-server GitHub Actions pipeline",
+      title: "AppRadar Weekly Report", sub: "Auto-collected every Monday — zero-server GitHub Actions pipeline",
       issue: "Issue", preview: "Free preview", pro: "PRO",
       heroTitle: "This week's niches winnable on features & design", heroSub: "Re-scored using only product-core defects and 4–5★ strengths, with ads and paywall noise removed.",
       topOpportunities: "Top 5 by product lens", topOpportunitiesSub: "Product score = log₁₀(ratings) × (1 − rating/5) × 1–2★ share × top product pain share × freshness",
@@ -323,14 +369,37 @@ window.GAPRADAR_I18N = {
   },
 
   ja: {
-    meta: { title: "GapRadar — Playストアのレビュー隙間レーダー", tagline: "Playレビュー隙間レーダー" },
-    nav: { explorer: "機会探索", trends: "トレンド・ヒートマップ", weekly: "ウィークリーレポート", pro: "PRO" },
+    meta: { title: "AppRadar — Playストアのレビュー隙間レーダー", tagline: "Playレビュー隙間レーダー" },
+    nav: { explore: "探索", trends: "トレンド", saved: "保存", report: "レポート", home: "ホーム" },
+    app: {
+      chipsAll: "すべて", chipsLens: "プロダクト本質だけ", chipsLow50: "1〜2★ 50%+", chipsHot: "人気の機会",
+      filter: "フィルター", filterTitle: "フィルター", count: "{n}件のアプリ", nApps: "{n}件のアプリを見る", clear: "クリア", noResults: "条件に合うアプリがありません",
+      quickReset: "フィルター解除", quickHint: "フィルター適用中"
+    },
+    sheet: {
+      category: "カテゴリ", language: "言語", installs: "最低インストール", rating: "評価帯", productPain: "プロダクト不満の種類",
+      monoPain: "収益化不満", sort: "並び替え", savedOnly: "★ 保存したアプリのみ", reset: "リセット", apply: "適用", title: "フィルター"
+    },
+    detail: { back: "戻る", exportApp: "アプリレポート", exportAppMd: "このアプリのレポートを書き出す" },
+    saved: {
+      title: "保存", tabBookmarks: "ブックマーク", tabCompare: "比較",
+      bookmarksEmpty: "まだ保存したアプリがありません。アプリ詳細画面で保存を押すとここに集まります。",
+      goExplore: "アプリを探索", notePlaceholder: "このアプリのメモ（例：一次候補、来週確認）", note: "メモ", open: "詳細を開く", remove: "削除", export: "ブックマークJSONを書き出す",
+      compareEmpty: "比較するアプリを2つ以上追加してください。詳細画面で比較追加を押すと最大4つまで並べて比較します。",
+      compareFull: "比較は最大4つまでです", compareRemove: "外す", compareAdded: "比較に追加しました", compareRemoved: "比較から外しました",
+      bookmarksSaved: "保存しました", bookmarksRemoved: "保存から削除しました"
+    },
+    report: {
+      title: "レポート", exportTitle: "書き出し", exportSub: "現在の探索フィルター {n}件のアプリ基準 — CSV・JSON・Markdownで保存します。",
+      exportSubAll: "全アプリ基準 — CSV・JSON・Markdownで保存します。", exportCsv: "CSV", exportJson: "JSON", exportMd: "Markdownレポート",
+      exportBookmarks: "ブックマークJSON", weeklySub: "週次サマリー", nextIssue: "次回自動収集", issue: "号"
+    },
     kpi: { apps: "参入可能アプリ", reviews: "分析レビュー", low: "1〜2★", mid: "3★", high: "4〜5★", updated: "更新", method: "取得間隔 1.0〜1.5秒・429バックオフ" },
     labels: {
       productCore: "プロダクト本質", monoOps: "収益化・運営", productCoreSub: "機能・デザイン・安定性・バックアップ",
       monoSub: "広告・サブスク・返金・アカウント",
       strength45: "4〜5★ 真似すべき強み", balanced3: "3★ 現実的な長所短所", pain12: "1〜2★ 改善機会", reviewsAll: "全レビュー",
-      overview: "概要", strengths: "真似すべき強み", balanced: "3★ 長所短所", pain: "1〜2★ 改善機会", reviews: "全レビュー",
+      overview: "概要", strengths: "4〜5★ 強み", balanced: "3★ 長所短所", pain: "1〜2★ 改善機会", reviews: "全レビュー",
       lowShare: "1〜2★ 比率", installs: "インストール", rating: "評価", ratings: "評価数", updated: "最終更新",
       openPlay: "Google Play ↗", save: "保存", saved: "保存済み", compareAdd: "比較に追加", compareIn: "比較中",
       close: "閉じる", top5: "TOP", none: "—", all: "すべて", yes: "可能", caution: "注意", no: "制限",
@@ -379,7 +448,7 @@ window.GAPRADAR_I18N = {
       posTags: "4〜5★ 強みタグ", negTags: "1〜2★ 不満タグ", midTags: "3★ 不満タグ", tagCol: "タグ", highCol: "4〜5★", midCol: "3★", lowCol: "1〜2★", coverCol: "アプリ"
     },
     weekly: {
-      title: "Weekly Gap Report", sub: "毎週月曜日に自動収集される週次隙間レポート（サーバー費0円のGitHub Actions）",
+      title: "AppRadar ウィークリーレポート", sub: "毎週月曜日に自動収集される週次隙間レポート（サーバー費0円のGitHub Actions）",
       issue: "号", preview: "無料プレビュー", pro: "PRO",
       heroTitle: "今週、機能・デザインで勝てる隙間 Top", heroSub: "広告・サブスク不満を除き、プロダクト本質の欠陥と4〜5★ の強みだけで再計算した週次機会リストです。",
       topOpportunities: "プロダクト基準の機会 Top 5", topOpportunitiesSub: "プロダクト機会スコア = log₁₀(評価数) × (1 − 評価/5) × 1〜2★比率 × プロダクト不満集中度 × 鮮度",

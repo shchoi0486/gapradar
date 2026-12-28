@@ -4,3 +4,5 @@ __pycache__/
 shots/
 *.pyc
 .DS_Store
+
+.wrangler/

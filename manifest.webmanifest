@@ -1,0 +1,17 @@
+{
+  "name": "AppRadar — Play 스토어 리뷰 틈새 레이더",
+  "short_name": "AppRadar",
+  "description": "Play 스토어 1~5점 리뷰 15,526건을 별점별로 분석해 기능·디자인 강점과 개선 기회를 찾아주는 1인 개발자용 틈새 발굴 레이더.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "ko",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

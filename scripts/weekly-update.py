@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GapRadar 주간 자동 수집 파이프라인 (서버비 0원 · GitHub Actions 전용).
+"""AppRadar 주간 자동 수집 파이프라인 (서버비 0원 · GitHub Actions 전용).
 
 동작
 1. 시드(scripts/seed_apps.json) 73개 앱의 상세 정보(평점·리뷰 수·히스토그램)를 새로 읽는다.
