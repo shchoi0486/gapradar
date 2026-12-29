@@ -48,6 +48,7 @@
     sheetBound: false,
     savedTab: "bookmarks",
     modal: null,
+    report: null,
     trendMode: "product",
     bookmarks: {},
     compare: [],
@@ -71,6 +72,10 @@
     back: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     close: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
     download: `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    doc: `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12.5h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+    print: `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 9V4.5h10V9M7 17H5.5A1.5 1.5 0 0 1 4 15.5v-4A1.5 1.5 0 0 1 5.5 10h13A1.5 1.5 0 0 1 20 11.5v4A1.5 1.5 0 0 1 18.5 17H17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>`,
+    share: `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 15.5V4m0 0L8.4 7.6M12 4l3.6 3.6M5.5 13.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    copy: `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.5 5.5H6.7A1.7 1.7 0 0 0 5 7.2v8.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`,
     compare: `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 7h13m0 0-3.2-3.2M17 7l-3.2 3.2M20 17H7m0 0 3.2-3.2M7 17l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     bookmark: (filled) => `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1V21l-6.5-4-6.5 4V4.5a1 1 0 0 1 1-1Z" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>`
   };
@@ -728,7 +733,7 @@
           <div class="d-actions">
             <button class="btn sm ${saved ? "primary" : ""}" type="button" data-action="toggleBookmark" data-id="${esc(app.id)}">${ICONS.bookmark(saved)} ${esc(saved ? Tt.labels.saved : Tt.labels.save)}</button>
             <button class="btn sm ${inCmp ? "primary" : ""}" type="button" data-action="toggleCompare" data-id="${esc(app.id)}">${ICONS.compare} ${esc(inCmp ? Tt.labels.compareIn : Tt.labels.compareAdd)}</button>
-            <button class="btn sm" type="button" data-action="exportAppMd" data-id="${esc(app.id)}">${ICONS.download} ${esc(t("detail.exportApp"))}</button>
+            <button class="btn sm" type="button" data-action="openReport" data-kind="app" data-id="${esc(app.id)}">${ICONS.doc} ${esc(t("detail.exportApp"))}</button>
             <a class="btn sm" href="${esc(app.url)}" target="_blank" rel="noopener">${esc(Tt.labels.openPlay)}</a>
           </div>
           <div class="d-tabs" id="detailTabs" role="tablist">${tabs.map(([id, label, n]) => `<button class="dtab ${d.tab === id ? "active" : ""}" type="button" role="tab" aria-selected="${d.tab === id ? "true" : "false"}" data-action="detailTab" data-tab="${id}">${esc(label)}${n ? `<span class="n">${n}</span>` : ""}</button>`).join("")}</div>
@@ -1116,11 +1121,12 @@
         <h1 class="view-title">${esc(Tt.report.title)}</h1>
         <div class="view-sub">${esc(Tt.report.sub || "")}</div>
         <div class="card-box export-card" style="margin-top:6px">
-          <div class="ec-h"><h3>${esc(Tt.report.exportTitle)}</h3><div class="sub">${esc(exportSub)}</div></div>
+          <div class="ec-h"><h3>${esc(Tt.report.exportTitle)}</h3><div class="sub">${esc(exportSub)}</div><div class="sub ec-note">${esc(Tt.rv.viewNote)}</div></div>
           <div class="export-btns">
+            <button class="btn sm primary" type="button" data-action="openReport" data-kind="weekly">${ICONS.doc} ${esc(Tt.rv.viewReport)}</button>
+            <button class="btn sm" type="button" data-action="exportMd">${esc(Tt.report.exportMd)}</button>
             <button class="btn sm" type="button" data-action="exportCsv">${esc(Tt.report.exportCsv)}</button>
             <button class="btn sm" type="button" data-action="exportJson">${esc(Tt.report.exportJson)}</button>
-            <button class="btn sm primary" type="button" data-action="exportMd">${esc(Tt.report.exportMd)}</button>
             <button class="btn sm" type="button" data-action="exportBookmarks">${esc(Tt.report.exportBookmarks)}</button>
           </div>
         </div>
@@ -1350,6 +1356,123 @@
     toast(t("export.jsonDone"));
   }
 
+  // ---------- report viewer: read the report on the phone, save as PDF ----------
+  function mdInline(s) {
+    let out = esc(s);
+    out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    out = out.replace(/(^|[\s(])_([^_]+)_/g, "$1<em>$2</em>");
+    out = out.replace(/(https?:\/\/[^\s<)]+)/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+    return out;
+  }
+  function mdToHtml(md) {
+    const lines = String(md == null ? "" : md).split("\n");
+    const out = [];
+    let inList = false;
+    const closeList = () => { if (inList) { out.push("</ul>"); inList = false; } };
+    const cells = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      if (/^\s*\|/.test(line) && i + 1 < lines.length && /^\s*\|[\s:|-]+\|?\s*$/.test(lines[i + 1])) {
+        closeList();
+        const head = cells(line); i += 2;
+        const body = [];
+        while (i < lines.length && /^\s*\|/.test(lines[i])) { body.push(cells(lines[i])); i++; }
+        out.push('<div class="rv-tw"><table class="rv-table"><thead><tr>' + head.map(h => `<th>${mdInline(h)}</th>`).join("") + '</tr></thead><tbody>' + body.map(r => "<tr>" + r.map(c => `<td>${mdInline(c)}</td>`).join("") + "</tr>").join("") + "</tbody></table></div>");
+        if (head.length > 4 && T().rv.swipe) out.push(`<div class="rv-swipe">${esc(T().rv.swipe)}</div>`);
+        continue;
+      }
+      if (/^\s*$/.test(line)) { closeList(); i++; continue; }
+      if (/^###\s+/.test(line)) { closeList(); out.push(`<h3>${mdInline(line.replace(/^###\s+/, ""))}</h3>`); i++; continue; }
+      if (/^##\s+/.test(line)) { closeList(); out.push(`<h2>${mdInline(line.replace(/^##\s+/, ""))}</h2>`); i++; continue; }
+      if (/^#\s+/.test(line)) { closeList(); out.push(`<h1>${mdInline(line.replace(/^#\s+/, ""))}</h1>`); i++; continue; }
+      if (/^\s*---+\s*$/.test(line)) { closeList(); out.push("<hr>"); i++; continue; }
+      if (/^\s*[-*]\s+/.test(line)) { if (!inList) { out.push("<ul>"); inList = true; } out.push(`<li>${mdInline(line.replace(/^\s*[-*]\s+/, ""))}</li>`); i++; continue; }
+      closeList();
+      out.push(`<p>${mdInline(line)}</p>`); i++;
+    }
+    closeList();
+    return out.join("");
+  }
+  function openReport(kind, appId) {
+    if (!state.meta) return;
+    const R = T().rv;
+    let md, title, filename;
+    if (kind === "app") {
+      const a = appById(appId); if (!a) return;
+      md = appMarkdown(a);
+      title = R.appTitle;
+      filename = `appradar-${a.id}-${state.meta.generatedDay}.md`;
+    } else {
+      md = markdownReport();
+      title = R.weeklyTitle;
+      filename = `appradar-weekly-${state.meta.generatedDay}.md`;
+    }
+    state.report = { kind, appId: appId || null, md, title, filename };
+    renderReportViewer();
+  }
+  function renderReportViewer() {
+    const root = $("#reportRoot"); const r = state.report; if (!root || !r) return;
+    const R = T().rv;
+    root.innerHTML = `
+      <div class="rv" role="dialog" aria-modal="true" aria-label="${esc(r.title)}">
+        <div class="rv-topbar">
+          <button class="icon-btn" type="button" data-action="closeReport" aria-label="${esc(R.close)}">${ICONS.back}</button>
+          <div class="dt-label">${esc(CFG.APP_NAME)} · ${esc(r.title)}</div>
+          <button class="icon-btn" type="button" data-action="printReport" aria-label="${esc(R.pdf)}">${ICONS.print}</button>
+        </div>
+        <div class="rv-actions">
+          <button class="btn sm primary" type="button" data-action="printReport">${ICONS.print} ${esc(R.pdf)}</button>
+          <button class="btn sm" type="button" data-action="shareReport">${ICONS.share} ${esc(R.share)}</button>
+          <button class="btn sm" type="button" data-action="copyReport">${ICONS.copy} ${esc(R.copy)}</button>
+        </div>
+        <div class="rv-hint">${esc(R.hint)}<button class="rv-mdlink" type="button" data-action="downloadReportMd">${esc(R.md)}</button></div>
+        <div class="rv-scroll" id="rvScroll"><div class="rv-body">${mdToHtml(r.md)}</div></div>
+      </div>`;
+    document.body.classList.add("rv-open");
+    const sc = $("#rvScroll"); if (sc) sc.scrollTop = 0;
+  }
+  function closeReport() {
+    state.report = null;
+    document.body.classList.remove("rv-open");
+    const root = $("#reportRoot"); if (root) root.innerHTML = "";
+  }
+  function printReport() {
+    const r = state.report; if (!r) return;
+    const prev = document.title;
+    document.title = `${CFG.APP_NAME} — ${r.title}`;
+    let restored = false;
+    const restore = () => { if (restored) return; restored = true; document.title = prev; window.removeEventListener("afterprint", restore); };
+    window.addEventListener("afterprint", restore);
+    try { window.print(); } catch (e) { restore(); toast(t("rv.printFail")); return; }
+    setTimeout(restore, 60000);
+  }
+  function fallbackCopy(text, done) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove();
+    if (ok) done(); else toast(t("rv.copyFail"));
+  }
+  function copyReport() {
+    const r = state.report; if (!r) return;
+    const done = () => toast(t("rv.copied"));
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(r.md).then(done).catch(() => fallbackCopy(r.md, done));
+    else fallbackCopy(r.md, done);
+  }
+  function shareReport() {
+    const r = state.report; if (!r) return;
+    if (navigator.share) navigator.share({ title: `${CFG.APP_NAME} — ${r.title}`, text: r.md }).catch(() => {});
+    else copyReport();
+  }
+  function downloadReportMd() {
+    const r = state.report; if (!r) return;
+    download(r.filename, r.md, "text/markdown;charset=utf-8");
+    toast(t("export.mdDone"));
+  }
+
   // ---------- events ----------
   function onActionClick(e) {
     const el = e.target.closest("[data-action]"); if (!el) return;
@@ -1389,6 +1512,12 @@
       case "exportCsv": exportCsv(); break;
       case "exportJson": exportJson(); break;
       case "exportMd": exportMd(); break;
+      case "openReport": openReport(el.dataset.kind || "weekly", el.dataset.id); break;
+      case "closeReport": closeReport(); break;
+      case "printReport": printReport(); break;
+      case "shareReport": shareReport(); break;
+      case "copyReport": copyReport(); break;
+      case "downloadReportMd": downloadReportMd(); break;
       case "exportAppMd": {
         const a = appById(el.dataset.id);
         if (a) { download(`appradar-${a.id}-${state.meta.generatedDay}.md`, appMarkdown(a), "text/markdown;charset=utf-8"); toast(t("export.mdDone")); }
@@ -1407,7 +1536,7 @@
   function bindEvents() {
     document.addEventListener("click", onActionClick);
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { if (state.sheetOpen) closeSheet(); else if (state.detail) closeDetail(); }
+      if (e.key === "Escape") { if (state.report) closeReport(); else if (state.sheetOpen) closeSheet(); else if (state.detail) closeDetail(); }
       if ((e.key === "Enter" || e.key === " ") && e.target && e.target.matches && e.target.matches(".app-row, .saved-top, .wk-item, .learn-item")) { e.preventDefault(); e.target.click(); }
     });
     window.addEventListener("popstate", applyRoute);

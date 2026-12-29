@@ -39,7 +39,7 @@ window.APPRADAR_I18N = {
       bookmarksSaved: "북마크에 저장했습니다", bookmarksRemoved: "북마크에서 삭제했습니다"
     },
     report: {
-      title: "리포트", sub: "이번 주 요약과 현재 목록을 CSV·JSON·Markdown 파일로 내려받습니다", exportTitle: "내보내기", exportSub: "현재 틈새기회 필터 {n}개 앱 기준 — CSV·JSON·Markdown으로 저장합니다.",
+      title: "리포트", sub: "주간 리포트를 화면에서 바로 읽고 PDF로 저장하거나, CSV·JSON·Markdown 파일로 내려받습니다", exportTitle: "내보내기", exportSub: "현재 틈새기회 필터 {n}개 앱 기준 — CSV·JSON·Markdown으로 저장합니다.",
       exportSubAll: "전체 앱 기준 — CSV·JSON·Markdown으로 저장합니다.", exportCsv: "CSV", exportJson: "JSON", exportMd: "Markdown 리포트",
       exportBookmarks: "북마크 JSON", weeklySub: "주간 요약", nextIssue: "다음 자동 수집", issue: "이슈"
     },
@@ -122,6 +122,14 @@ window.APPRADAR_I18N = {
     bookmarks: { title: "북마크한 기회", empty: "아직 북마크한 앱이 없습니다. 표의 ★를 눌러 관심 기회를 저장하세요.", note: "이 앱에 대한 메모 (예: 1차 후보, 다음 주 확인)", open: "상세 보기", remove: "삭제", saved: "북마크에 저장했습니다", removed: "북마크에서 삭제했습니다", export: "북마크 JSON 내보내기" },
     compare: { title: "기회 비교함", empty: "비교할 앱을 2개 이상 담아 보세요. 최대 4개까지 나란히 비교합니다.", add: "비교함에 추가", added: "비교함에 담았습니다", removed: "비교함에서 뺐습니다", full: "비교함은 최대 4개까지입니다", remove: "빼기", row: { title: "앱", score: "평점", installs: "설치", lowShare: "1~2★ 비중", productScore: "제품 기회 점수", productPain: "제품 불만 TOP", monoPain: "수익화·운영 불만", strength: "4~5★ 강점 TOP", midSignal: "3★ 아쉬움 TOP", positioning: "1인 개발 포지셔닝", open: "Google Play" } },
     export: { csvDone: "CSV 다운로드 완료", jsonDone: "JSON 다운로드 완료", mdDone: "Markdown 리포트 다운로드 완료", csvCols: { rank: "순위", role: "앱유형", appId: "패키지", title: "앱", developer: "개발사", locale: "언어", genre: "카테고리", score: "평점", ratings: "리뷰수", installs: "설치", lowShare: "1~2★비중", productScore: "제품기회점수", benchmarkScore: "인기앱점수", productPain: "제품불만", productShare: "제품불만비율", monoPain: "수익화불만", monoShare: "수익화불만비율", strength: "4~5★강점", midNeg: "3★아쉬움", nLow: "1~2★리뷰수", n3: "3★리뷰수", n45: "4~5★리뷰수", positioning: "포지셔닝", url: "Play URL" } },
+    rv: {
+      weeklyTitle: "주간 리포트", appTitle: "앱 리포트", close: "닫기",
+      viewReport: "리포트 보기", viewNote: "폰에서는 '리포트 보기'로 바로 읽고 PDF로 저장할 수 있습니다. CSV·JSON은 스프레드시트·개발용 데이터 파일입니다.",
+      pdf: "PDF로 저장", hint: "PDF로 저장을 누르면 인쇄 화면이 열립니다. 대상을 'PDF로 저장'으로 고르면 폰에 파일로 남습니다.",
+      share: "공유", copy: "텍스트 복사", md: "Markdown 파일",
+      copied: "리포트 텍스트를 복사했습니다", copyFail: "복사하지 못했습니다. 길게 눌러 선택해 복사해 주세요.", swipe: "← 표를 옆으로 밀면 모든 열이 보입니다",
+      printFail: "이 브라우저에서는 인쇄를 열 수 없습니다. 공유나 복사를 이용해 주세요."
+    },
     mics: { copied: "복사했습니다", filtering: "필터 적용됨", dataError: "데이터를 불러오지 못했습니다. 새로고침해 주세요." },
     footer: { company: "SeriesSnap", source: "데이터: Google Play 공개 리뷰·앱 정보·Google 자동완성 ({day} 실측) · 리뷰 원문은 수집 당시 그대로 표시", disclaimer: "별점·리뷰는 Google Play 공개 데이터이며, 포지셔닝 문구는 수집 데이터를 바탕으로 자동 생성한 제안입니다." },
     rankRule: {
@@ -249,7 +257,7 @@ window.APPRADAR_I18N = {
       bookmarksSaved: "Saved to bookmarks", bookmarksRemoved: "Removed from bookmarks"
     },
     report: {
-      title: "Reports", sub: "This week's summary plus your current list as CSV · JSON · Markdown", exportTitle: "Export", exportSub: "Based on the {n} Gap Picks apps matching your current filters — download CSV · JSON · Markdown.",
+      title: "Reports", sub: "Read the weekly report right here and save it as PDF, or download CSV · JSON · Markdown", exportTitle: "Export", exportSub: "Based on the {n} Gap Picks apps matching your current filters — download CSV · JSON · Markdown.",
       exportSubAll: "Based on all apps — download CSV · JSON · Markdown.", exportCsv: "CSV", exportJson: "JSON", exportMd: "Markdown report",
       exportBookmarks: "Bookmarks JSON", weeklySub: "Weekly summary", nextIssue: "Next auto-collection", issue: "Issue"
     },
@@ -330,6 +338,14 @@ window.APPRADAR_I18N = {
     bookmarks: { title: "Saved opportunities", empty: "No bookmarks yet. Press ★ in the table to save an opening.", note: "Note for this app (e.g. shortlist, revisit next week)", open: "Open details", remove: "Remove", saved: "Saved to bookmarks", removed: "Removed from bookmarks", export: "Export bookmarks JSON" },
     compare: { title: "Compare opportunities", empty: "Add at least two apps to compare. Compare up to four side by side.", add: "Add to compare", added: "Added to compare", removed: "Removed from compare", full: "Compare holds up to 4 apps", remove: "Remove", row: { title: "App", score: "Rating", installs: "Installs", lowShare: "1–2★ share", productScore: "Product score", productPain: "Top product pain", monoPain: "Monetization pain", strength: "Top 4–5★ strength", midSignal: "Top 3★ friction", positioning: "Solo-dev positioning", open: "Google Play" } },
     export: { csvDone: "CSV downloaded", jsonDone: "JSON downloaded", mdDone: "Markdown report downloaded", csvCols: { rank: "rank", role: "appRole", appId: "package", title: "app", developer: "developer", locale: "locale", genre: "genre", score: "rating", ratings: "reviews", installs: "installs", lowShare: "lowStarShare", productScore: "productScore", benchmarkScore: "benchmarkScore", productPain: "topProductPain", productShare: "productPainShare", monoPain: "topMonoPain", monoShare: "monoPainShare", strength: "topStrength45", midNeg: "top3starFriction", nLow: "reviews12", n3: "reviews3", n45: "reviews45", positioning: "positioning", url: "playUrl" } },
+    rv: {
+      weeklyTitle: "Weekly report", appTitle: "App report", close: "Close",
+      viewReport: "Read report", viewNote: "On your phone, open the report right here and save it as PDF. CSV and JSON are data files for spreadsheets and scripts.",
+      pdf: "Save as PDF", hint: "Save as PDF opens the print dialog. Pick 'Save as PDF' as the destination to keep a copy on your phone.",
+      share: "Share", copy: "Copy text", md: "Markdown file",
+      copied: "Report text copied", copyFail: "Couldn't copy. Long-press to select the text and copy it.", swipe: "← Swipe the table sideways to see every column",
+      printFail: "This browser can't open printing. Use Share or Copy instead."
+    },
     mics: { copied: "Copied", filtering: "Filters applied", dataError: "Failed to load data. Please refresh." },
     footer: { company: "SeriesSnap", source: "Data: public Google Play reviews, app info & Google Autocomplete (measured {day}) · review text shown as collected", disclaimer: "Ratings and reviews come from public Google Play data; positioning lines are auto-generated suggestions from the data." },
     rankRule: {
@@ -457,7 +473,7 @@ window.APPRADAR_I18N = {
       bookmarksSaved: "保存しました", bookmarksRemoved: "保存から削除しました"
     },
     report: {
-      title: "レポート", sub: "今週のまとめと現在のリストを CSV・JSON・Markdown で書き出します", exportTitle: "書き出し", exportSub: "現在のニッチ機会フィルター {n}件のアプリ基準 — CSV・JSON・Markdownで保存します。",
+      title: "レポート", sub: "週間レポートをその場で読んでPDF保存、または CSV・JSON・Markdown で書き出します", exportTitle: "書き出し", exportSub: "現在のニッチ機会フィルター {n}件のアプリ基準 — CSV・JSON・Markdownで保存します。",
       exportSubAll: "全アプリ基準 — CSV・JSON・Markdownで保存します。", exportCsv: "CSV", exportJson: "JSON", exportMd: "Markdownレポート",
       exportBookmarks: "ブックマークJSON", weeklySub: "週次サマリー", nextIssue: "次回自動収集", issue: "号"
     },
@@ -538,6 +554,14 @@ window.APPRADAR_I18N = {
     bookmarks: { title: "保存した機会", empty: "まだ保存したアプリがありません。表の★を押して気になる機会を保存してください。", note: "このアプリのメモ（例：一次候補、来週確認）", open: "詳細を開く", remove: "削除", saved: "保存しました", removed: "保存から削除しました", export: "保存JSONをエクスポート" },
     compare: { title: "機会比較", empty: "比較するアプリを2つ以上追加してください。最大4つまで並べて比較します。", add: "比較に追加", added: "比較に追加しました", removed: "比較から外しました", full: "比較は最大4つまでです", remove: "外す", row: { title: "アプリ", score: "評価", installs: "インストール", lowShare: "1〜2★ 比率", productScore: "プロダクト機会スコア", productPain: "プロダクト不満 TOP", monoPain: "収益化・運営の不満", strength: "4〜5★ 強み TOP", midSignal: "3★ 不満 TOP", positioning: "個人開発ポジショニング", open: "Google Play" } },
     export: { csvDone: "CSVをダウンロードしました", jsonDone: "JSONをダウンロードしました", mdDone: "Markdownレポートをダウンロードしました", csvCols: { rank: "順位", role: "アプリ類型", appId: "パッケージ", title: "アプリ", developer: "開発者", locale: "言語", genre: "カテゴリ", score: "評価", ratings: "評価数", installs: "インストール", lowShare: "1-2星比率", productScore: "プロダクト機会スコア", benchmarkScore: "人気アプリスコア", productPain: "プロダクト不満", productShare: "プロダクト不満比率", monoPain: "収益化不満", monoShare: "収益化不満比率", strength: "4-5星強み", midNeg: "3星不満", nLow: "1-2星レビュー数", n3: "3星レビュー数", n45: "4-5星レビュー数", positioning: "ポジショニング", url: "Play URL" } },
+    rv: {
+      weeklyTitle: "週間レポート", appTitle: "アプリレポート", close: "閉じる",
+      viewReport: "レポートを読む", viewNote: "スマホでは「レポートを読む」でそのまま読めて、PDFでも保存できます。CSV・JSONは表計算・開発向けのデータファイルです。",
+      pdf: "PDFで保存", hint: "PDFで保存を押すと印刷画面が開きます。保存先で「PDFに保存」を選ぶとスマホに保存できます。",
+      share: "共有", copy: "テキストをコピー", md: "Markdownファイル",
+      copied: "レポートのテキストをコピーしました", copyFail: "コピーできませんでした。長押しで選択してコピーしてください。", swipe: "← 表を横にスワイプするとすべての列が見えます",
+      printFail: "このブラウザでは印刷を開けません。共有かコピーをご利用ください。"
+    },
     mics: { copied: "コピーしました", filtering: "フィルタ適用", dataError: "データを読み込めませんでした。再読み込みしてください。" },
     footer: { company: "SeriesSnap", source: "データ：Google Play公開レビュー・アプリ情報・Googleサジェスト（{day} 実測） · レビュー本文は収集時のまま表示", disclaimer: "評価・レビューはGoogle Playの公開データであり、ポジショニング文はデータから自動生成した提案です。" },
     rankRule: {
