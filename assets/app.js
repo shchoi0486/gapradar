@@ -11,9 +11,23 @@
   const MONO_POS = ["m_ads_pos", "m_price_pos"];
   const PRODUCT_NEG_ALL = PRODUCT_NEG.concat(["c_other"]);
   const GENRE_ORDER = ["productivity", "health", "finance", "lifestyle", "family", "media", "daily", "other"];
+  // Rating buckets (Play store score). Multi-select: any subset, none = all ratings.
+  const SCORE_BUCKETS = [
+    { id: "42plus", min: 4.2, max: Infinity },
+    { id: "36to42", min: 3.6, max: 4.2 },
+    { id: "32to36", min: 3.2, max: 3.6 },
+    { id: "25to32", min: 2.5, max: 3.2 }
+  ];
+  function scoreInBuckets(ids, sc) {
+    if (sc == null) return false;
+    return (ids || []).some(id => {
+      const b = SCORE_BUCKETS.find(x => x.id === id);
+      return b ? (sc >= b.min && sc < b.max) : false;
+    });
+  }
 
   function defaultFilters() {
-    return { q: "", lang: "", genre: "", role: "", installs: 0, minReviews: 0, score: "", productPain: "", monoPain: "", onlyProduct: false, savedOnly: false, sort: "rank", sortDir: "desc" };
+    return { q: "", lang: "", genre: "", role: "", installs: 0, minReviews: 0, scores: [], productPain: "", monoPain: "", onlyProduct: false, savedOnly: false, sort: "rank", sortDir: "desc" };
   }
 
   const state = {
@@ -206,15 +220,8 @@
       if (f.genre && a.gg !== f.genre) return false;
       if (f.installs && (a.installs || 0) < f.installs) return false;
       if (f.minReviews && (a.ratings || 0) < f.minReviews) return false;
-      if (f.score) {
-        const sc = a.score;
-        if (f.score === "42plus" && !(sc != null && sc >= 4.2)) return false;
-        if (f.score === "36to42" && !(sc != null && sc >= 3.6 && sc < 4.2)) return false;
-        if (f.score === "32to36" && !(sc != null && sc >= 3.2 && sc < 3.6)) return false;
-        if (f.score === "25to32" && !(sc != null && sc >= 2.5 && sc < 3.2)) return false;
-        if (f.score === "low" && !(sc != null && sc < 3.2)) return false;
-        if (f.score === "mid" && !(sc != null && sc >= 3.2 && sc < 3.6)) return false;
-        if (f.score === "high" && !(sc != null && sc >= 3.6)) return false;
+      if (f.scores && f.scores.length) {
+        if (!scoreInBuckets(f.scores, a.score)) return false;
       }
       if (prodFilterSet) {
         const hit = (a.lowTags || []).some(([id]) => prodFilterSet.includes(id));
@@ -266,7 +273,7 @@
   }
   function sheetFilterCount() {
     const f = state.filters; let n = 0;
-    if (f.role) n++; if (f.lang) n++; if (f.genre) n++; if (f.installs) n++; if (f.minReviews) n++; if (f.score) n++;
+    if (f.role) n++; if (f.lang) n++; if (f.genre) n++; if (f.installs) n++; if (f.minReviews) n++; if (f.scores && f.scores.length) n++;
     if (f.productPain) n++; if (f.monoPain) n++; if (f.savedOnly) n++; if (f.sort !== "rank") n++;
     return n;
   }
@@ -290,7 +297,7 @@
   // ---------- Explore ----------
   function quickState() {
     const f = state.filters;
-    const base = !f.lang && !f.genre && !f.installs && !f.minReviews && !f.score && !f.productPain && !f.monoPain && !f.savedOnly && !f.q;
+    const base = !f.lang && !f.genre && !f.installs && !f.minReviews && !(f.scores && f.scores.length) && !f.productPain && !f.monoPain && !f.savedOnly && !f.q;
     if (f.onlyProduct) return "product";
     if (base && f.role === "gap" && f.sort === "opportunity") return "gap";
     if (base && f.role === "benchmark" && f.sort === "benchmark") return "benchmark";
@@ -437,6 +444,14 @@
   function sheetChipHtml(group, options, cur) {
     return options.map(o => `<button type="button" class="pick ${String(cur) === String(o.v) ? "on" : ""}" data-action="sheetChip" data-group="${group}" data-value="${esc(o.v)}">${esc(o.label)}</button>`).join("");
   }
+  // Rating buckets are multi-select: "전체 평점" (v: "") is on only when nothing else is picked.
+  function sheetScoreHtml(options, sel) {
+    const list = sel || [];
+    return options.map(o => {
+      const on = o.v === "" ? list.length === 0 : list.indexOf(o.v) !== -1;
+      return `<button type="button" class="pick ${on ? "on" : ""}" data-action="sheetChip" data-group="score" data-value="${esc(o.v)}" aria-pressed="${on ? "true" : "false"}">${esc(o.label)}</button>`;
+    }).join("");
+  }
   function renderSheet() {
     const root = $("#sheetRoot"); if (!root) return;
     const Tt = T(); const f = state.filters;
@@ -448,7 +463,7 @@
     const roles = [{ v: "", label: t("sheet.typeAll") }, { v: "gap", label: t("sheet.typeGap") }, { v: "benchmark", label: t("sheet.typeBenchmark") }];
     const installs = [{ v: 0, label: t("filters.any") }, { v: 100000, label: "100K+" }, { v: 1000000, label: "1M+" }, { v: 5000000, label: "5M+" }, { v: 10000000, label: "10M+" }, { v: 50000000, label: "50M+" }];
     const reviews = [{ v: 0, label: t("filters.any") }, { v: 10000, label: t("filters.rev1e4") }, { v: 50000, label: t("filters.rev5e4") }, { v: 100000, label: t("filters.rev1e5") }, { v: 500000, label: t("filters.rev5e5") }];
-    const scores = [{ v: "", label: t("filters.anyRating") }, { v: "42plus", label: t("filters.r42plus") }, { v: "36to42", label: t("filters.r36to42") }, { v: "32to36", label: t("filters.r32to36") }, { v: "25to32", label: t("filters.r25to32") }];
+    const scores = [{ v: "", label: t("filters.anyRating") }].concat(SCORE_BUCKETS.map(b => ({ v: b.id, label: t("filters.r" + b.id) })));
     const sorts = [["rank", "filters.sortRank"], ["benchmark", "filters.sortBenchmark"], ["opportunity", "filters.sortOpportunity"], ["reviews", "filters.sortReviews"], ["installs", "filters.sortInstalls"], ["scoreDesc", "filters.sortScoreDesc"], ["scoreAsc", "filters.sortScoreAsc"], ["strength", "filters.sortStrength"]];
     const sortChips = sorts.map(([v, k]) => ({ v, label: t(k) }));
     root.innerHTML = `<div class="sheet-wrap">
@@ -458,7 +473,7 @@
         <div class="sheet-head"><h2>${esc(Tt.sheet.title)}</h2><button class="icon-btn" type="button" data-action="closeSheet" aria-label="${esc(Tt.labels.close)}">${ICONS.close}</button></div>
         <div class="sheet-body">
           <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.appType)}</div><div class="chip-row">${sheetChipHtml("role", roles, f.role)}</div></div>
-          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.rating)}</div><div class="chip-row">${sheetChipHtml("score", scores, f.score)}</div></div>
+          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.rating)}<span class="fgroup-hint">${esc(Tt.sheet.multiHint)}</span></div><div class="chip-row">${sheetScoreHtml(scores, f.scores)}</div></div>
           <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.minReviews)}</div><div class="chip-row">${sheetChipHtml("minReviews", reviews, f.minReviews)}</div></div>
           <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.installs)}</div><div class="chip-row">${sheetChipHtml("installs", installs, f.installs)}</div></div>
           <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.sort)}</div><div class="chip-row">${sheetChipHtml("sort", sortChips, f.sort)}</div></div>
@@ -481,6 +496,12 @@
     const f = state.filters;
     $$("#sheetRoot .pick[data-group]").forEach(b => {
       const g = b.dataset.group; const v = b.dataset.value;
+      if (g === "score") {
+        const list = f.scores || [];
+        const on = v === "" ? list.length === 0 : list.indexOf(v) !== -1;
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+        return;
+      }
       const cur = (g === "installs" || g === "minReviews") ? String(f[g] || 0) : String(f[g] == null ? "" : f[g]);
       b.classList.toggle("on", cur === v);
     });
@@ -491,7 +512,15 @@
   }
   function sheetChip(group, value) {
     const f = state.filters;
-    if (group === "installs" || group === "minReviews") { const v = Number(value) || 0; f[group] = f[group] === v ? 0 : v; }
+    if (group === "score") {
+      const v = String(value == null ? "" : value);
+      if (!v) f.scores = [];
+      else {
+        const list = f.scores || (f.scores = []);
+        const i = list.indexOf(v);
+        if (i === -1) list.push(v); else list.splice(i, 1);
+      }
+    } else if (group === "installs" || group === "minReviews") { const v = Number(value) || 0; f[group] = f[group] === v ? 0 : v; }
     else if (group === "sort") { f.sort = value; f.sortDir = "desc"; }
     else if (group === "role") { f.role = f.role === value ? "" : value; if (f.role === "benchmark" && f.sort === "opportunity") f.sort = "benchmark"; }
     else { f[group] = String(f[group] || "") === value ? "" : value; }

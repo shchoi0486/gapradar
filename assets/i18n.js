@@ -23,7 +23,7 @@ window.APPRADAR_I18N = {
     sheet: {
       category: "카테고리", language: "언어", installs: "최소 설치", rating: "평점 구간", productPain: "제품 불만 유형",
       monoPain: "수익화 불만", sort: "정렬", savedOnly: "★ 북마크한 앱만", reset: "초기화", apply: "적용", title: "필터",
-      appType: "앱 유형", typeAll: "전체", typeGap: "틈새 기회 (불만)", typeBenchmark: "따라할 인기앱 (고평점)", minReviews: "최소 리뷰 수"
+      appType: "앱 유형", typeAll: "전체", typeGap: "틈새 기회 (불만)", typeBenchmark: "따라할 인기앱 (고평점)", minReviews: "최소 리뷰 수", multiHint: "여러 개 선택 가능"
     },
     detail: { back: "뒤로", exportApp: "앱 리포트", exportAppMd: "이 앱 리포트 내보내기" },
     saved: {
@@ -213,7 +213,7 @@ window.APPRADAR_I18N = {
     sheet: {
       category: "Category", language: "Language", installs: "Min installs", rating: "Rating", productPain: "Product pain type",
       monoPain: "Monetization pain", sort: "Sort", savedOnly: "★ Saved only", reset: "Reset", apply: "Apply", title: "Filter",
-      appType: "App type", typeAll: "All", typeGap: "Niche gap (complaints)", typeBenchmark: "Popular app to copy (high rating)", minReviews: "Min reviews"
+      appType: "App type", typeAll: "All", typeGap: "Niche gap (complaints)", typeBenchmark: "Popular app to copy (high rating)", minReviews: "Min reviews", multiHint: "Pick several"
     },
     detail: { back: "Back", exportApp: "App report", exportAppMd: "Export this app report" },
     saved: {
@@ -401,7 +401,7 @@ window.APPRADAR_I18N = {
     sheet: {
       category: "カテゴリ", language: "言語", installs: "最低インストール", rating: "評価帯", productPain: "プロダクト不満の種類",
       monoPain: "収益化不満", sort: "並び替え", savedOnly: "★ 保存したアプリのみ", reset: "リセット", apply: "適用", title: "フィルター",
-      appType: "アプリ類型", typeAll: "すべて", typeGap: "隙間の機会（不満）", typeBenchmark: "真似すべき人気アプリ（高評価）", minReviews: "最低レビュー数"
+      appType: "アプリ類型", typeAll: "すべて", typeGap: "隙間の機会（不満）", typeBenchmark: "真似すべき人気アプリ（高評価）", minReviews: "最低レビュー数", multiHint: "複数選択可"
     },
     detail: { back: "戻る", exportApp: "アプリレポート", exportAppMd: "このアプリのレポートを書き出す" },
     saved: {
