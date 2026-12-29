@@ -454,9 +454,9 @@ table.grid td.mono{font-variant-numeric:tabular-nums}
 .role-pill.gap{background:var(--coral-soft);color:var(--coral-ink)}
 .rank-n{font-size:10px;font-weight:700;opacity:.65;margin-left:4px}
 @media (max-width:420px){.app-meta{font-size:12px}}
-.popular-head{padding:6px 0 4px}
-.popular-head .view-sub{margin-bottom:4px}
-.view-popular .explore-top{margin-top:2px}
+.popular-head,.gap-head{padding:6px 0 4px}
+.popular-head .view-sub,.gap-head .view-sub{margin-bottom:4px}
+.view-popular .explore-top,.view-gap .explore-top{margin-top:2px}
 
 .app-name-row{overflow:hidden}
 .app-name{flex:1 1 auto;min-width:0}

@@ -14,8 +14,10 @@ window.APPRADAR_CONFIG = {
 window.APPRADAR_I18N = {
   ko: {
     meta: { title: "AppRadar — Play 스토어 리뷰 틈새 레이더", tagline: "Play 리뷰 틈새 레이더" },
-    nav: { explore: "탐색", popular: "인기앱", trends: "트렌드", saved: "저장", report: "리포트", home: "홈" },
-    popular: { title: "인기앱", sub: "평점·리뷰·설치 모두 높은 앱 {n}개를 따라할 강점과 함께 모았습니다." },
+    nav: { explore: "틈새기회", popular: "인기앱", trends: "트렌드", saved: "저장", report: "리포트", home: "홈" },
+    popular: { title: "인기앱", sub: "평점·리뷰·다운로드가 높아 그대로 따라할 만한 앱 {n}개" },
+    gap: { title: "틈새기회", sub: "불만이 쌓여 더 잘 만들어 들어갈 만한 앱 {n}개" },
+    quick: { recommend: "종합 추천", scoreDesc: "평점 높은순", reviews: "리뷰 많은순", installs: "다운로드 많은순", lowShare: "불만 높은순", productPain: "기능·UX 불만" },
     app: {
       chipsAll: "전체 랭킹", chipsGap: "🔥 틈새 기회", chipsBenchmark: "⭐ 따라할 인기앱", chipsLens: "제품 본질만", chipsTop: "리뷰·다운 TOP", chipsLow50: "1~2★ 50%+", chipsHot: "인기 기회",
       filter: "필터", filterTitle: "필터", count: "{n}개 앱", nApps: "{n}개 앱 보기", clear: "초기화", noResults: "조건에 맞는 앱이 없습니다",
@@ -29,7 +31,7 @@ window.APPRADAR_I18N = {
     },
     detail: { back: "뒤로", exportApp: "앱 리포트", exportAppMd: "이 앱 리포트 내보내기" },
     saved: {
-      title: "저장", tabBookmarks: "북마크", tabCompare: "비교",
+      title: "저장", sub: "관심 있는 앱을 북마크하고 메모를 남기며, 최대 4개까지 나란히 비교합니다", tabBookmarks: "북마크", tabCompare: "비교",
       bookmarksEmpty: "아직 저장한 앱이 없습니다. 앱 상세 화면에서 저장을 누르면 여기에 모입니다.",
       goExplore: "앱 탐색하기", notePlaceholder: "이 앱에 대한 메모 (예: 1차 후보, 다음 주 확인)", note: "메모", open: "상세 보기", remove: "삭제", export: "북마크 JSON 내보내기",
       compareEmpty: "비교할 앱을 2개 이상 담아 보세요. 앱 상세 화면에서 비교 추가를 누르면 최대 4개까지 나란히 비교합니다.",
@@ -37,7 +39,7 @@ window.APPRADAR_I18N = {
       bookmarksSaved: "북마크에 저장했습니다", bookmarksRemoved: "북마크에서 삭제했습니다"
     },
     report: {
-      title: "리포트", exportTitle: "내보내기", exportSub: "현재 탐색 필터 {n}개 앱 기준 — CSV·JSON·Markdown으로 저장합니다.",
+      title: "리포트", sub: "이번 주 요약과 현재 목록을 CSV·JSON·Markdown 파일로 내려받습니다", exportTitle: "내보내기", exportSub: "현재 틈새기회 필터 {n}개 앱 기준 — CSV·JSON·Markdown으로 저장합니다.",
       exportSubAll: "전체 앱 기준 — CSV·JSON·Markdown으로 저장합니다.", exportCsv: "CSV", exportJson: "JSON", exportMd: "Markdown 리포트",
       exportBookmarks: "북마크 JSON", weeklySub: "주간 요약", nextIssue: "다음 자동 수집", issue: "이슈"
     },
@@ -88,7 +90,7 @@ window.APPRADAR_I18N = {
       starBucketN: "수집 리뷰", top5Label: "기회 TOP", productRankTxt: "제품 기준", emptyOverview: "수집된 리뷰가 없습니다."
     },
     trends: {
-      title: "평가 트렌드 & 카테고리 히트맵", sub: "{apps}개 앱 · {reviews}건의 리뷰를 별점대·제품 본질/수익화·카테고리별로 교차 분석했습니다.",
+      title: "평가 트렌드 & 카테고리 히트맵", sub: "{apps}개 앱 · {reviews}건 리뷰에서 어떤 카테고리에 불만·칭찬이 몰리는지 한눈에 보는 히트맵",
       tagTable: "태그별 별점 분포", tagTableSub: "4~5★ 강점 / 3★ 균형 / 1~2★ 불만 — 앱 커버리지와 함께",
       heatTitle: "카테고리 히트맵", heatSub: "어느 카테고리에서 어떤 평가가 폭발하는지 — 셀을 누르면 해당 앱 목록으로 이동",
       heatModes: { product: "제품 결함 (1~2★)", strength: "따라할 강점 (4~5★)", mono: "수익화·운영 불만 (1~2★)", mid: "3★ 아쉬움" },
@@ -123,11 +125,27 @@ window.APPRADAR_I18N = {
     mics: { copied: "복사했습니다", filtering: "필터 적용됨", dataError: "데이터를 불러오지 못했습니다. 새로고침해 주세요." },
     footer: { company: "SeriesSnap", source: "데이터: Google Play 공개 리뷰·앱 정보·Google 자동완성 ({day} 실측) · 리뷰 원문은 수집 당시 그대로 표시", disclaimer: "별점·리뷰는 Google Play 공개 데이터이며, 포지셔닝 문구는 수집 데이터를 바탕으로 자동 생성한 제안입니다." },
     rankRule: {
-      default: "기본 통합 랭킹 = 틈새 기회 점수와 따라할 인기앱 점수를 역할별 1위=100점으로 환산해 합친 순위",
-      gap: "🔥 틈새 기회 랭킹 = log₁₀(평점 수) × (1 − 평점/5) × 1~2★ 비중 × 최상위 불만 집중도 × (0.5 + 0.5 × 2026 리뷰 비중)",
-      benchmark: "⭐ 따라할 인기앱 랭킹 = 평점 × log₁₀(리뷰 수) × log₁₀(설치 수) × 4~5★ 강점 집중도",
-      product: "제품 본질만 = 제품 불만 비중 30% 이상 앱만 남기고 제품 기회 점수로 재정렬",
-      top: "리뷰·다운 TOP = log₁₀(리뷰 수) × log₁₀(설치 수) 종합순"
+      popular: {
+        recommend: "평점·리뷰·다운로드·칭찬 비중을 함께 본 추천순",
+        scoreDesc: "Play 평점이 높은 앱부터",
+        reviews: "리뷰(평점) 수가 많은 앱부터",
+        installs: "다운로드(설치) 수가 많은 앱부터",
+        strength: "4~5★ 리뷰에서 대표 강점 비중이 큰 앱부터",
+        rank: "틈새기회·인기앱을 함께 매긴 통합 순위순",
+        default: "평점·리뷰·다운로드·칭찬 비중을 함께 본 추천순"
+      },
+      gap: {
+        recommend: "평점이 낮고 1~2★ 불만·리뷰·다운로드가 많을수록 위로 — 빈틈이 큰 순",
+        lowShare: "1~2★ 불만 비중이 높은 앱부터",
+        productPain: "광고·결제 불만 제외, 앱 기능·버그·사용성 불만 비중이 큰 순",
+        installs: "다운로드(설치) 수가 많은 앱부터",
+        reviews: "리뷰(평점) 수가 많은 앱부터",
+        scoreAsc: "Play 평점이 낮은 앱부터",
+        strength: "4~5★ 리뷰에서 대표 강점 비중이 큰 앱부터",
+        product: "광고·결제 불만을 걷어내고 기능·디자인·안정성 불만만 본 순",
+        rank: "틈새기회·인기앱을 함께 매긴 통합 순위순",
+        default: "평점이 낮고 1~2★ 불만·리뷰·다운로드가 많을수록 위로 — 빈틈이 큰 순"
+      }
     },
     positioning: {
       tpl: "4~5★가 칭찬한 강점 '{strength}' — 그대로 살리고, 1~2★·3★가 지적한 '{pain}' — 먼저 없앤 1인 개발 대안. {fix} {mono} 가격은 {price}.",
@@ -206,8 +224,10 @@ window.APPRADAR_I18N = {
 
   en: {
     meta: { title: "AppRadar — Play Store review niche radar", tagline: "Play review niche radar" },
-    nav: { explore: "Explore", popular: "Top Apps", trends: "Trends", saved: "Saved", report: "Report", home: "Home" },
-    popular: { title: "Top Apps", sub: "High-rated, heavily reviewed, widely installed apps ({n}) — with the strengths worth copying." },
+    nav: { explore: "Gap Picks", popular: "Top Apps", trends: "Trends", saved: "Saved", report: "Reports", home: "Home" },
+    popular: { title: "Top Apps", sub: "High-rated, heavily reviewed, widely downloaded apps worth copying ({n})" },
+    gap: { title: "Gap Picks", sub: "Apps where complaints pile up — a better build could win ({n})" },
+    quick: { recommend: "Recommended", scoreDesc: "Highest rating", reviews: "Most reviews", installs: "Most downloads", lowShare: "Most complaints", productPain: "Feature/UX issues" },
     app: {
       chipsAll: "Overall ranking", chipsGap: "🔥 Niche gaps", chipsBenchmark: "⭐ Popular apps to copy", chipsLens: "Product core only", chipsTop: "Reviews · Downloads TOP", chipsLow50: "1–2★ 50%+", chipsHot: "Popular picks",
       filter: "Filter", filterTitle: "Filter", count: "{n} apps", nApps: "Show {n} apps", clear: "Clear", noResults: "No app matches these filters",
@@ -221,7 +241,7 @@ window.APPRADAR_I18N = {
     },
     detail: { back: "Back", exportApp: "App report", exportAppMd: "Export this app report" },
     saved: {
-      title: "Saved", tabBookmarks: "Bookmarks", tabCompare: "Compare",
+      title: "Saved", sub: "Bookmark apps you like, leave notes, and compare up to four side by side", tabBookmarks: "Bookmarks", tabCompare: "Compare",
       bookmarksEmpty: "No saved apps yet. Tap Save on an app detail page to collect them here.",
       goExplore: "Explore apps", notePlaceholder: "Note for this app (e.g. shortlist, revisit next week)", note: "Note", open: "Open", remove: "Remove", export: "Export bookmarks JSON",
       compareEmpty: "Add two or more apps to compare. Tap Add to compare on a detail page — up to four side by side.",
@@ -229,7 +249,7 @@ window.APPRADAR_I18N = {
       bookmarksSaved: "Saved to bookmarks", bookmarksRemoved: "Removed from bookmarks"
     },
     report: {
-      title: "Report", exportTitle: "Export", exportSub: "Based on the {n} apps matching your current explore filters — download CSV · JSON · Markdown.",
+      title: "Reports", sub: "This week's summary plus your current list as CSV · JSON · Markdown", exportTitle: "Export", exportSub: "Based on the {n} Gap Picks apps matching your current filters — download CSV · JSON · Markdown.",
       exportSubAll: "Based on all apps — download CSV · JSON · Markdown.", exportCsv: "CSV", exportJson: "JSON", exportMd: "Markdown report",
       exportBookmarks: "Bookmarks JSON", weeklySub: "Weekly summary", nextIssue: "Next auto-collection", issue: "Issue"
     },
@@ -278,7 +298,7 @@ window.APPRADAR_I18N = {
       starBucketN: "Reviews", top5Label: "TOP", productRankTxt: "product lens", emptyOverview: "No reviews collected."
     },
     trends: {
-      title: "Evaluation trends & category heatmap", sub: "{apps} apps · {reviews} reviews cross-tabbed by star bucket, product core vs monetization, and category.",
+      title: "Evaluation trends & category heatmap", sub: "A heatmap of which categories pile up complaints and praise — {apps} apps · {reviews} reviews",
       tagTable: "Tags by star bucket", tagTableSub: "4–5★ strengths / 3★ balance / 1–2★ complaints — with app coverage",
       heatTitle: "Category heatmap", heatSub: "Where each kind of feedback explodes — click a cell to filter the app list",
       heatModes: { product: "Product defects (1–2★)", strength: "Copy strengths (4–5★)", mono: "Monetization pain (1–2★)", mid: "3★ friction" },
@@ -313,11 +333,27 @@ window.APPRADAR_I18N = {
     mics: { copied: "Copied", filtering: "Filters applied", dataError: "Failed to load data. Please refresh." },
     footer: { company: "SeriesSnap", source: "Data: public Google Play reviews, app info & Google Autocomplete (measured {day}) · review text shown as collected", disclaimer: "Ratings and reviews come from public Google Play data; positioning lines are auto-generated suggestions from the data." },
     rankRule: {
-      default: "Overall ranking = niche-gap score and popular-app copy score, each normalized so its #1 is 100, combined",
-      gap: "🔥 Niche gap ranking = log₁₀(ratings) × (1 − rating/5) × 1–2★ share × top complaint focus × (0.5 + 0.5 × 2026 review share)",
-      benchmark: "⭐ Popular apps to copy = rating × log₁₀(reviews) × log₁₀(installs) × 4–5★ strength focus",
-      product: "Product core only = apps with ≥30% product complaints, re-ranked by product score",
-      top: "Reviews · Downloads TOP = log₁₀(reviews) × log₁₀(installs)"
+      popular: {
+        recommend: "Recommended order weighing rating, reviews, downloads and praise share",
+        scoreDesc: "Highest Play rating first",
+        reviews: "Most ratings/reviews first",
+        installs: "Most downloads (installs) first",
+        strength: "Highest share of a standout 4–5★ strength first",
+        rank: "Combined rank across Gap Picks and Top Apps",
+        default: "Recommended order weighing rating, reviews, downloads and praise share"
+      },
+      gap: {
+        recommend: "Lower rating with more 1–2★ complaints, reviews and downloads rises to the top — biggest opening first",
+        lowShare: "Highest share of 1–2★ complaints first",
+        productPain: "Ads and billing complaints excluded — highest share of feature, bug and usability complaints first",
+        installs: "Most downloads (installs) first",
+        reviews: "Most ratings/reviews first",
+        scoreAsc: "Lowest Play rating first",
+        strength: "Highest share of a standout 4–5★ strength first",
+        product: "Ads and billing complaints set aside — feature, design and stability complaints only",
+        rank: "Combined rank across Gap Picks and Top Apps",
+        default: "Lower rating with more 1–2★ complaints, reviews and downloads rises to the top — biggest opening first"
+      }
     },
     positioning: {
       tpl: "Keep the '{strength}' that 4–5★ praise, and remove the '{pain}' that 1–2★ and 3★ call out — a solo-dev alternative. {fix} {mono} Pricing: {price}.",
@@ -396,8 +432,10 @@ window.APPRADAR_I18N = {
 
   ja: {
     meta: { title: "AppRadar — Playストアのレビュー隙間レーダー", tagline: "Playレビュー隙間レーダー" },
-    nav: { explore: "探索", popular: "人気アプリ", trends: "トレンド", saved: "保存", report: "レポート", home: "ホーム" },
-    popular: { title: "人気アプリ", sub: "評価・レビュー・インストール数がいずれも高いアプリ {n}件を、真似すべき強みとともに。" },
+    nav: { explore: "ニッチ機会", popular: "人気アプリ", trends: "トレンド", saved: "保存", report: "レポート", home: "ホーム" },
+    popular: { title: "人気アプリ", sub: "評価・レビュー・ダウンロードが高く、そのまま真似できるアプリ {n}件" },
+    gap: { title: "ニッチ機会", sub: "不満が溜まっていて、より良いものを作って入り込めるアプリ {n}件" },
+    quick: { recommend: "総合おすすめ", scoreDesc: "評価が高い順", reviews: "レビュー多い順", installs: "ダウンロード多い順", lowShare: "不満多い順", productPain: "機能・UX 不満" },
     app: {
       chipsAll: "総合ランキング", chipsGap: "🔥 隙間の機会", chipsBenchmark: "⭐ 真似すべき人気アプリ", chipsLens: "プロダクト本質だけ", chipsTop: "レビュー・DL TOP", chipsLow50: "1〜2★ 50%+", chipsHot: "人気の機会",
       filter: "フィルター", filterTitle: "フィルター", count: "{n}件のアプリ", nApps: "{n}件のアプリを見る", clear: "クリア", noResults: "条件に合うアプリがありません",
@@ -411,7 +449,7 @@ window.APPRADAR_I18N = {
     },
     detail: { back: "戻る", exportApp: "アプリレポート", exportAppMd: "このアプリのレポートを書き出す" },
     saved: {
-      title: "保存", tabBookmarks: "ブックマーク", tabCompare: "比較",
+      title: "保存", sub: "気になるアプリを保存してメモし、最大4つまで並べて比較します", tabBookmarks: "ブックマーク", tabCompare: "比較",
       bookmarksEmpty: "まだ保存したアプリがありません。アプリ詳細画面で保存を押すとここに集まります。",
       goExplore: "アプリを探索", notePlaceholder: "このアプリのメモ（例：一次候補、来週確認）", note: "メモ", open: "詳細を開く", remove: "削除", export: "ブックマークJSONを書き出す",
       compareEmpty: "比較するアプリを2つ以上追加してください。詳細画面で比較追加を押すと最大4つまで並べて比較します。",
@@ -419,7 +457,7 @@ window.APPRADAR_I18N = {
       bookmarksSaved: "保存しました", bookmarksRemoved: "保存から削除しました"
     },
     report: {
-      title: "レポート", exportTitle: "書き出し", exportSub: "現在の探索フィルター {n}件のアプリ基準 — CSV・JSON・Markdownで保存します。",
+      title: "レポート", sub: "今週のまとめと現在のリストを CSV・JSON・Markdown で書き出します", exportTitle: "書き出し", exportSub: "現在のニッチ機会フィルター {n}件のアプリ基準 — CSV・JSON・Markdownで保存します。",
       exportSubAll: "全アプリ基準 — CSV・JSON・Markdownで保存します。", exportCsv: "CSV", exportJson: "JSON", exportMd: "Markdownレポート",
       exportBookmarks: "ブックマークJSON", weeklySub: "週次サマリー", nextIssue: "次回自動収集", issue: "号"
     },
@@ -468,7 +506,7 @@ window.APPRADAR_I18N = {
       starBucketN: "収集レビュー", top5Label: "機会 TOP", productRankTxt: "プロダクト基準", emptyOverview: "レビューが収集されていません。"
     },
     trends: {
-      title: "評価トレンド & カテゴリヒートマップ", sub: "{apps}アプリ · {reviews}件のレビューを評価帯・プロダクト本質/収益化・カテゴリ別にクロス分析しました。",
+      title: "評価トレンド & カテゴリヒートマップ", sub: "{apps}アプリ · {reviews}件のレビューで、どのカテゴリに不満・称賛が集まるかを一目で見るヒートマップ",
       tagTable: "タグ別評価分布", tagTableSub: "4〜5★ 強み / 3★ バランス / 1〜2★ 不満 — アプリカバレッジ付き",
       heatTitle: "カテゴリヒートマップ", heatSub: "どのカテゴリでどの評価が爆発しているか — セルを押すと該当アプリ一覧へ",
       heatModes: { product: "プロダクト欠陥 (1〜2★)", strength: "真似すべき強み (4〜5★)", mono: "収益化・運営の不満 (1〜2★)", mid: "3★ 不満" },
@@ -503,11 +541,27 @@ window.APPRADAR_I18N = {
     mics: { copied: "コピーしました", filtering: "フィルタ適用", dataError: "データを読み込めませんでした。再読み込みしてください。" },
     footer: { company: "SeriesSnap", source: "データ：Google Play公開レビュー・アプリ情報・Googleサジェスト（{day} 実測） · レビュー本文は収集時のまま表示", disclaimer: "評価・レビューはGoogle Playの公開データであり、ポジショニング文はデータから自動生成した提案です。" },
     rankRule: {
-      default: "総合ランキング = 隙間の機会スコアと真似すべき人気アプリスコアを、各1位=100点に換算して合成した順位",
-      gap: "🔥 隙間の機会ランキング = log₁₀(評価数) × (1 − 評価/5) × 1〜2★比率 × 上位不満集中度 × (0.5 + 0.5 × 2026レビュー比率)",
-      benchmark: "⭐ 真似すべき人気アプリ = 評価 × log₁₀(レビュー数) × log₁₀(インストール数) × 4〜5★ 強み集中度",
-      product: "プロダクト本質だけ = プロダクト不満が30%以上のアプリのみ・プロダクト機会スコア順",
-      top: "レビュー・DL TOP = log₁₀(レビュー数) × log₁₀(インストール数)"
+      popular: {
+        recommend: "評価・レビュー・ダウンロード・称賛の比率をあわせて見たおすすめ順",
+        scoreDesc: "Play評価が高いアプリから",
+        reviews: "評価・レビュー数が多いアプリから",
+        installs: "ダウンロード（インストール）数が多いアプリから",
+        strength: "4〜5★ レビューで代表的な強みの比率が大きいアプリから",
+        rank: "ニッチ機会・人気アプリをまとめて付けた総合順位順",
+        default: "評価・レビュー・ダウンロード・称賛の比率をあわせて見たおすすめ順"
+      },
+      gap: {
+        recommend: "評価が低く1〜2★の不満・レビュー・ダウンロードが多いほど上へ — 隙間が大きい順",
+        lowShare: "1〜2★の不満比率が高いアプリから",
+        productPain: "広告・決済の不満を除き、アプリの機能・バグ・使い勝手の不満比率が大きい順",
+        installs: "ダウンロード（インストール）数が多いアプリから",
+        reviews: "評価・レビュー数が多いアプリから",
+        scoreAsc: "Play評価が低いアプリから",
+        strength: "4〜5★ レビューで代表的な強みの比率が大きいアプリから",
+        product: "広告・決済の不満を除き、機能・デザイン・安定性の不満だけで見た順",
+        rank: "ニッチ機会・人気アプリをまとめて付けた総合順位順",
+        default: "評価が低く1〜2★の不満・レビュー・ダウンロードが多いほど上へ — 隙間が大きい順"
+      }
     },
     positioning: {
       tpl: "4〜5★ が称賛した「{strength}」はそのまま活かし、1〜2★・3★ が指摘した「{pain}」を先に消した個人開発の代替。{fix} {mono} 価格は{price}。",

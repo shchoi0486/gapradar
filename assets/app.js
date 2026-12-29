@@ -5,6 +5,9 @@
   const I18N = window.APPRADAR_I18N;
   const LANGS = ["ko", "en", "ja"];
   const VIEWS = ["explore", "popular", "trends", "saved", "report"];
+  const DEFAULT_VIEW = "popular";
+  const VIEW_ALIAS = { gap: "explore" };
+  function canonicalView(v) { return VIEW_ALIAS[v] || v; }
   const FILTER_VIEWS = ["explore", "popular"];
   const MULTI_KEYS = ["role", "lang", "genre", "score", "productPain", "monoPain"];
   const SCORE_BUCKETS = { "45plus": [4.5, Infinity], "42to45": [4.2, 4.5], "36to42": [3.6, 4.2], "32to36": [3.2, 3.6], "25to32": [2.5, 3.2] };
@@ -25,19 +28,21 @@
     return f;
   }
   function defaultPopularFilters() { return makeFilters({ role: "benchmark", sort: "benchmark" }); }
+  function defaultGapFilters() { return makeFilters({ role: "gap", sort: "opportunity" }); }
+  function defaultFiltersFor(view) { return view === "popular" ? defaultPopularFilters() : defaultGapFilters(); }
   function scoreInBucket(sc, key) {
     const b = SCORE_BUCKETS[key]; if (!b) return true;
     return sc >= b[0] && sc < b[1];
   }
-  const filterStore = { explore: defaultFilters(), popular: defaultPopularFilters() };
+  const filterStore = { explore: defaultGapFilters(), popular: defaultPopularFilters() };
 
   const state = {
     lang: "ko",
-    view: "explore",
+    view: DEFAULT_VIEW,
     apps: [],
     meta: null,
     tagMeta: {},
-    filters: filterStore.explore,
+    filters: filterStore.popular,
     detail: null,
     sheetOpen: false,
     sheetBound: false,
@@ -168,8 +173,8 @@
     const Tt = T(); const el = $("#bottomNav"); if (!el) return;
     const bmCount = Object.keys(state.bookmarks).length;
     const items = [
-      ["explore", Tt.nav.explore, ICONS.explore, ""],
       ["popular", Tt.nav.popular, ICONS.popular, ""],
+      ["explore", Tt.nav.explore, ICONS.explore, ""],
       ["trends", Tt.nav.trends, ICONS.trends, ""],
       ["saved", Tt.nav.saved, ICONS.saved, bmCount ? `<span class="nav-badge">${bmCount}</span>` : ""],
       ["report", Tt.nav.report, ICONS.report, ""]
@@ -182,14 +187,16 @@
     const h = (location.hash || "").replace(/^#\/?/, "");
     const parts = h.split("/").filter(Boolean);
     if (parts[0] === "app" && parts[1]) return { type: "app", id: decodeURIComponent(parts[1]) };
-    if (VIEWS.includes(parts[0])) return { type: "view", view: parts[0] };
-    return { type: "view", view: "explore" };
+    const v = canonicalView(parts[0]);
+    if (VIEWS.includes(v)) return { type: "view", view: v };
+    return { type: "view", view: DEFAULT_VIEW };
   }
+  function viewHash(view) { return "#/" + (view === "explore" ? "gap" : view); }
   function syncViewFilters(nextView) {
     if (FILTER_VIEWS.includes(state.view) && state.view !== nextView) filterStore[state.view] = state.filters;
     state.view = nextView;
     if (FILTER_VIEWS.includes(nextView)) {
-      if (!filterStore[nextView]) filterStore[nextView] = nextView === "popular" ? defaultPopularFilters() : defaultFilters();
+      if (!filterStore[nextView]) filterStore[nextView] = defaultFiltersFor(nextView);
       state.filters = filterStore[nextView];
     } else {
       state.filters = filterStore.explore;
@@ -201,22 +208,23 @@
     if (h === state.lastRoute) return;
     const r = parseRoute();
     if (r.type === "app") {
-      if (!appById(r.id)) { changeView("explore"); return; }
+      if (!appById(r.id)) { changeView(DEFAULT_VIEW); return; }
       if (state.detail && state.detail.appId === r.id) { state.lastRoute = h; return; }
       openDetail(r.id, { push: false });
       state.lastRoute = h;
       return;
     }
     closeDetailUI();
-    syncViewFilters(r.view || "explore");
+    syncViewFilters(r.view || DEFAULT_VIEW);
     state.lastRoute = h;
     renderNav(); renderView(); window.scrollTo({ top: 0 });
   }
   function changeView(view) {
-    if (!VIEWS.includes(view)) view = "explore";
+    view = canonicalView(view);
+    if (!VIEWS.includes(view)) view = DEFAULT_VIEW;
     closeDetailUI();
     syncViewFilters(view);
-    const target = "#/" + view;
+    const target = viewHash(view);
     if ((location.hash || "") !== target) history.pushState({ view }, "", target);
     state.lastRoute = location.hash;
     renderChrome(); renderView(); window.scrollTo({ top: 0 });
@@ -286,13 +294,13 @@
   }
   function sheetFilterCount() {
     const f = state.filters; let n = 0;
-    const defRole = state.view === "popular" ? ["benchmark"] : [];
+    const defRole = state.view === "popular" ? ["benchmark"] : (state.view === "explore" ? ["gap"] : []);
     const roleSame = f.role.length === defRole.length && f.role.every((r, i) => r === defRole[i]);
     n += roleSame ? 0 : (f.role.length || 1);
     n += f.lang.length + f.genre.length + f.score.length + f.productPain.length + f.monoPain.length;
     if (f.installs) n++; if (f.minReviews) n++;
     if (f.savedOnly) n++;
-    const baseSort = state.view === "popular" ? "benchmark" : "rank";
+    const baseSort = state.view === "popular" ? "benchmark" : "opportunity";
     if (f.sort !== baseSort) n++;
     return n;
   }
@@ -313,34 +321,33 @@
     renderNav();
   }
 
-  // ---------- Explore / Popular ----------
+  // ---------- Popular (인기앱) / Gap (틈새기회) ----------
   function quickState() {
     const f = state.filters;
     const base = !f.lang.length && !f.genre.length && !f.installs && !f.minReviews && !f.score.length && !f.productPain.length && !f.monoPain.length && !f.savedOnly && !f.q;
-    if (state.view === "popular") {
-      if (base && !f.onlyProduct && f.role.length === 1 && f.role[0] === "benchmark") {
+    const isPop = state.view === "popular";
+    if (base && !f.onlyProduct && f.role.length === 1 && f.role[0] === (isPop ? "benchmark" : "gap")) {
+      if (isPop) {
         if (f.sort === "benchmark") return "recommend";
-        if (f.sort === "scoreDesc") return "scoreDesc";
-        if (f.sort === "reviews") return "reviews";
-        if (f.sort === "installs") return "installs";
-        if (f.sort === "strength") return "strength";
+        if (f.sort === "scoreDesc" || f.sort === "reviews" || f.sort === "installs") return f.sort;
+      } else {
+        if (f.sort === "opportunity") return "recommend";
+        if (f.sort === "lowShare" || f.sort === "productPain" || f.sort === "installs") return f.sort;
       }
-      return "";
     }
-    if (f.onlyProduct) return "product";
-    if (base && f.role.length === 1 && f.role[0] === "gap" && f.sort === "opportunity") return "gap";
-    if (base && f.role.length === 1 && f.role[0] === "benchmark" && f.sort === "benchmark") return "benchmark";
-    if (base && !f.role.length && f.sort === "top") return "top";
-    if (base && !f.role.length && f.sort === "rank") return "all";
     return "";
   }
   function renderExplorer(main) {
     const Tt = T(); const f = state.filters;
     const isPopular = state.view === "popular";
     const popCount = state.apps.filter(a => roleOf(a) === "benchmark").length;
+    const gapCount = state.apps.filter(a => roleOf(a) === "gap").length;
+    const head = isPopular
+      ? `<div class="popular-head"><h1 class="view-title">${esc(Tt.popular.title)}</h1><div class="view-sub">${esc(Tt.popular.sub.replace("{n}", fmt(popCount)))}</div></div>`
+      : `<div class="gap-head"><h1 class="view-title">${esc(Tt.gap.title)}</h1><div class="view-sub">${esc(Tt.gap.sub.replace("{n}", fmt(gapCount)))}</div></div>`;
     main.innerHTML = `
-      <div class="view view-explore${isPopular ? " view-popular" : ""}">
-        ${isPopular ? `<div class="popular-head"><h1 class="view-title">${esc(Tt.popular.title)}</h1><div class="view-sub">${esc(Tt.popular.sub.replace("{n}", fmt(popCount)))}</div></div>` : ""}
+      <div class="view view-explore${isPopular ? " view-popular" : " view-gap"}">
+        ${head}
         <div class="explore-top">
           <div class="search-row">
             <label class="search">
@@ -360,64 +367,37 @@
   }
   function renderQuickChips() {
     const Tt = T(); const el = $("#quickChips"); if (!el) return;
-    const qs = quickState();
+    const qs = quickState(); const q = Tt.quick;
     const chips = state.view === "popular"
-      ? [
-          ["recommend", esc(Tt.filters.sortRecommended)],
-          ["scoreDesc", esc(Tt.filters.sortScoreDesc)],
-          ["reviews", esc(Tt.filters.sortReviews)],
-          ["installs", esc(Tt.filters.sortInstalls)],
-          ["strength", esc(Tt.filters.sortStrength)]
-        ]
-      : [
-          ["all", `<span>${esc(Tt.app.chipsAll)}</span><span class="qc-n">${fmt(state.apps.length)}</span>`],
-          ["gap", esc(Tt.app.chipsGap)],
-          ["benchmark", esc(Tt.app.chipsBenchmark)],
-          ["product", esc(Tt.app.chipsLens)],
-          ["top", esc(Tt.app.chipsTop)]
-        ];
-    el.innerHTML = chips.map(([k, label]) => `<button type="button" class="qchip ${qs === k ? "on" : ""}" data-action="quick" data-q="${k}">${label}</button>`).join("");
+      ? [["recommend", q.recommend], ["scoreDesc", q.scoreDesc], ["reviews", q.reviews], ["installs", q.installs]]
+      : [["recommend", q.recommend], ["lowShare", q.lowShare], ["productPain", q.productPain], ["installs", q.installs]];
+    el.innerHTML = chips.map(([k, label]) => `<button type="button" class="qchip ${qs === k ? "on" : ""}" data-action="quick" data-q="${k}">${esc(label)}</button>`).join("");
   }
   function quickClick(kind) {
-    const f = state.filters;
     const qEl = $("#f-q"); if (qEl) qEl.value = "";
     if (state.view === "popular") {
-      const sortMap = { recommend: "benchmark", scoreDesc: "scoreDesc", reviews: "reviews", installs: "installs", strength: "strength" };
+      const sortMap = { recommend: "benchmark", scoreDesc: "scoreDesc", reviews: "reviews", installs: "installs" };
       state.filters = makeFilters({ role: "benchmark", sort: sortMap[kind] || "benchmark" });
-      afterFilterChange();
-      return;
-    }
-    if (kind === "all") {
-      state.filters = defaultFilters();
-    } else if (kind === "gap") {
-      state.filters = makeFilters({ role: "gap", sort: "opportunity" });
-    } else if (kind === "benchmark") {
-      state.filters = makeFilters({ role: "benchmark", sort: "benchmark" });
-    } else if (kind === "top") {
-      state.filters = makeFilters({ sort: "top" });
-    } else if (kind === "product") {
-      f.onlyProduct = !f.onlyProduct;
-      if (f.onlyProduct) { f.role = []; if (f.sort === "rank" || f.sort === "opportunity") f.sort = "product"; }
-      else if (f.sort === "product") f.sort = "rank";
+    } else {
+      const sortMap = { recommend: "opportunity", lowShare: "lowShare", productPain: "productPain", installs: "installs" };
+      state.filters = makeFilters({ role: "gap", sort: sortMap[kind] || "opportunity" });
     }
     afterFilterChange();
   }
-  function currentRuleKey() {
-    const f = state.filters;
-    if (f.onlyProduct) return "product";
-    if (f.sort === "opportunity") return "gap";
-    if (f.sort === "benchmark") return "benchmark";
-    if (f.sort === "top") return "top";
-    if (f.role.length === 1 && f.role[0] === "gap") return "gap";
-    if (f.role.length === 1 && f.role[0] === "benchmark") return "benchmark";
-    return "default";
+  function ruleText() {
+    const f = state.filters; const R = T().rankRule || {};
+    const v = state.view === "popular" ? "popular" : "gap";
+    const map = { benchmark: "recommend", opportunity: "recommend", scoreDesc: "scoreDesc", reviews: "reviews", installs: "installs", strength: "strength", lowShare: "lowShare", productPain: "productPain", product: "product", scoreAsc: "scoreAsc", rank: "rank" };
+    const k = f.onlyProduct ? "product" : (map[f.sort] || "default");
+    const group = R[v] || {};
+    return group[k] || group.default || "";
   }
   function renderExplorerResults() {
     const list = filteredApps(); const Tt = T();
     const res = $("#appList"); if (!res) return;
     const rc = $("#resCount"); if (rc) rc.textContent = Tt.app.count.replace("{n}", fmt(list.length));
     const ca = $("#clearAll"); if (ca) ca.hidden = !hasAnyActiveFilter();
-    const rr = $("#rankRule"); if (rr) rr.textContent = Tt.rankRule[currentRuleKey()] || Tt.rankRule.default;
+    const rr = $("#rankRule"); if (rr) rr.textContent = ruleText();
     res.innerHTML = list.length ? list.map((a, i) => renderAppCard(a, i)).join("") : `<div class="empty-box"><div>${esc(Tt.app.noResults)}</div><button class="btn sm primary" type="button" data-action="resetFilters">${esc(Tt.app.quickReset)}</button></div>`;
     updateFilterBadge();
     const ap = $("#sheetApply"); if (ap) ap.textContent = Tt.app.nApps.replace("{n}", fmt(list.length));
@@ -466,7 +446,7 @@
     updateSheetUI();
   }
   function resetFilters() {
-    state.filters = state.view === "popular" ? defaultPopularFilters() : defaultFilters();
+    state.filters = defaultFiltersFor(state.view);
     const q = $("#f-q"); if (q) q.value = "";
     afterFilterChange();
   }
@@ -577,7 +557,7 @@
         f[group] = arr;
       }
       if (group === "role") {
-        if (f.role.length === 1 && f.role[0] === "benchmark" && f.sort === "opportunity") f.sort = "benchmark";
+        if (f.role.length === 1 && f.role[0] === "benchmark" && ["opportunity", "lowShare", "productPain"].includes(f.sort)) f.sort = "benchmark";
         if (f.role.length === 1 && f.role[0] === "gap" && f.sort === "benchmark") f.sort = "opportunity";
       }
     }
@@ -1085,6 +1065,7 @@
     main.innerHTML = `
       <div class="view view-saved">
         <h1 class="view-title">${esc(s.title)}</h1>
+        <div class="view-sub">${esc(s.sub || "")}</div>
         <div class="seg wide saved-seg" role="tablist">
           <button type="button" role="tab" class="${state.savedTab === "bookmarks" ? "on" : ""}" data-action="savedTab" data-tab="bookmarks">${esc(s.tabBookmarks)} <span class="seg-n">${bIds.length}</span></button>
           <button type="button" role="tab" class="${state.savedTab === "compare" ? "on" : ""}" data-action="savedTab" data-tab="compare">${esc(s.tabCompare)} <span class="seg-n">${cIds.length}/4</span></button>
@@ -1133,6 +1114,7 @@
     main.innerHTML = `
       <div class="view view-report">
         <h1 class="view-title">${esc(Tt.report.title)}</h1>
+        <div class="view-sub">${esc(Tt.report.sub || "")}</div>
         <div class="card-box export-card" style="margin-top:6px">
           <div class="ec-h"><h3>${esc(Tt.report.exportTitle)}</h3><div class="sub">${esc(exportSub)}</div></div>
           <div class="export-btns">
@@ -1228,7 +1210,7 @@
     state.filters = makeFilters(patch || {});
     state.view = "explore";
     filterStore.explore = state.filters;
-    if ((location.hash || "") !== "#/explore") history.pushState({ view: "explore" }, "", "#/explore");
+    if ((location.hash || "") !== "#/gap") history.pushState({ view: "explore" }, "", "#/gap");
     state.lastRoute = location.hash;
     renderChrome(); renderView(); window.scrollTo({ top: 0 });
     if (toastKey) toast(t(toastKey));
@@ -1457,12 +1439,12 @@
         (meta.tags || []).forEach(tm => { state.tagMeta[tm.id] = tm; });
         if (!state.meta.top5) state.meta.top5 = [];
         renderChrome();
-        if (!location.hash) history.replaceState({ view: "explore" }, "", location.pathname + location.search);
+        if (!location.hash) history.replaceState({ view: DEFAULT_VIEW }, "", location.pathname + location.search);
         state.lastRoute = location.hash;
         const r = parseRoute();
         if (r.type === "app" && appById(r.id)) { openDetail(r.id, { push: false }); }
         else {
-          syncViewFilters((r.type === "view" && VIEWS.includes(r.view)) ? r.view : "explore");
+          syncViewFilters((r.type === "view" && VIEWS.includes(r.view)) ? r.view : DEFAULT_VIEW);
           renderNav(); renderView();
         }
       })
