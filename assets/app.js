@@ -13,7 +13,7 @@
   const GENRE_ORDER = ["productivity", "health", "finance", "lifestyle", "family", "media", "daily", "other"];
 
   function defaultFilters() {
-    return { q: "", lang: "", genre: "", installs: 0, score: "", productPain: "", monoPain: "", onlyProduct: false, savedOnly: false, lowShare: 0, sort: "opportunity", sortDir: "desc" };
+    return { q: "", lang: "", genre: "", role: "", installs: 0, minReviews: 0, score: "", productPain: "", monoPain: "", onlyProduct: false, savedOnly: false, sort: "rank", sortDir: "desc" };
   }
 
   const state = {
@@ -80,6 +80,17 @@
     if (n >= 1e3) { const v = n / 1e3; return (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10) + "K+"; }
     return fmt(n);
   }
+  function fmtCompact(n) {
+    n = Number(n) || 0;
+    if (n >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, "") + "B";
+    if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+    if (n >= 1e3) return (n >= 1e5 ? Math.round(n / 1e3) : (n / 1e3).toFixed(1).replace(/\.0$/, "")) + "K";
+    return fmt(n);
+  }
+  function roleOf(a) { return a && a.role === "benchmark" ? "benchmark" : "gap"; }
+  function shortTagLabel(id) { const l = tagLabel(id || ""); return String(l).split("·")[0].trim() || l; }
+  function roleLabel(a) { return roleOf(a) === "benchmark" ? T().labels.roleBenchmark : T().labels.roleGap; }
+  function ratingClass(sc) { if (sc == null) return ""; return sc >= 4.2 ? "hi" : (sc < 3.6 ? "lo" : "mid"); }
   function shortTitle(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
   function hashColor(str) {
     let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
@@ -134,7 +145,8 @@
   }
   function renderFooter() {
     const Tt = T(); const el = $("#footer"); if (!el) return;
-    el.innerHTML = `<div class="footer-in"><div class="fl"><b>${esc(CFG.COMPANY)}</b> · <a href="mailto:${esc(CFG.EMAIL)}">${esc(CFG.EMAIL)}</a></div><div class="fr">${esc(Tt.footer.source)} ${esc(Tt.footer.disclaimer)}</div></div>`;
+    const day = (state.meta && state.meta.generatedDay) || "";
+    el.innerHTML = `<div class="footer-in"><div class="fl"><b>${esc(CFG.COMPANY)}</b> · <a href="mailto:${esc(CFG.EMAIL)}">${esc(CFG.EMAIL)}</a></div><div class="fr">${esc(Tt.footer.source.replace("{day}", day))} ${esc(Tt.footer.disclaimer)}</div></div>`;
   }
   function renderNav() {
     const Tt = T(); const el = $("#bottomNav"); if (!el) return;
@@ -189,14 +201,20 @@
     const q = f.q.trim().toLowerCase();
     const prodFilterSet = f.productPain === "c_other" ? ["c_other"] : (f.productPain ? [f.productPain] : null);
     let list = state.apps.filter(a => {
+      if (f.role && roleOf(a) !== f.role) return false;
       if (f.lang && a.locale !== f.lang) return false;
       if (f.genre && a.gg !== f.genre) return false;
-      if (f.installs && a.installs < f.installs) return false;
-      if (f.lowShare && (a.lowShare || 0) < f.lowShare) return false;
+      if (f.installs && (a.installs || 0) < f.installs) return false;
+      if (f.minReviews && (a.ratings || 0) < f.minReviews) return false;
       if (f.score) {
-        if (f.score === "low" && !(a.score != null && a.score < 3.2)) return false;
-        if (f.score === "mid" && !(a.score != null && a.score >= 3.2 && a.score < 3.6)) return false;
-        if (f.score === "high" && !(a.score != null && a.score >= 3.6)) return false;
+        const sc = a.score;
+        if (f.score === "42plus" && !(sc != null && sc >= 4.2)) return false;
+        if (f.score === "36to42" && !(sc != null && sc >= 3.6 && sc < 4.2)) return false;
+        if (f.score === "32to36" && !(sc != null && sc >= 3.2 && sc < 3.6)) return false;
+        if (f.score === "25to32" && !(sc != null && sc >= 2.5 && sc < 3.2)) return false;
+        if (f.score === "low" && !(sc != null && sc < 3.2)) return false;
+        if (f.score === "mid" && !(sc != null && sc >= 3.2 && sc < 3.6)) return false;
+        if (f.score === "high" && !(sc != null && sc >= 3.6)) return false;
       }
       if (prodFilterSet) {
         const hit = (a.lowTags || []).some(([id]) => prodFilterSet.includes(id));
@@ -211,45 +229,50 @@
       }
       if (f.savedOnly && !state.bookmarks[a.id]) return false;
       if (q) {
-        const hay = [a.title, a.dev, a.id, a.genre, ggLabel(a.gg)].join(" ").toLowerCase();
+        const hay = [a.title, a.dev, a.id, a.genre, ggLabel(a.gg), roleLabel(a)].join(" ").toLowerCase();
         const tagHay = (a.lowTags || []).map(([id]) => tagLabel(id)).join(" ").toLowerCase();
-        if (!hay.includes(q) && !tagHay.includes(q)) return false;
+        const posHay = (a.highPosTags || []).map(([id]) => tagLabel(id)).join(" ").toLowerCase();
+        if (!hay.includes(q) && !tagHay.includes(q) && !posHay.includes(q)) return false;
       }
       return true;
     });
-    const dir = f.sortDir === "asc" ? 1 : -1;
-    const keyCanon = (f.onlyProduct && (f.sort === "opportunity" || f.sort === "product")) ? "product" : f.sort;
+    const keyCanon = (f.onlyProduct && (f.sort === "rank" || f.sort === "opportunity")) ? "product" : f.sort;
     const getters = {
+      rank: a => a.rankScore || 0,
+      benchmark: a => a.benchmarkScore || 0,
       opportunity: a => a.legacyScore || 0,
       product: a => a.productScore || 0,
       density: a => a.productScoreDensity || 0,
-      score: a => a.score || 0,
+      reviews: a => a.ratings || 0,
       installs: a => a.installs || 0,
+      scoreDesc: a => a.score || 0,
+      scoreAsc: a => a.score || 0,
+      strength: a => a.strengthTopShare || 0,
+      top: a => Math.log10((a.ratings || 0) + 10) * Math.log10((a.installs || 0) + 10),
       lowShare: a => a.lowShare || 0,
       productPain: a => a.topProductShare || 0,
       monoPain: a => a.topMonoShare || 0,
-      strength: a => a.topStrengthShare || 0,
       midNeg: a => ((a.midNegTags && a.midNegTags[0] && a.midNegTags[0][1]) || 0) / Math.max(1, a.n3 || 1),
-      fresh: a => a.fresh || 0,
-      rank: a => f.onlyProduct ? (a.productRank || 999) : (a.legacyRank || 999)
+      fresh: a => a.fresh || 0
     };
-    const g = getters[keyCanon] || getters.opportunity;
+    const g = getters[keyCanon] || getters.rank;
+    const asc = f.sort === "scoreAsc" ? true : f.sortDir === "asc";
     list.sort((a, b) => {
       const va = g(a), vb = g(b);
-      if (va === vb) return (a.legacyRank || 999) - (b.legacyRank || 999);
-      return (va - vb) * dir;
+      if (va === vb) return (a.rank || 999) - (b.rank || 999) || ((b.score || 0) - (a.score || 0));
+      return asc ? (va - vb) : (vb - va);
     });
     return list;
   }
   function sheetFilterCount() {
     const f = state.filters; let n = 0;
-    if (f.lang) n++; if (f.genre) n++; if (f.installs) n++; if (f.score) n++;
-    if (f.productPain) n++; if (f.monoPain) n++; if (f.savedOnly) n++; if (f.sort !== "opportunity") n++;
+    if (f.role) n++; if (f.lang) n++; if (f.genre) n++; if (f.installs) n++; if (f.minReviews) n++; if (f.score) n++;
+    if (f.productPain) n++; if (f.monoPain) n++; if (f.savedOnly) n++; if (f.sort !== "rank") n++;
     return n;
   }
   function hasAnyActiveFilter() {
     const f = state.filters;
-    return !!(f.q || sheetFilterCount() || f.onlyProduct || f.lowShare || f.sortDir !== "desc");
+    return !!(f.q || sheetFilterCount() || f.onlyProduct || f.sortDir !== "desc");
   }
 
   // ---------- views ----------
@@ -267,10 +290,13 @@
   // ---------- Explore ----------
   function quickState() {
     const f = state.filters;
+    const base = !f.lang && !f.genre && !f.installs && !f.minReviews && !f.score && !f.productPain && !f.monoPain && !f.savedOnly && !f.q;
     if (f.onlyProduct) return "product";
-    if (f.lowShare >= 0.5) return "low50";
-    if (f.installs >= 1000000 && f.sort === "opportunity" && !f.lang && !f.genre && !f.score && !f.productPain && !f.monoPain && !f.savedOnly && !f.q) return "hot";
-    return "all";
+    if (base && f.role === "gap" && f.sort === "opportunity") return "gap";
+    if (base && f.role === "benchmark" && f.sort === "benchmark") return "benchmark";
+    if (base && !f.role && f.sort === "top") return "top";
+    if (base && !f.role && f.sort === "rank") return "all";
+    return "";
   }
   function renderExplorer(main) {
     const Tt = T(); const f = state.filters;
@@ -287,6 +313,7 @@
           <div class="quick-chips" id="quickChips"></div>
         </div>
         <div class="list-info"><span id="resCount"></span><button class="link-btn" type="button" id="clearAll" data-action="resetFilters" hidden>${esc(Tt.app.clear)}</button></div>
+        <div class="rank-rule" id="rankRule"></div>
         <div id="appList" class="app-list"></div>
       </div>`;
     renderQuickChips();
@@ -297,59 +324,84 @@
     const qs = quickState();
     const chips = [
       ["all", `<span>${esc(Tt.app.chipsAll)}</span><span class="qc-n">${fmt(state.apps.length)}</span>`],
+      ["gap", esc(Tt.app.chipsGap)],
+      ["benchmark", esc(Tt.app.chipsBenchmark)],
       ["product", esc(Tt.app.chipsLens)],
-      ["low50", esc(Tt.app.chipsLow50)],
-      ["hot", esc(Tt.app.chipsHot)]
+      ["top", esc(Tt.app.chipsTop)]
     ];
     el.innerHTML = chips.map(([k, label]) => `<button type="button" class="qchip ${qs === k ? "on" : ""}" data-action="quick" data-q="${k}">${label}</button>`).join("");
   }
   function quickClick(kind) {
     const f = state.filters;
+    const qEl = $("#f-q"); if (qEl) qEl.value = "";
     if (kind === "all") {
       state.filters = defaultFilters();
-      const q = $("#f-q"); if (q) q.value = "";
+    } else if (kind === "gap") {
+      state.filters = Object.assign(defaultFilters(), { role: "gap", sort: "opportunity" });
+    } else if (kind === "benchmark") {
+      state.filters = Object.assign(defaultFilters(), { role: "benchmark", sort: "benchmark" });
+    } else if (kind === "top") {
+      state.filters = Object.assign(defaultFilters(), { sort: "top" });
     } else if (kind === "product") {
       f.onlyProduct = !f.onlyProduct;
-      if (f.onlyProduct && f.sort === "opportunity") f.sort = "product";
-      if (!f.onlyProduct && f.sort === "product") f.sort = "opportunity";
-    } else if (kind === "low50") {
-      f.lowShare = f.lowShare >= 0.5 ? 0 : 0.5;
-    } else if (kind === "hot") {
-      if (quickState() === "hot") { f.installs = 0; f.sort = "opportunity"; }
-      else { f.onlyProduct = false; f.lowShare = 0; f.installs = 1000000; f.sort = "opportunity"; f.sortDir = "desc"; }
+      if (f.onlyProduct) { f.role = ""; if (f.sort === "rank" || f.sort === "opportunity") f.sort = "product"; }
+      else if (f.sort === "product") f.sort = "rank";
     }
     afterFilterChange();
+  }
+  function currentRuleKey() {
+    const f = state.filters;
+    if (f.onlyProduct) return "product";
+    if (f.role === "gap" || f.sort === "opportunity") return "gap";
+    if (f.role === "benchmark" || f.sort === "benchmark") return "benchmark";
+    if (f.sort === "top") return "top";
+    return "default";
   }
   function renderExplorerResults() {
     const list = filteredApps(); const Tt = T();
     const res = $("#appList"); if (!res) return;
     const rc = $("#resCount"); if (rc) rc.textContent = Tt.app.count.replace("{n}", fmt(list.length));
     const ca = $("#clearAll"); if (ca) ca.hidden = !hasAnyActiveFilter();
-    res.innerHTML = list.length ? list.map(renderAppCard).join("") : `<div class="empty-box"><div>${esc(Tt.app.noResults)}</div><button class="btn sm primary" type="button" data-action="resetFilters">${esc(Tt.app.quickReset)}</button></div>`;
+    const rr = $("#rankRule"); if (rr) rr.textContent = Tt.rankRule[currentRuleKey()] || Tt.rankRule.default;
+    res.innerHTML = list.length ? list.map((a, i) => renderAppCard(a, i)).join("") : `<div class="empty-box"><div>${esc(Tt.app.noResults)}</div><button class="btn sm primary" type="button" data-action="resetFilters">${esc(Tt.app.quickReset)}</button></div>`;
     updateFilterBadge();
     const ap = $("#sheetApply"); if (ap) ap.textContent = Tt.app.nApps.replace("{n}", fmt(list.length));
   }
-  function renderAppCard(a) {
-    let painId = a.topProductPain, painShare = a.topProductShare, mono = false;
-    if (!painId || painId === "c_other" || (painShare || 0) < 0.08) {
-      if (a.topAnyPain) { painId = a.topAnyPain; painShare = a.topAnyShare; mono = isMono(a.topAnyPain); }
-    }
-    let painHtml = "";
-    if (painId) {
-      const lab = painId === "c_other" ? t("tags.c_other.label") : tagLabel(painId);
-      painHtml = `<span class="tag ${mono ? "mono" : "pain"}"><span>${esc(lab)}</span>${painShare != null ? `<span class="pct">${pct(painShare)}</span>` : ""}</span>`;
+  function renderAppCard(a, idx) {
+    const Tt = T();
+    const isBench = roleOf(a) === "benchmark";
+    const rank = (idx || 0) + 1;
+    let tagHtml = "";
+    if (isBench) {
+      const st = a.strengthTop ? shortTagLabel(a.strengthTop) : "";
+      tagHtml = `<span class="tag blue"><span>${esc(Tt.labels.benchmarkTop)}</span>${st ? `<span class="sep">·</span><span class="ttl">${esc(st)}</span>` : ""}<span class="pct">${pct(a.strengthTopShare)}</span></span>`;
+    } else {
+      let painId = a.topProductPain, painShare = a.topProductShare, mono = false;
+      if (!painId || painId === "c_other" || (painShare || 0) < 0.08) {
+        if (a.topAnyPain) { painId = a.topAnyPain; painShare = a.topAnyShare; mono = isMono(a.topAnyPain); }
+      }
+      if (painId) {
+        const lab = painId === "c_other" ? t("tags.c_other.label") : shortTagLabel(painId);
+        tagHtml = `<span class="tag ${mono ? "mono" : "pain"}"><span>${esc(Tt.labels.painTop)}</span><span class="sep">·</span><span class="ttl">${esc(lab)}</span>${painShare != null ? `<span class="pct">${pct(painShare)}</span>` : ""}</span>`;
+      }
     }
     const lowHot = (a.lowShare || 0) >= 0.4;
-    return `<article class="app-row" role="button" tabindex="0" data-action="openApp" data-id="${esc(a.id)}" aria-label="${esc(a.title)}">
+    const secondary = isBench
+      ? `<div class="app-low">4~5★ ${esc(fmtCompact(a.nHigh != null ? a.nHigh : ((a.n4 || 0) + (a.n5 || 0))))}</div>`
+      : `<div class="app-low ${lowHot ? "hot" : ""}">1~2★ ${a.lowShare != null ? pct(a.lowShare) : "—"}</div>`;
+    const ggShort = String(ggLabel(a.gg)).split("·")[0].trim() || ggLabel(a.gg);
+    const meta = `${ggShort} · ${fmtInstalls(a.installs)} · ${Tt.labels.reviewShort} ${fmtCompact(a.ratings || a.reviews_count || 0)}`;
+    return `<article class="app-row role-${isBench ? "benchmark" : "gap"}" role="button" tabindex="0" data-action="openApp" data-id="${esc(a.id)}" data-role="${isBench ? "benchmark" : "gap"}" aria-label="#${rank} ${esc(a.title)}">
+      <div class="rank-col"><span class="rank-b ${rank <= 3 ? "top" : ""}">#${rank}</span></div>
       <div class="app-ico" style="background:${hashColor(a.id)}">${esc(initial(a.title))}</div>
       <div class="app-main">
-        <div class="app-name-row">${a.top5 ? `<span class="top-badge">TOP ${a.top5}</span>` : ""}<h3 class="app-name">${esc(a.title)}</h3></div>
-        <div class="app-meta">${esc(ggLabel(a.gg))} · ${esc(fmtInstalls(a.installs))}</div>
-        <div class="app-pain">${painHtml}</div>
+        <div class="app-name-row"><h3 class="app-name">${esc(a.title)}</h3></div>
+        <div class="app-meta">${esc(meta)}</div>
+        <div class="app-pain">${tagHtml}</div>
       </div>
       <div class="app-right">
-        <div class="app-rating">${a.score != null ? a.score.toFixed(2) : "—"}<span class="st">★</span></div>
-        <div class="app-low ${lowHot ? "hot" : ""}">1~2★ ${a.lowShare != null ? pct(a.lowShare) : "—"}</div>
+        <div class="app-rating ${ratingClass(a.score)}">${a.score != null ? a.score.toFixed(2) : "—"}<span class="st">★</span></div>
+        ${secondary}
       </div>
     </article>`;
   }
@@ -389,14 +441,15 @@
     const root = $("#sheetRoot"); if (!root) return;
     const Tt = T(); const f = state.filters;
     const opt = (v, label, cur) => `<option value="${esc(v)}" ${String(cur) === String(v) ? "selected" : ""}>${esc(label)}</option>`;
-    const genreOpts = GENRE_ORDER.filter(g => g !== "other" || (state.meta.totals.genres || {}).other).map(g => opt(g, ggLabel(g), f.genre)).join("");
     const prodOpts = opt("", t("filters.anyProduct"), f.productPain) + PRODUCT_NEG_ALL.map(id => opt(id, tagLabel(id), f.productPain)).join("");
     const monoOpts = opt("", t("filters.anyMono"), f.monoPain) + MONO_NEG.map(id => opt(id, tagLabel(id), f.monoPain)).join("");
-    const sorts = [["opportunity", "filters.sortOpportunity"], ["product", "filters.sortProduct"], ["density", "filters.sortDensity"], ["strength", "filters.sortStrength"], ["lowShare", "filters.sortLowScore"], ["installs", "filters.sortInstalls"], ["fresh", "filters.sortFresh"]];
     const genres = [{ v: "", label: t("filters.allGenre") }].concat(GENRE_ORDER.filter(g => g !== "other" || (state.meta.totals.genres || {}).other).map(g => ({ v: g, label: ggLabel(g) })));
     const langs = [{ v: "", label: t("filters.allLang") }, { v: "ko", label: t("filters.ko") }, { v: "en", label: "English" }];
-    const installs = [{ v: 0, label: t("filters.any") }, { v: 100000, label: "100K+" }, { v: 500000, label: "500K+" }, { v: 1000000, label: "1M+" }, { v: 5000000, label: "5M+" }, { v: 10000000, label: "10M+" }];
-    const scores = [{ v: "", label: t("filters.anyRating") }, { v: "low", label: t("filters.rLow") }, { v: "mid", label: t("filters.rMid") }, { v: "high", label: t("filters.rHigh") }];
+    const roles = [{ v: "", label: t("sheet.typeAll") }, { v: "gap", label: t("sheet.typeGap") }, { v: "benchmark", label: t("sheet.typeBenchmark") }];
+    const installs = [{ v: 0, label: t("filters.any") }, { v: 100000, label: "100K+" }, { v: 1000000, label: "1M+" }, { v: 5000000, label: "5M+" }, { v: 10000000, label: "10M+" }, { v: 50000000, label: "50M+" }];
+    const reviews = [{ v: 0, label: t("filters.any") }, { v: 10000, label: t("filters.rev1e4") }, { v: 50000, label: t("filters.rev5e4") }, { v: 100000, label: t("filters.rev1e5") }, { v: 500000, label: t("filters.rev5e5") }];
+    const scores = [{ v: "", label: t("filters.anyRating") }, { v: "42plus", label: t("filters.r42plus") }, { v: "36to42", label: t("filters.r36to42") }, { v: "32to36", label: t("filters.r32to36") }, { v: "25to32", label: t("filters.r25to32") }];
+    const sorts = [["rank", "filters.sortRank"], ["benchmark", "filters.sortBenchmark"], ["opportunity", "filters.sortOpportunity"], ["reviews", "filters.sortReviews"], ["installs", "filters.sortInstalls"], ["scoreDesc", "filters.sortScoreDesc"], ["scoreAsc", "filters.sortScoreAsc"], ["strength", "filters.sortStrength"]];
     const sortChips = sorts.map(([v, k]) => ({ v, label: t(k) }));
     root.innerHTML = `<div class="sheet-wrap">
       <div class="sheet-backdrop" data-action="closeSheet"></div>
@@ -404,13 +457,15 @@
         <div class="sheet-grab"></div>
         <div class="sheet-head"><h2>${esc(Tt.sheet.title)}</h2><button class="icon-btn" type="button" data-action="closeSheet" aria-label="${esc(Tt.labels.close)}">${ICONS.close}</button></div>
         <div class="sheet-body">
+          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.appType)}</div><div class="chip-row">${sheetChipHtml("role", roles, f.role)}</div></div>
+          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.rating)}</div><div class="chip-row">${sheetChipHtml("score", scores, f.score)}</div></div>
+          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.minReviews)}</div><div class="chip-row">${sheetChipHtml("minReviews", reviews, f.minReviews)}</div></div>
+          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.installs)}</div><div class="chip-row">${sheetChipHtml("installs", installs, f.installs)}</div></div>
+          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.sort)}</div><div class="chip-row">${sheetChipHtml("sort", sortChips, f.sort)}</div></div>
           <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.category)}</div><div class="chip-row">${sheetChipHtml("genre", genres, f.genre)}</div></div>
           <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.language)}</div><div class="chip-row">${sheetChipHtml("lang", langs, f.lang)}</div></div>
-          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.installs)}</div><div class="chip-row">${sheetChipHtml("installs", installs, f.installs)}</div></div>
-          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.rating)}</div><div class="chip-row">${sheetChipHtml("score", scores, f.score)}</div></div>
           <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.productPain)}</div><select class="fsel" id="f-prodpain" aria-label="${esc(Tt.sheet.productPain)}">${prodOpts}</select></div>
           <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.monoPain)}</div><select class="fsel" id="f-monopain" aria-label="${esc(Tt.sheet.monoPain)}">${monoOpts}</select></div>
-          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.sort)}</div><div class="chip-row">${sheetChipHtml("sort", sortChips, f.sort)}</div></div>
           <div class="fgroup"><label class="switch-row" for="f-saved"><span>${esc(Tt.sheet.savedOnly)}</span><input type="checkbox" id="f-saved" ${f.savedOnly ? "checked" : ""}></label></div>
         </div>
         <div class="sheet-foot">
@@ -426,7 +481,7 @@
     const f = state.filters;
     $$("#sheetRoot .pick[data-group]").forEach(b => {
       const g = b.dataset.group; const v = b.dataset.value;
-      const cur = g === "installs" ? String(f.installs || 0) : String(f[g] == null ? "" : f[g]);
+      const cur = (g === "installs" || g === "minReviews") ? String(f[g] || 0) : String(f[g] == null ? "" : f[g]);
       b.classList.toggle("on", cur === v);
     });
     const pr = $("#f-prodpain"); if (pr) pr.value = f.productPain || "";
@@ -436,8 +491,9 @@
   }
   function sheetChip(group, value) {
     const f = state.filters;
-    if (group === "installs") { const v = Number(value) || 0; f.installs = f.installs === v ? 0 : v; }
+    if (group === "installs" || group === "minReviews") { const v = Number(value) || 0; f[group] = f[group] === v ? 0 : v; }
     else if (group === "sort") { f.sort = value; f.sortDir = "desc"; }
+    else if (group === "role") { f.role = f.role === value ? "" : value; if (f.role === "benchmark" && f.sort === "opportunity") f.sort = "benchmark"; }
     else { f[group] = String(f[group] || "") === value ? "" : value; }
     afterFilterChange();
   }
@@ -499,6 +555,13 @@
       .replace("{fix}", fix)
       .replace("{mono}", mono)
       .replace("{price}", price);
+  }
+  function benchPositioning(app) {
+    const tt = T(); const st = app.strengthTop || app.topStrength;
+    const n = app.nHigh != null ? app.nHigh : ((app.n4 || 0) + (app.n5 || 0));
+    const sh = app.strengthTopShare != null ? app.strengthTopShare : (app.topStrengthShare || 0);
+    if (!st) return sent(tt.positioning.noStrength);
+    return `${tt.labels.benchmarkTop}: '${tagLabel(st)}' — ${t("insights.strengthSummary").replace("{n}", fmt(n)).replace("{tag}", tagLabel(st)).replace("{pct}", pct(sh))} ${sent(tagText(st))}`;
   }
   function feasibilityBlock(app) {
     const tt = T(); const lv = app.feas ? app.feas.level : "caution"; const note = app.feas && tt.feas[app.feas.key] ? tt.feas[app.feas.key] : tt.feas.generic;
@@ -584,14 +647,16 @@
             <div class="app-ico" style="background:${hashColor(app.id)}">${esc(initial(app.title))}</div>
             <div class="d-hero-main">
               <h1>${esc(app.title)}</h1>
-              <div class="d-dev"><span>${esc(app.dev || "")}</span><span>·</span><span>${esc(ggLabel(app.gg))}</span><span>·</span><span>${esc(app.locale.toUpperCase())}</span></div>
+              <div class="d-dev"><span class="role-pill ${roleOf(app)}">${esc(roleLabel(app))}</span><span>${esc(app.dev || "")}</span><span>·</span><span>${esc(ggLabel(app.gg))}</span><span>·</span><span>${esc(app.locale.toUpperCase())}</span></div>
             </div>
           </div>
           <div class="d-stats">
-            <div class="d-stat"><div class="k">${esc(Tt.labels.rating)}</div><div class="v">${app.score != null ? app.score.toFixed(2) : "—"}</div></div>
+            <div class="d-stat"><div class="k">${esc(Tt.labels.rating)}</div><div class="v ${ratingClass(app.score) === "hi" ? "blue" : (ratingClass(app.score) === "lo" ? "coral" : "")}">${app.score != null ? app.score.toFixed(2) : "—"}</div></div>
             <div class="d-stat"><div class="k">${esc(Tt.labels.installs)}</div><div class="v">${esc(fmtInstalls(app.installs))}</div></div>
-            <div class="d-stat"><div class="k">${esc(Tt.labels.lowShare)}</div><div class="v ${(app.lowShare || 0) >= 0.4 ? "coral" : ""}">${app.lowShare != null ? pct(app.lowShare) : "—"}</div></div>
-            <div class="d-stat"><div class="k">${esc(Tt.labels.productScore)}</div><div class="v blue">${(app.productScore || 0).toFixed(3)}</div></div>
+            <div class="d-stat"><div class="k">${roleOf(app) === "benchmark" ? esc(Tt.labels.reviewShort) : esc(Tt.labels.lowShare)}</div><div class="v ${(app.lowShare || 0) >= 0.4 && roleOf(app) !== "benchmark" ? "coral" : ""}">${roleOf(app) === "benchmark" ? esc(fmtCompact(app.ratings || 0)) : (app.lowShare != null ? pct(app.lowShare) : "—")}</div></div>
+            ${roleOf(app) === "benchmark"
+              ? `<div class="d-stat"><div class="k">${esc(Tt.labels.benchmarkScore)}</div><div class="v blue">${(app.benchmarkScore || 0).toFixed(1)}<span class="rank-n">#${app.benchmarkRank || "—"}</span></div></div>`
+              : `<div class="d-stat"><div class="k">${esc(Tt.labels.productScore)}</div><div class="v blue">${(app.productScore || 0).toFixed(3)}<span class="rank-n">#${app.productRank || "—"}</span></div></div>`}
           </div>
           <div class="d-actions">
             <button class="btn sm ${saved ? "primary" : ""}" type="button" data-action="toggleBookmark" data-id="${esc(app.id)}">${ICONS.bookmark(saved)} ${esc(saved ? Tt.labels.saved : Tt.labels.save)}</button>
@@ -652,6 +717,8 @@
     const strSummary = topPos ? t("insights.strengthSummary").replace("{n}", fmt(high.length)).replace("{tag}", tagLabel(topPos.id)).replace("{pct}", pct(topPos.sh)) : t("drawer.strengths.empty");
     const sigs = app.signals || [];
     const chips = `<div class="d-chips">
+      <span class="tag ${roleOf(app) === "benchmark" ? "blue" : "pain"}">${esc(roleLabel(app))}</span>
+      ${roleOf(app) === "benchmark" ? `<span class="tag dark">#${app.benchmarkRank || "—"}</span>` : `<span class="tag dark">#${app.legacyRank || "—"}</span>`}
       ${app.top5 ? `<span class="tag dark">${esc(Tt.labels.top5)} ${app.top5}</span>` : ""}
       <span class="tag mono">${esc(Tt.labels.productCore)} ${pct(app.productShare)}</span>
       <span class="tag mono">${esc(Tt.labels.monoOps)} ${pct(app.monoShare)}</span>
@@ -683,7 +750,7 @@
           <div class="insight-box green"><div class="k">${esc(stripEmoji(Tt.drawer.benchmarkTitle))}</div><p>${esc(strSummary)}</p></div>
           <div class="insight-box purple"><div class="k">${esc(stripEmoji(Tt.drawer.balancedTitle))}</div><p>${esc(balSummary)}</p></div>
           <div class="insight-box amber"><div class="k">${esc(stripEmoji(Tt.labels.pain12))}</div><p>${esc(painSummary)}</p></div>
-          <div class="pos-box"><div class="k">${esc(Tt.drawer.positioning)}</div><p>${esc(positioning(app))}</p></div>
+          <div class="pos-box"><div class="k">${esc(roleOf(app) === "benchmark" ? Tt.drawer.benchmarkPositioning : Tt.drawer.positioning)}</div><p>${esc(roleOf(app) === "benchmark" ? benchPositioning(app) : positioning(app))}</p></div>
           <div class="pos-box"><div class="k">${esc(Tt.drawer.demand)}</div>${sigs.length ? `<div class="tag-chips">${sigs.map(s => `<span class="chip plain">${esc(s)}</span>`).join("")}</div>` : `<div class="cell-empty">—</div>`}</div>
           <div class="pos-box"><div class="k">${esc(Tt.drawer.feasibility)}</div>${feasibilityBlock(app)}</div>
         </div>
@@ -854,7 +921,7 @@
     main.innerHTML = `
       <div class="view view-trends">
         <h1 class="view-title">${esc(tt.title)}</h1>
-        <div class="view-sub">${esc(tt.sub)}</div>
+        <div class="view-sub">${esc(tt.sub.replace("{apps}", fmt(state.meta.totals.apps)).replace("{reviews}", fmt(state.meta.totals.reviews)))}</div>
         <div class="section-head" style="margin-top:4px"><h2>${esc(tt.heatTitle)}</h2><span class="sub">${esc(tt.heatSub)}</span></div>
         <div class="seg" id="heat-seg">${modes.map(([id, k]) => `<button type="button" class="${mode === id ? "on" : ""}" data-action="trendMode" data-mode="${id}">${esc(t(k))}</button>`).join("")}</div>
         <div class="card-box" style="padding:0;overflow:hidden;margin-top:10px">${heatTable}</div>
@@ -959,14 +1026,17 @@
     const gen = new Date((m.generatedDay || "2026-12-25") + "T00:00:00+09:00");
     const wk = isoWeek(gen);
     const issue = `${wk.year}-W${String(wk.week).padStart(2, "0")}`;
-    const topProd = state.apps.slice().sort((a, b) => (b.productScore || 0) - (a.productScore || 0)).slice(0, 5);
+    const topProd = state.apps.filter(a => roleOf(a) === "gap").sort((a, b) => (b.productScore || 0) - (a.productScore || 0)).slice(0, 5);
+    const topBench = state.apps.filter(a => roleOf(a) === "benchmark").sort((a, b) => (b.benchmarkScore || 0) - (a.benchmarkScore || 0)).slice(0, 5);
     const topHigh = PRODUCT_POS.filter(id => (m.aggregate.tags[id] || {}).high > 0).sort((a, b) => m.aggregate.tags[b].high - m.aggregate.tags[a].high).slice(0, 5);
     const topMid = PRODUCT_NEG.filter(id => (m.aggregate.tags[id] || {}).mid > 0).sort((a, b) => m.aggregate.tags[b].mid - m.aggregate.tags[a].mid).slice(0, 5);
-    const monoWatch = state.apps.filter(a => (a.nLow >= 30) && MONO_NEG.includes(a.topMonoPain) && (a.topMonoShare || 0) >= 0.35).sort((a, b) => b.topMonoShare - a.topMonoShare).slice(0, 5);
+    const monoWatch = state.apps.filter(a => roleOf(a) === "gap" && (a.nLow >= 30) && MONO_NEG.includes(a.topMonoPain) && (a.topMonoShare || 0) >= 0.35).sort((a, b) => b.topMonoShare - a.topMonoShare).slice(0, 5);
     const filtered = filteredApps();
     const exportSub = hasAnyActiveFilter() ? Tt.report.exportSub.replace("{n}", fmt(filtered.length)) : Tt.report.exportSubAll;
     const opportunityHtml = topProd.map((a, i) => `<div class="wk-item" data-action="openApp" data-id="${esc(a.id)}"><div class="wi-h"><span class="wi-r">#${i + 1}</span><span class="wi-t">${esc(a.title)}</span><span class="wi-m">${(a.productScore || 0).toFixed(3)}</span></div>
       <p>${esc(positioning(a))}</p><div class="tag-chips">${chipPain(a.topProductPain, a.topProductShare, "c")}<span class="chip c-pos">${esc(a.topStrength ? tagLabel(a.topStrength) : "—")} ${pct(a.topStrengthShare)}</span><span class="chip plain">${esc(fmtInstalls(a.installs))} · ${esc(Tt.labels.rating)} ${a.score != null ? a.score.toFixed(2) : "—"}</span></div></div>`).join("");
+    const benchHtml = topBench.map((a, i) => `<div class="wk-item" data-action="openApp" data-id="${esc(a.id)}"><div class="wi-h"><span class="wi-r">#${i + 1}</span><span class="wi-t">${esc(a.title)}</span><span class="wi-m">${(a.benchmarkScore || 0).toFixed(1)}</span></div>
+      <p>${esc(benchPositioning(a))}</p><div class="tag-chips"><span class="chip c-pos">${esc(a.strengthTop ? tagLabel(a.strengthTop) : "—")} ${pct(a.strengthTopShare)}</span><span class="chip plain">${esc(fmtInstalls(a.installs))} · ${esc(Tt.labels.rating)} ${a.score != null ? a.score.toFixed(2) : "—"} · ${esc(Tt.labels.reviewShort)} ${esc(fmtCompact(a.ratings || 0))}</span></div></div>`).join("");
     const copyHtml = topHigh.map(id => {
       const apps = topAppsForTag(id, "high", 2);
       return `<div class="wk-item" data-action="jumpViewSort" data-sort="strength"><div class="wi-h"><span class="wi-t">${esc(tagLabel(id))}</span><span class="wi-m">${fmt(m.aggregate.tags[id].high)}</span></div><p>${esc(tagText(id))}</p><div class="tag-chips">${apps.map(x => `<button type="button" class="chip plain" data-action="openApp" data-id="${esc(x.a.id)}">${esc(shortTitle(x.a.title, 22))}</button>`).join("")}</div></div>`;
@@ -991,6 +1061,8 @@
           <div class="sub">${esc(tt.heroSub)}</div>
           <div class="ih-chips">
             <span class="ih-chip">${esc(Tt.kpi.apps)} ${fmt(m.totals.apps)}</span>
+            <span class="ih-chip">${esc(Tt.kpi.gap)} ${fmt(m.totals.gapApps || 0)}</span>
+            <span class="ih-chip">${esc(Tt.kpi.benchmark)} ${fmt(m.totals.benchmarkApps || 0)}</span>
             <span class="ih-chip">${esc(Tt.kpi.reviews)} ${fmt(m.totals.reviews)}</span>
             <span class="ih-chip">${esc(Tt.kpi.low)} ${fmt(m.totals.low)}</span>
             <span class="ih-chip">${esc(Tt.kpi.updated)} ${esc(m.generatedDay)}</span>
@@ -1000,6 +1072,8 @@
           <div>
             <div class="section-head"><h2>${esc(tt.topOpportunities)}</h2><span class="sub">${esc(tt.topOpportunitiesSub)}</span></div>
             ${opportunityHtml}
+            <div class="section-head" style="margin-top:14px"><h2>${esc(tt.benchmarkBlock)}</h2><span class="sub">${esc(tt.benchmarkBlockSub)}</span></div>
+            ${benchHtml}
             <div class="section-head" style="margin-top:14px"><h2>${esc(tt.copyBlock)}</h2><span class="sub">${esc(tt.copyBlockSub)}</span></div>
             ${copyHtml}
             <div class="section-head" style="margin-top:14px"><h2>${esc(tt.midBlock)}</h2><span class="sub">${esc(tt.midBlockSub)}</span></div>
@@ -1093,13 +1167,13 @@
     const list = listArg || filteredApps(); const Tt = T(); const c = Tt.export.csvCols;
     const mk = (a) => {
       const mt = (a.midNegTags || [])[0];
-      return [a.legacyRank, a.id, a.title, a.dev, a.locale, ggLabel(a.gg), a.score, a.ratings, a.installs, a.lowShare,
-        a.productScore, a.topProductPain ? tagLabel(a.topProductPain) : "", a.topProductShare,
+      return [a.rank, roleLabel(a), a.id, a.title, a.dev, a.locale, ggLabel(a.gg), a.score, a.ratings, a.installs, a.lowShare,
+        a.productScore, a.benchmarkScore || 0, a.topProductPain ? tagLabel(a.topProductPain) : "", a.topProductShare,
         a.topMonoPain ? tagLabel(a.topMonoPain) : "", a.topMonoShare,
-        a.topStrength ? tagLabel(a.topStrength) : "", a.topStrengthShare,
+        a.strengthTop ? tagLabel(a.strengthTop) : "", a.strengthTopShare,
         mt ? tagLabel(mt[0]) : "", a.nLow, a.n3, a.n4 + a.n5, positioning(a), a.url];
     };
-    const header = [c.rank, c.appId, c.title, c.developer, c.locale, c.genre, c.score, c.ratings, c.installs, c.lowShare, c.productScore, c.productPain, c.productShare, c.monoPain, c.monoShare, c.strength, "strengthShare", c.midNeg, c.nLow, c.n3, c.n45, c.positioning, c.url];
+    const header = [c.rank, c.role, c.appId, c.title, c.developer, c.locale, c.genre, c.score, c.ratings, c.installs, c.lowShare, c.productScore, c.benchmarkScore, c.productPain, c.productShare, c.monoPain, c.monoShare, c.strength, "strengthShare", c.midNeg, c.nLow, c.n3, c.n45, c.positioning, c.url];
     const rows = list.map(a => mk(a).map(csvCell).join(","));
     download(`appradar-${state.meta.generatedDay}.csv`, "\ufeff" + header.map(csvCell).join(",") + "\r\n" + rows.join("\r\n"), "text/csv;charset=utf-8");
     toast(t("export.csvDone"));
@@ -1146,6 +1220,14 @@
       lines.push(`- Play: ${a.url}`);
       lines.push("");
     });
+    const benchTop = state.apps.filter(a => roleOf(a) === "benchmark").sort((a, b) => (b.benchmarkScore || 0) - (a.benchmarkScore || 0)).slice(0, 10);
+    lines.push(`## ${w.benchmarkBlock}`);
+    lines.push(`_${w.benchmarkBlockSub}_`);
+    lines.push("");
+    lines.push(`| # | ${Tt.table.app} | ${Tt.labels.rating} | ${Tt.labels.reviewShort} | ${Tt.labels.installs} | ${Tt.labels.benchmarkScore} | ${Tt.labels.benchmarkTop} |`);
+    lines.push("|---|---|---:|---:|---:|---:|---|");
+    benchTop.forEach((a, i) => lines.push(`| ${i + 1} | ${String(a.title).replace(/\|/g, "/")} | ${a.score != null ? a.score.toFixed(2) : "—"} | ${fmtCompact(a.ratings || 0)} | ${fmtInstalls(a.installs)} | ${(a.benchmarkScore || 0).toFixed(1)} | ${a.strengthTop ? tagLabel(a.strengthTop) + " " + pct(a.strengthTopShare) : "—"} |`));
+    lines.push("");
     lines.push(`## ${w.copyBlock}`);
     PRODUCT_POS.concat(MONO_POS).filter(id => (m.aggregate.tags[id] || {}).high > 0).sort((a, b) => m.aggregate.tags[b].high - m.aggregate.tags[a].high).slice(0, 8).forEach(id => {
       lines.push(`- **${tagLabel(id)}** (${fmt(m.aggregate.tags[id].high)}): ${tagText(id)}`);
@@ -1169,8 +1251,8 @@
     const mt = (app.midNegTags || [])[0];
     lines.push(`# ${CFG.APP_NAME} — ${app.title}`);
     lines.push("");
-    lines.push(`- ${Tt.labels.rating}: ${app.score != null ? app.score.toFixed(2) : "—"} (${fmt(app.ratings)})`);
-    lines.push(`- ${Tt.labels.installs}: ${fmtInstalls(app.installs)}`);
+    lines.push(`- ${Tt.labels.rating}: ${app.score != null ? app.score.toFixed(2) : "—"} (${fmt(app.ratings)} ${Tt.labels.reviewShort}) · ${roleLabel(app)}`);
+    lines.push(`- ${Tt.labels.installs}: ${fmtInstalls(app.installs)}${roleOf(app) === "benchmark" ? ` · ${Tt.labels.benchmarkScore} ${(app.benchmarkScore || 0).toFixed(1)} (#${app.benchmarkRank})` : ""}`);
     lines.push(`- ${Tt.labels.lowShare}: ${pct(app.lowShare)}`);
     lines.push(`- ${Tt.labels.productScore}: ${(app.productScore || 0).toFixed(3)} (#${app.productRank}) · ${Tt.labels.opportunityScore}: #${app.legacyRank}`);
     lines.push(`- ${Tt.labels.productCore}: ${pct(app.productShare)} · ${Tt.labels.monoOps}: ${pct(app.monoShare)}`);

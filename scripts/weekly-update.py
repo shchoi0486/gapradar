@@ -109,12 +109,19 @@ def collect(apps, research, stats, limit=None, no_suggest=False):
     if not no_suggest:
         refresh_suggest(research, stats, limit=(8 if limit else None))
 
+    bench_seed = json.load(open(os.path.join(HERE, "seed_benchmark.json"), encoding="utf-8"))
+    bench_ids = {e["appId"] for e in bench_seed}
+
     selected, raw_low, raw_high = [], {}, {}
     for i, a in enumerate(apps):
         if limit and i >= limit:
             break
         aid = a["appId"]
         lang, country = a["_locale"]
+        # 벤치마킹 앱(평점 4.2★+·설치 1M+)은 4~5★ 강점 리뷰를 더 촘촘히 수집
+        low_plan = ((1, 60), (2, 40)) if aid in bench_ids else ((1, 100), (2, 50))
+        high_plan = ((5, 100), (4, 100), (3, 60)) if aid in bench_ids else ((5, 60), (4, 50), (3, 60))
+        high_newest_plan = ((5, 80),) if aid in bench_ids else ()
 
         def _app(aid=aid, lang=lang, country=country):
             return gp_app(aid, lang=lang, country=country)
@@ -129,7 +136,7 @@ def collect(apps, research, stats, limit=None, no_suggest=False):
         pace()
 
         low_rows = []
-        for score, cnt in ((1, 100), (2, 50)):
+        for score, cnt in low_plan:
             def _low(aid=aid, lang=lang, country=country, score=score, cnt=cnt):
                 return reviews(aid, lang=lang, country=country, sort=Sort.NEWEST, count=cnt, filter_score_with=score)[0]
             rv = with_retry(_low, f"reviews:{aid}:{score}", stats)
@@ -138,10 +145,16 @@ def collect(apps, research, stats, limit=None, no_suggest=False):
         raw_low[aid] = [clean_review(r) for r in low_rows]
 
         high_rows = []
-        for score, cnt in ((5, 60), (4, 50), (3, 60)):
+        for score, cnt in high_plan:
             def _hi(aid=aid, lang=lang, country=country, score=score, cnt=cnt):
                 return reviews(aid, lang=lang, country=country, sort=Sort.MOST_RELEVANT, count=cnt, filter_score_with=score)[0]
             rv = with_retry(_hi, f"reviews:{aid}:{score}", stats)
+            high_rows.extend(rv or [])
+            pace()
+        for score, cnt in high_newest_plan:
+            def _hi2(aid=aid, lang=lang, country=country, score=score, cnt=cnt):
+                return reviews(aid, lang=lang, country=country, sort=Sort.NEWEST, count=cnt, filter_score_with=score)[0]
+            rv = with_retry(_hi2, f"reviews:{aid}:{score}:newest", stats)
             high_rows.extend(rv or [])
             pace()
         raw_high[aid] = [clean_review(r) for r in high_rows]
@@ -181,6 +194,19 @@ def main():
         dst = os.path.join(research, dst_name)
         if not os.path.exists(dst):
             shutil.copyfile(os.path.join(HERE, src_name), dst)
+    # 벤치마킹(잘된 인기앱) 시드도 주간 수집 대상에 합친다
+    seed_bench = json.load(open(os.path.join(HERE, "seed_benchmark.json"), encoding="utf-8"))
+    sel_path = os.path.join(research, "selected_apps.json")
+    sel = json.load(open(sel_path, encoding="utf-8"))
+    have = {a["appId"] for a in sel}
+    added = 0
+    for b in seed_bench:
+        if b["appId"] not in have:
+            sel.append({"appId": b["appId"], "_locale": b["_locale"], "title": b.get("seedTitle")})
+            added += 1
+    if added:
+        json.dump(sel, open(sel_path, "w", encoding="utf-8"), ensure_ascii=False)
+        log(f"benchmark seeds appended to selected_apps: {added}")
 
     stats = {"started": datetime.now(KST).isoformat(), "requests": 0, "rate429": 0, "errors": []}
     t0 = time.time()

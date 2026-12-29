@@ -4,7 +4,7 @@
 출력: work/gapradar/data/{apps.json, meta.json, reviews/<appId>.json}
 사용: python3 build_data.py [--research DIR] [--out DIR]
 """
-import argparse, json, os, sys, re
+import argparse, json, os, sys, re, math
 from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
 
@@ -192,6 +192,8 @@ def main(argv=None):
     os.makedirs(os.path.join(outdir, "reviews"), exist_ok=True)
 
     sel = load_json(research, "selected_apps.json")
+    bench_seed = load_json(HERE, "seed_benchmark.json", []) or []
+    BENCH_IDS = {e["appId"] for e in bench_seed}
     low = load_json(research, "raw_reviews.json", {})
     high = load_json(research, "raw_reviews_high.json", {})
     top5_path = os.path.join(research, "opportunities_top5.json")
@@ -243,10 +245,20 @@ def main(argv=None):
         loc = (a.get("_locale") or ["ko"])[0]
         sigs = list(top5_by_id.get(aid, {}).get("demandSignals") or []) or signals_for(aid, loc, suggest_map)
         title_local = a.get("title")
+        role = "benchmark" if aid in BENCH_IDS else "gap"
+        ratings_n = a.get("ratings") or 0
+        n_high = an["n4"] + an["n5"]
+        # 4~5★ 강점 집중도: 앱의 대표 강점 태그(구체 태그 우선, 없으면 핵심 기능 강점)와 그 비중
+        spec_pos = [(tg, cnt) for tg, cnt in an["highPosTags"] if tg != "c_feature_pos"]
+        if spec_pos and n_high:
+            strength_top, strength_top_cnt = spec_pos[0]
+        else:
+            strength_top, strength_top_cnt = an["topStrength"], round(an["topStrengthShare"] * n_high)
+        strength_top_share = round((strength_top_cnt or 0) / n_high, 3) if n_high else 0.0
         meta = {
-            "id": aid, "title": a.get("title"), "dev": a.get("developer"),
+            "id": aid, "title": a.get("title"), "dev": a.get("developer"), "role": role,
             "locale": loc, "genre": a.get("genre") or "", "gg": gg,
-            "score": a.get("score"), "ratings": a.get("ratings") or 0,
+            "score": a.get("score"), "ratings": ratings_n, "reviews_count": ratings_n,
             "reviewsText": a.get("reviews") or 0, "installs": a.get("minInstalls") or 0,
             "realInstalls": a.get("realInstalls"), "histogram": a.get("histogram") or [0, 0, 0, 0, 0],
             "lowShare": an["lowShare"], "fresh": an["fresh"],
@@ -254,7 +266,9 @@ def main(argv=None):
             "iap": a.get("inAppProductPrice"), "updated": a.get("lastUpdatedOn"), "released": a.get("released"),
             "url": a.get("url") or f"https://play.google.com/store/apps/details?id={aid}",
             "devSite": a.get("developerWebsite") or None,
-            "nLow": an["nLow"], "n3": an["n3"], "n4": an["n4"], "n5": an["n5"],
+            "nLow": an["nLow"], "n3": an["n3"], "n4": an["n4"], "n5": an["n5"], "nHigh": n_high,
+            "strengthTop": strength_top, "strengthTopShare": strength_top_share,
+            "strengthFocus": strength_top_share,
             "productShare": an["productShare"], "monoShare": an["monoShare"],
             "pureMonoShare": an["pureMonoShare"], "pureProdShare": an["pureProdShare"], "bothShare": an["bothShare"],
             "topProductPain": an["topProductPain"], "topProductShare": an["topProductShare"],
@@ -279,16 +293,41 @@ def main(argv=None):
         reviews_out[aid] = {"appId": aid, "counts": {str(k): v for k, v in sorted(counts.items())}, "n": len(rows), "reviews": rev_rows}
         total_reviews += len(rows)
 
-    # 순위
-    by_legacy = sorted(apps_meta, key=lambda x: -(x["legacyScore"] or 0))
+    # 역할 구분 & 점수
+    gap_apps = [m for m in apps_meta if m.get("role") != "benchmark"]
+    bench_apps = [m for m in apps_meta if m.get("role") == "benchmark"]
+    for m in apps_meta:
+        if m.get("role") == "benchmark" and (m.get("score") or 0) > 0 and (m.get("ratings") or 0) > 0 and (m.get("installs") or 0) > 0:
+            # 따라할 인기앱 점수 = 평점 × log10(리뷰 수) × log10(설치 수) × 4~5★ 강점 집중도
+            m["benchmarkScore"] = round(m["score"] * math.log10(m["ratings"]) * math.log10(m["installs"]) * max(0.01, m.get("strengthFocus") or 0), 3)
+        else:
+            m["benchmarkScore"] = 0
+
+    # 틈새 기회 랭킹 (gap 앱끼리)
+    by_legacy = sorted(gap_apps, key=lambda x: -(x["legacyScore"] or 0))
     for i, m in enumerate(by_legacy, 1):
         m["legacyRank"] = i
-    by_prod = sorted(apps_meta, key=lambda x: -(x["productScore"] or 0))
+    by_prod = sorted(gap_apps, key=lambda x: -(x["productScore"] or 0))
     for i, m in enumerate(by_prod, 1):
         m["productRank"] = i
-    by_prod_density = sorted(apps_meta, key=lambda x: -(x["productScoreDensity"] or 0))
+    by_prod_density = sorted(gap_apps, key=lambda x: -(x["productScoreDensity"] or 0))
     for i, m in enumerate(by_prod_density, 1):
         m["productDensityRank"] = i
+    # 따라할 인기앱 랭킹 (benchmark 앱끼리)
+    by_bench = sorted(bench_apps, key=lambda x: -(x["benchmarkScore"] or 0))
+    for i, m in enumerate(by_bench, 1):
+        m["benchmarkRank"] = i
+
+    # 기본 통합 랭킹 = 역할별 1위를 100점으로 환산한 정규화 점수
+    max_legacy = max([m.get("legacyScore") or 0 for m in gap_apps] + [1e-9])
+    max_bench = max([m.get("benchmarkScore") or 0 for m in bench_apps] + [1e-9])
+    for m in apps_meta:
+        if m.get("role") == "benchmark":
+            m["rankScore"] = round(100.0 * (m.get("benchmarkScore") or 0) / max_bench, 2)
+        else:
+            m["rankScore"] = round(100.0 * (m.get("legacyScore") or 0) / max_legacy, 2)
+    for i, m in enumerate(sorted(apps_meta, key=lambda x: (-(x.get("rankScore") or 0), -(x.get("score") or 0))), 1):
+        m["rank"] = i
 
     agg = ga.aggregate(apps_an, apps_meta)
 
@@ -305,7 +344,8 @@ def main(argv=None):
         "generatedAt": generated,
         "generatedDay": datetime.now(KST).strftime("%Y-%m-%d"),
         "totals": {
-            "apps": len(apps_meta), "reviews": total_reviews,
+            "apps": len(apps_meta), "gapApps": len(gap_apps), "benchmarkApps": len(bench_apps),
+            "reviews": total_reviews, "ratingsTotal": sum(m.get("ratings") or 0 for m in apps_meta),
             "low": sum(1 for _ in []) or sum(v["nLow"] for v in apps_an),
             "mid": sum(v["n3"] for v in apps_an),
             "high": sum(v["n4"] + v["n5"] for v in apps_an),
@@ -313,14 +353,15 @@ def main(argv=None):
             "s4": star_counts.get("4", 0), "s5": star_counts.get("5", 0),
             "locales": dict(loc_counts), "genres": dict(gg_counts),
         },
-        "funnel": {"keywords": 90, "uniqueAppsScanned": 1881, "detailsChecked": 212, "candidates": 123, "addressable": len(apps_meta),
+        "funnel": {"keywords": 90, "uniqueAppsScanned": 1881, "detailsChecked": 212, "candidates": 123, "addressable": len(gap_apps), "benchmark": len(bench_apps),
                    "lowReviews": sum(v["nLow"] for v in apps_an), "highReviews": sum(v["n4"] + v["n5"] + v["n3"] for v in apps_an)},
-        "method": "google-play-scraper 1.4.0 (search/app/reviews) + Google suggest. 1~2★ newest (1★100·2★50/app) + 3★60·4★50·5★60 most-relevant. Rate limit 1.0~1.5s + 429 exponential backoff. Tag classifier: ko/en keyword dictionary (multi-label), split into Monetization/Ops vs Product Core.",
+        "method": "google-play-scraper 1.4.0 (search/app/reviews) + Google suggest. Gap apps: 1~2★ newest (1★100·2★50/app) + 3★60·4★50·5★60 most-relevant. Benchmark apps (4.2★+ · 1M+ installs): 5★100·4★100·3★60 most-relevant + 5★80·2★40·1★60 newest. Rate limit 1.0~1.5s + 429 exponential backoff. Tag classifier: ko/en keyword dictionary (multi-label), split into Monetization/Ops vs Product Core.",
+        "rankRules": {"gap": "틈새 기회 랭킹 = log10(평점 수) × (1 − 평점/5) × 1~2★ 비중 × 최상위 불만 집중도 × (0.5 + 0.5 × 2026 리뷰 비중)", "benchmark": "따라할 인기앱 랭킹 = 평점 × log10(리뷰 수) × log10(설치 수) × 4~5★ 강점 집중도", "default": "기본 통합 랭킹 = 역할별 랭킹 점수를 각 1위=100점으로 환산해 섞은 순위"},
         "tags": [{"id": t[0], "family": t[1], "pol": t[2]} for t in ga.TAGS],
         "tagOrder": ga.TAG_ORDER,
         "aggregate": agg,
         "top5": [{"rank": e["rank"], "appId": e["appId"], "title": e["app"], **TOP5_LOCAL.get(e["appId"], {})} for e in top5],
-        "sources": ["Google Play 공개 리뷰 (2026-12-25 수집)", "Google 자동완성 (suggestqueries.google.com)"],
+        "sources": ["Google Play 공개 리뷰·앱 정보 (한국어·영어)", "Google 자동완성 (suggestqueries.google.com)"],
     }
 
     with open(os.path.join(outdir, "apps.json"), "w", encoding="utf-8") as f:

@@ -1,0 +1,629 @@
+[
+ {
+  "appId": "com.socialnmobile.dictapps.notepad.color.note",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "컬러노트 메모장 - 노트 메모 위젯",
+  "seedGenre": "생산성",
+  "seedScore": 4.861,
+  "seedInstalls": "100,000,000+"
+ },
+ {
+  "appId": "com.dencreak.dlcalculator",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "똑똑계산기 - 다용도 계산기",
+  "seedGenre": "생산성",
+  "seedScore": 4.659,
+  "seedInstalls": "100,000,000+"
+ },
+ {
+  "appId": "com.cv.docscanner",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Document Scanner - PDF Creator",
+  "seedGenre": "생산성",
+  "seedScore": 4.74,
+  "seedInstalls": "100,000,000+"
+ },
+ {
+  "appId": "pdf.tap.scanner",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "PDF 출력이 가능한 카메라 스캐너 - 탭 스캐너 앱",
+  "seedGenre": "비즈니스",
+  "seedScore": 4.719,
+  "seedInstalls": "100,000,000+"
+ },
+ {
+  "appId": "com.gamma.scan",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "QR과 바코드 스캐너",
+  "seedGenre": "도구",
+  "seedScore": 4.76,
+  "seedInstalls": "500,000,000+"
+ },
+ {
+  "appId": "droom.sleepIfUCan",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "알라미 - 무조건 깨워주는 알람 시계",
+  "seedGenre": "생산성",
+  "seedScore": 4.807,
+  "seedInstalls": "50,000,000+"
+ },
+ {
+  "appId": "com.thegrizzlylabs.geniusscan.free",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Genius Scan - PDF Scanner",
+  "seedGenre": "비즈니스",
+  "seedScore": 4.872,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "com.voyagerx.scanner",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "vFlat Scan - PDF 스캐너, OCR",
+  "seedGenre": "생산성",
+  "seedScore": 4.789,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "com.komorebi.memo",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "메모장 - 간단한 메모, 노트 필기, 빠른 기록",
+  "seedGenre": "도구",
+  "seedScore": 4.887,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "com.alphainventor.filemanager",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "파일 관리자",
+  "seedGenre": "생산성",
+  "seedScore": 4.859,
+  "seedInstalls": "100,000,000+"
+ },
+ {
+  "appId": "com.zaz.translate",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Hi Translate - 채팅 번역기",
+  "seedGenre": "생산성",
+  "seedScore": 4.65,
+  "seedInstalls": "500,000,000+"
+ },
+ {
+  "appId": "com.digitalchemy.calculator.freedecimal",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Calculator Plus with History",
+  "seedGenre": "Tools",
+  "seedScore": 4.861,
+  "seedInstalls": "50,000,000+"
+ },
+ {
+  "appId": "com.x8bit.bitwarden",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Bitwarden Password Manager",
+  "seedGenre": "생산성",
+  "seedScore": 4.706,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "com.lrhsoft.shiftercalendar",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Work Shift Calendar",
+  "seedGenre": "Productivity",
+  "seedScore": 4.682,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "homeworkout.homeworkouts.noequipment",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "홈 트레이닝 - 기구가 필요 없습니다",
+  "seedGenre": "건강/운동",
+  "seedScore": 4.913,
+  "seedInstalls": "100,000,000+"
+ },
+ {
+  "appId": "sixpack.sixpackabs.absworkout",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "30일만에 식스팩 만들기 - 복근 운동",
+  "seedGenre": "건강/운동",
+  "seedScore": 4.947,
+  "seedInstalls": "100,000,000+"
+ },
+ {
+  "appId": "bodyfast.zero.fastingtracker.weightloss",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "단식 어플 - 간헐적 단식, 단식 타이머, 단식 추적기",
+  "seedGenre": "건강/운동",
+  "seedScore": 4.84,
+  "seedInstalls": "50,000,000+"
+ },
+ {
+  "appId": "org.iggymedia.periodtracker",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "생리달력 Flo: 생리주기관리와 예측,배란및 임신트래커",
+  "seedGenre": "건강/운동",
+  "seedScore": 4.809,
+  "seedInstalls": "100,000,000+"
+ },
+ {
+  "appId": "gymworkout.gym.gymlog.gymtrainer",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "헬스장 루틴 - 운동일지 & 헬스 기록",
+  "seedGenre": "건강/운동",
+  "seedScore": 4.896,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "pedometer.steptracker.calorieburner.stepcounter",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Step Counter - Pedometer",
+  "seedGenre": "Health & Fitness",
+  "seedScore": 4.826,
+  "seedInstalls": "100,000,000+"
+ },
+ {
+  "appId": "com.popularapp.periodcalendar",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Period Calendar Period Tracker",
+  "seedGenre": "Health & Fitness",
+  "seedScore": 4.884,
+  "seedInstalls": "100,000,000+"
+ },
+ {
+  "appId": "com.finch.finch",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Finch: Self-Care Pet",
+  "seedGenre": "Health & Fitness",
+  "seedScore": 4.882,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "watertracker.waterreminder.watertrackerapp.drinkwater",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Water Tracker: Water Reminder",
+  "seedGenre": "Health & Fitness",
+  "seedScore": 4.765,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "com.nutrition.technologies.Fitia",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Fitia: Calorie Counter & Diet",
+  "seedGenre": "Health & Fitness",
+  "seedScore": 4.852,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "com.hevy",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Hevy - 헬스일지 운동기록 피트니스앱",
+  "seedGenre": "건강/운동",
+  "seedScore": 4.949,
+  "seedInstalls": "5,000,000+"
+ },
+ {
+  "appId": "com.freeman.moneymanager",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "간편가계부 - 똑똑가계부,용돈 기입장, 편한가계부",
+  "seedGenre": "금융",
+  "seedScore": 4.941,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "com.realbyteapps.moneymanagerfree",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "편한가계부",
+  "seedGenre": "금융",
+  "seedScore": 4.748,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "com.dencreak.spbook",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "똑똑가계부 - 간편 자동 입력 가계부",
+  "seedGenre": "금융",
+  "seedScore": 4.74,
+  "seedInstalls": "5,000,000+"
+ },
+ {
+  "appId": "com.easy.currency.extra.androary",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "쉬운 환율 계산기",
+  "seedGenre": "금융",
+  "seedScore": 4.77,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "com.zotiger.accountbook",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "Money+가계부: 작고 신선한 오프라인 가계부",
+  "seedGenre": "금융",
+  "seedScore": 4.77,
+  "seedInstalls": "1,000,000+"
+ },
+ {
+  "appId": "com.youneedabudget.evergreen.app",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "YNAB",
+  "seedGenre": "Finance",
+  "seedScore": 4.603,
+  "seedInstalls": "1,000,000+"
+ },
+ {
+  "appId": "com.tribab.tricount.android",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "tricount: Split & Settle Bills",
+  "seedGenre": "Finance",
+  "seedScore": 4.607,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "com.mhriley.spendingtracker",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Spending Tracker",
+  "seedGenre": "Finance",
+  "seedScore": 4.692,
+  "seedInstalls": "1,000,000+"
+ },
+ {
+  "appId": "mydiary.journal.diary.diarywithlock.diaryjournal.secretdiary",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "마이 다이어리-일기, 그림일기, 일기장, 기분 일기장",
+  "seedGenre": "라이프스타일",
+  "seedScore": 4.583,
+  "seedInstalls": "50,000,000+"
+ },
+ {
+  "appId": "net.daylio",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "데일리오 - 일기, 기분일기장, 다이어리, 일기장",
+  "seedGenre": "라이프스타일",
+  "seedScore": 4.711,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "habittracker.todolist.tickit.daily.planner",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "습관 트래커, 해야 할 일 목록: Tick It",
+  "seedGenre": "라이프스타일",
+  "seedScore": 4.851,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "it.mm.android.relaxrain",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "릴랙스 빗소리: 수면 소리 & 백색소음",
+  "seedGenre": "라이프스타일",
+  "seedScore": 4.752,
+  "seedInstalls": "5,000,000+"
+ },
+ {
+  "appId": "com.diffathy.bbapp",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "PenCake - 심플한 글쓰기 노트, 일기장, 메모장",
+  "seedGenre": "라이프스타일",
+  "seedScore": 4.856,
+  "seedInstalls": "1,000,000+"
+ },
+ {
+  "appId": "com.aboutjsp.memowidget",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "메모위젯 - 쉬운 노트, 할일 관리",
+  "seedGenre": "라이프스타일",
+  "seedScore": 4.81,
+  "seedInstalls": "1,000,000+"
+ },
+ {
+  "appId": "com.thehungrywasp.iamsober",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "I Am Sober",
+  "seedGenre": "Lifestyle",
+  "seedScore": 4.749,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "com.northstar.gratitude",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Gratitude: Self-Care Journal",
+  "seedGenre": "Lifestyle",
+  "seedScore": 4.876,
+  "seedInstalls": "5,000,000+"
+ },
+ {
+  "appId": "com.urbandroid.sleep",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Sleep as Android: 회전 알람",
+  "seedGenre": "라이프스타일",
+  "seedScore": 4.689,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "com.hp.pregnancy.lite",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "Pregnancy + | Tracker App",
+  "seedGenre": "출산/육아",
+  "seedScore": 4.8,
+  "seedInstalls": "50,000,000+"
+ },
+ {
+  "appId": "us.mitene",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "FamilyAlbum - 패밀리 앨범",
+  "seedGenre": "출산/육아",
+  "seedScore": 4.856,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "yducky.application.babytime",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "베이비타임 - BabyTime (수유, 육아, 일기)",
+  "seedGenre": "출산/육아",
+  "seedScore": 4.94,
+  "seedInstalls": "1,000,000+"
+ },
+ {
+  "appId": "com.babycenter.pregnancytracker",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Pregnancy App & Baby Tracker",
+  "seedGenre": "Parenting",
+  "seedScore": 4.875,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "com.ichi2.anki",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "AnkiDroid Flashcards",
+  "seedGenre": "Education",
+  "seedScore": 4.731,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "simple.babytracker.newbornfeeding.babycare",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Baby Tracker - Breastfeeding",
+  "seedGenre": "Parenting",
+  "seedScore": 4.9,
+  "seedInstalls": "1,000,000+"
+ },
+ {
+  "appId": "com.hecorat.screenrecorder.free",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "화면녹화앱 - 영상찍는앱 - AZ 스크린 레코더",
+  "seedGenre": "동영상 플레이어/편집기",
+  "seedScore": 4.806,
+  "seedInstalls": "100,000,000+"
+ },
+ {
+  "appId": "com.splendapps.voicerec",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "녹음기 - 음성 녹음 앱",
+  "seedGenre": "음악/오디오",
+  "seedScore": 4.795,
+  "seedInstalls": "100,000,000+"
+ },
+ {
+  "appId": "photo.editor.photoeditor.photoeditorpro",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Photo Editor - Polish",
+  "seedGenre": "Photography",
+  "seedScore": 4.801,
+  "seedInstalls": "100,000,000+"
+ },
+ {
+  "appId": "com.niksoftware.snapseed",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Snapseed",
+  "seedGenre": "Photography",
+  "seedScore": 4.751,
+  "seedInstalls": "100,000,000+"
+ },
+ {
+  "appId": "com.media.bestrecorder.audiorecorder",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Voice Recorder",
+  "seedGenre": "Music & Audio",
+  "seedScore": 4.863,
+  "seedInstalls": "50,000,000+"
+ },
+ {
+  "appId": "com.ezhld.recipe",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "요리백과 만개의레시피",
+  "seedGenre": "식음료",
+  "seedScore": 4.794,
+  "seedInstalls": "5,000,000+"
+ },
+ {
+  "appId": "meal.planner",
+  "_locale": [
+   "ko",
+   "kr"
+  ],
+  "seedTitle": "식단표 - 주간 식단·레시피·장보기·칼로리 계산",
+  "seedGenre": "식음료",
+  "seedScore": 4.9,
+  "seedInstalls": "1,000,000+"
+ },
+ {
+  "appId": "com.l",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Grocery Shopping List Listonic",
+  "seedGenre": "Shopping",
+  "seedScore": 4.613,
+  "seedInstalls": "10,000,000+"
+ },
+ {
+  "appId": "com.headcode.ourgroceries",
+  "_locale": [
+   "en",
+   "us"
+  ],
+  "seedTitle": "Our Groceries Shopping List",
+  "seedGenre": "Shopping",
+  "seedScore": 4.724,
+  "seedInstalls": "1,000,000+"
+ }
+]

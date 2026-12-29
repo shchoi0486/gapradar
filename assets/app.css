@@ -430,3 +430,27 @@ table.grid td.mono{font-variant-numeric:tabular-nums}
   .export-btns{width:100%}
   .export-btns .btn{flex:1 1 auto}
 }
+
+/* ---------- v2: ranking badges · role pills · rule line ---------- */
+.rank-col{flex:0 0 25px;display:flex;justify-content:flex-start}
+.rank-b{display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:21px;padding:0 4px;border-radius:7px;font-size:11px;font-weight:800;letter-spacing:-.01em;background:var(--fill);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.rank-b.top{background:var(--ink);color:#fff}
+.app-row{gap:9px}
+.app-pain .tag{padding:0 7px;font-size:11px}
+.app-rating.hi{color:var(--blue)}
+.app-rating.lo{color:var(--coral-ink)}
+.app-rating.hi .st{color:var(--blue)}
+.app-rating.lo .st{color:var(--coral)}
+.tag .sep{opacity:.5;flex:0 0 auto}
+.tag .ttl{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rank-rule{font-size:10.5px;line-height:1.45;color:var(--ink-3);margin:-3px 2px 9px;font-weight:500}
+.role-pill{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-size:10.5px;font-weight:700;background:var(--fill);color:var(--ink-2);white-space:nowrap}
+.role-pill.benchmark{background:var(--blue-soft);color:var(--blue-ink)}
+.role-pill.gap{background:var(--coral-soft);color:var(--coral-ink)}
+.rank-n{font-size:10px;font-weight:700;opacity:.65;margin-left:4px}
+@media (max-width:420px){.app-meta{font-size:12px}}
+
+.app-name-row{overflow:hidden}
+.app-name{flex:1 1 auto;min-width:0}
+.app-main{overflow:hidden}
+.app-pain{overflow:hidden}

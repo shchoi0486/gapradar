@@ -16,13 +16,14 @@ window.APPRADAR_I18N = {
     meta: { title: "AppRadar — Play 스토어 리뷰 틈새 레이더", tagline: "Play 리뷰 틈새 레이더" },
     nav: { explore: "탐색", trends: "트렌드", saved: "저장", report: "리포트", home: "홈" },
     app: {
-      chipsAll: "전체", chipsLens: "제품 본질만", chipsLow50: "1~2★ 50%+", chipsHot: "인기 기회",
+      chipsAll: "전체 랭킹", chipsGap: "🔥 틈새 기회", chipsBenchmark: "⭐ 따라할 인기앱", chipsLens: "제품 본질만", chipsTop: "리뷰·다운 TOP", chipsLow50: "1~2★ 50%+", chipsHot: "인기 기회",
       filter: "필터", filterTitle: "필터", count: "{n}개 앱", nApps: "{n}개 앱 보기", clear: "초기화", noResults: "조건에 맞는 앱이 없습니다",
       quickReset: "필터 초기화", quickHint: "필터 적용됨"
     },
     sheet: {
       category: "카테고리", language: "언어", installs: "최소 설치", rating: "평점 구간", productPain: "제품 불만 유형",
-      monoPain: "수익화 불만", sort: "정렬", savedOnly: "★ 북마크한 앱만", reset: "초기화", apply: "적용", title: "필터"
+      monoPain: "수익화 불만", sort: "정렬", savedOnly: "★ 북마크한 앱만", reset: "초기화", apply: "적용", title: "필터",
+      appType: "앱 유형", typeAll: "전체", typeGap: "틈새 기회 (불만)", typeBenchmark: "따라할 인기앱 (고평점)", minReviews: "최소 리뷰 수"
     },
     detail: { back: "뒤로", exportApp: "앱 리포트", exportAppMd: "이 앱 리포트 내보내기" },
     saved: {
@@ -39,7 +40,7 @@ window.APPRADAR_I18N = {
       exportBookmarks: "북마크 JSON", weeklySub: "주간 요약", nextIssue: "다음 자동 수집", issue: "이슈"
     },
     kpi: {
-      apps: "진입 가능 앱", reviews: "분석 리뷰", low: "1~2★", mid: "3★", high: "4~5★", updated: "업데이트", method: "수집 간격 1.0~1.5초·429 백오프"
+      apps: "전체 앱", reviews: "분석 리뷰", low: "1~2★", mid: "3★", high: "4~5★", updated: "업데이트", gap: "틈새 기회", benchmark: "따라할 인기앱", method: "수집 간격 1.0~1.5초·429 백오프"
     },
     labels: {
       productCore: "제품 본질", monoOps: "수익화·운영", productCoreSub: "기능·디자인·안정성·백업",
@@ -49,17 +50,19 @@ window.APPRADAR_I18N = {
       lowShare: "1~2★ 비중", installs: "설치", rating: "평점", ratings: "평점 수", updated: "최근 업데이트",
       openPlay: "Google Play ↗", save: "북마크", saved: "북마크됨", compareAdd: "비교함 추가", compareIn: "비교함에 있음",
       close: "닫기", top5: "TOP", none: "—", all: "전체", yes: "가능", caution: "주의", no: "제한",
-      productPain: "제품 불만 TOP", monoPain: "수익화·운영 불만", strengthTop: "4~5★ 강점 TOP", midSignal: "3★ 아쉬움 TOP",
+      productPain: "제품 불만 TOP", monoPain: "수익화·운영 불만", strengthTop: "4~5★ 강점 TOP", benchmarkTop: "따라할 강점 TOP", painTop: "불만 TOP", roleGap: "틈새 기회", roleBenchmark: "따라할 인기앱", benchmarkScore: "따라할 점수", reviewShort: "리뷰", midSignal: "3★ 아쉬움 TOP",
       opportunityScore: "기회 점수", productScore: "제품 기회 점수", rank: "순위", app: "앱", lowStar: "1~2★", fresh: "2026 리뷰 비중",
       appsFound: "개 앱", reviewsFound: "건 리뷰"
     },
     filters: {
       search: "앱·개발사·불만 키워드 검색…", language: "언어", allLang: "전체 언어", ko: "한국어", en: "English",
       genre: "카테고리", allGenre: "전체 카테고리", minInstalls: "최소 설치", any: "전체", scoreRange: "평점 구간", anyRating: "전체 평점",
-      rLow: "2.5 – 3.2", rMid: "3.2 – 3.6", rHigh: "3.6 – 4.1",
+      rLow: "2.5 – 3.2", rMid: "3.2 – 3.6", rHigh: "3.6 – 4.1", r42plus: "4.2★+ (잘된 앱)", r36to42: "3.6 – 4.2", r32to36: "3.2 – 3.6", r25to32: "2.5 – 3.2",
+      minReviews: "최소 리뷰 수", rev1e4: "1만+", rev5e4: "5만+", rev1e5: "10만+", rev5e5: "50만+",
+      sortRank: "기본 랭킹순", sortBenchmark: "따라할 인기앱순", sortReviews: "리뷰 많은순", sortScoreDesc: "평점 높은순", sortScoreAsc: "평점 낮은순", sortTop: "리뷰·다운 TOP순",
       productPain: "제품 불만 유형", anyProduct: "전체 제품 불만", monoPain: "수익화 불만", anyMono: "전체",
       sort: "정렬", sortOpportunity: "기회 점수순", sortProduct: "제품 기회 점수순", sortDensity: "제품 불만 밀도순",
-      sortLowScore: "평점 낮은순", sortInstalls: "설치 많은순", sortFresh: "최신 리뷰 비중순", sortStrength: "4~5★ 강점 집중도순",
+      sortLowScore: "평점 낮은순", sortInstalls: "설치 많은순", sortFresh: "최신 리뷰 비중순", sortStrength: "4~5★ 강점순",
       lensTitle: "제품 본질만 보기", lensDesc: "광고·유료 불만 제외 · 기능·디자인·안정성 평가만으로 재정렬",
       savedOnly: "북마크만", reset: "초기화", export: "내보내기", exportCsv: "CSV", exportJson: "JSON", exportMd: "Markdown 리포트",
       showing: "표시", of: "/", lensOnNote: "제품 본질 피드백이 30% 이상인 앱만 · 수익화 불만은 가려지고 제품 기회 점수순으로 재정렬됨",
@@ -75,7 +78,7 @@ window.APPRADAR_I18N = {
       splitMono: "수익화·운영만", splitOther: "분류 외(기타)",
       overviewLeft: "1~2★ 불만 분포", overviewRight: "벤치마킹 요약",
       benchmarkTitle: "🌟 4~5★가 칭찬한 강점", balancedTitle: "⚖️ 3★가 말하는 장단점", painTitle: "⚠️ 1~2★ 개선 기회",
-      positioning: "1인 개발 포지셔닝", demand: "Google 자동완성 수요 신호 (실측)", feasibility: "OS·정책 한계 체크",
+      positioning: "1인 개발 포지셔닝", benchmarkPositioning: "따라할 포인트", demand: "Google 자동완성 수요 신호 (실측)", feasibility: "OS·정책 한계 체크",
       strengths: { intro: "4~5★ 리뷰에서 반복되는 칭찬 포인트입니다. 그대로 따라 하면 첫 별점을 지킬 확률이 높아집니다.", empty: "수집된 4~5★ 리뷰가 부족해 강점 분석이 제한됩니다.", monoPraise: "수익화·운영 호평 (4~5★)", copy: "따라할 점" },
       balanced: { intro: "3★는 가장 객관적인 리뷰입니다. 인정하는 점과 아쉬워하는 점을 함께 보여줍니다.", posTitle: "3★가 인정한 점", negTitle: "3★가 아쉬워한 점", quotesTitle: "3★ 대표 리뷰", empty: "수집된 3★ 리뷰가 없습니다." },
       pain: { intro: "1~2★ 리뷰를 '제품 본질 결함'과 '수익화·운영 불만'으로 나눴습니다. 왼쪽이 우리가 이길 수 있는 기능·디자인·안정성 결함입니다.", productTitle: "제품 본질 결함 (기능·디자인·안정성·백업)", monoTitle: "수익화·운영 불만 (광고·구독·환불·계정)", empty: "수집된 1~2★ 리뷰가 없습니다.", otherNote: "분류 외: 키워드로 잡히지 않은 기타 불만" },
@@ -83,7 +86,7 @@ window.APPRADAR_I18N = {
       starBucketN: "수집 리뷰", top5Label: "기회 TOP", productRankTxt: "제품 기준", emptyOverview: "수집된 리뷰가 없습니다."
     },
     trends: {
-      title: "평가 트렌드 & 카테고리 히트맵", sub: "15,526건의 리뷰를 별점대·제품 본질/수익화·카테고리별로 교차 분석했습니다.",
+      title: "평가 트렌드 & 카테고리 히트맵", sub: "{apps}개 앱 · {reviews}건의 리뷰를 별점대·제품 본질/수익화·카테고리별로 교차 분석했습니다.",
       tagTable: "태그별 별점 분포", tagTableSub: "4~5★ 강점 / 3★ 균형 / 1~2★ 불만 — 앱 커버리지와 함께",
       heatTitle: "카테고리 히트맵", heatSub: "어느 카테고리에서 어떤 평가가 폭발하는지 — 셀을 누르면 해당 앱 목록으로 이동",
       heatModes: { product: "제품 결함 (1~2★)", strength: "따라할 강점 (4~5★)", mono: "수익화·운영 불만 (1~2★)", mid: "3★ 아쉬움" },
@@ -98,6 +101,7 @@ window.APPRADAR_I18N = {
       issue: "이슈", preview: "무료 미리보기", pro: "PRO",
       heroTitle: "이번 주, 기능·디자인으로 이길 수 있는 틈새 Top", heroSub: "광고·구독 불만을 걷어내고 제품 본질 결함과 4~5★ 강점만으로 다시 계산한 주간 기회 목록입니다.",
       topOpportunities: "제품 기준 기회 Top 5", topOpportunitiesSub: "제품 기회 점수 = log₁₀(평점 수) × (1 − 평점/5) × 1~2★ 비중 × 제품 불만 집중도 × 신선도",
+      benchmarkBlock: "따라할 인기앱 Top 5", benchmarkBlockSub: "따라할 인기앱 점수 = 평점 × log₁₀(리뷰 수) × log₁₀(설치 수) × 4~5★ 강점 집중도",
       copyBlock: "이번 주 따라할 강점", copyBlockSub: "4~5★ 리뷰에서 가장 많이 칭찬받은 기능·디자인 포인트",
       midBlock: "3★가 말하는 개선 포인트", midBlockSub: "별점을 4로 올리려면 여기를 고치세요",
       monoBlock: "수익화·운영 주의 앱", monoBlockSub: "광고·구독·환불 불만은 제품 경쟁력과 별개로 관리",
@@ -113,9 +117,16 @@ window.APPRADAR_I18N = {
     },
     bookmarks: { title: "북마크한 기회", empty: "아직 북마크한 앱이 없습니다. 표의 ★를 눌러 관심 기회를 저장하세요.", note: "이 앱에 대한 메모 (예: 1차 후보, 다음 주 확인)", open: "상세 보기", remove: "삭제", saved: "북마크에 저장했습니다", removed: "북마크에서 삭제했습니다", export: "북마크 JSON 내보내기" },
     compare: { title: "기회 비교함", empty: "비교할 앱을 2개 이상 담아 보세요. 최대 4개까지 나란히 비교합니다.", add: "비교함에 추가", added: "비교함에 담았습니다", removed: "비교함에서 뺐습니다", full: "비교함은 최대 4개까지입니다", remove: "빼기", row: { title: "앱", score: "평점", installs: "설치", lowShare: "1~2★ 비중", productScore: "제품 기회 점수", productPain: "제품 불만 TOP", monoPain: "수익화·운영 불만", strength: "4~5★ 강점 TOP", midSignal: "3★ 아쉬움 TOP", positioning: "1인 개발 포지셔닝", open: "Google Play" } },
-    export: { csvDone: "CSV 다운로드 완료", jsonDone: "JSON 다운로드 완료", mdDone: "Markdown 리포트 다운로드 완료", csvCols: { rank: "순위", appId: "패키지", title: "앱", developer: "개발사", locale: "언어", genre: "카테고리", score: "평점", ratings: "평점수", installs: "설치", lowShare: "1~2★비중", productScore: "제품기회점수", productPain: "제품불만", productShare: "제품불만비율", monoPain: "수익화불만", monoShare: "수익화불만비율", strength: "4~5★강점", midNeg: "3★아쉬움", nLow: "1~2★리뷰수", n3: "3★리뷰수", n45: "4~5★리뷰수", positioning: "포지셔닝", url: "Play URL" } },
+    export: { csvDone: "CSV 다운로드 완료", jsonDone: "JSON 다운로드 완료", mdDone: "Markdown 리포트 다운로드 완료", csvCols: { rank: "순위", role: "앱유형", appId: "패키지", title: "앱", developer: "개발사", locale: "언어", genre: "카테고리", score: "평점", ratings: "리뷰수", installs: "설치", lowShare: "1~2★비중", productScore: "제품기회점수", benchmarkScore: "인기앱점수", productPain: "제품불만", productShare: "제품불만비율", monoPain: "수익화불만", monoShare: "수익화불만비율", strength: "4~5★강점", midNeg: "3★아쉬움", nLow: "1~2★리뷰수", n3: "3★리뷰수", n45: "4~5★리뷰수", positioning: "포지셔닝", url: "Play URL" } },
     mics: { copied: "복사했습니다", filtering: "필터 적용됨", dataError: "데이터를 불러오지 못했습니다. 새로고침해 주세요." },
-    footer: { company: "SeriesSnap", source: "데이터: Google Play 공개 리뷰·Google 자동완성 (2026-12-25 실측) · 리뷰 원문은 수집 당시 그대로 표시", disclaimer: "별점·리뷰는 Google Play 공개 데이터이며, 포지셔닝 문구는 수집 데이터를 바탕으로 자동 생성한 제안입니다." },
+    footer: { company: "SeriesSnap", source: "데이터: Google Play 공개 리뷰·앱 정보·Google 자동완성 ({day} 실측) · 리뷰 원문은 수집 당시 그대로 표시", disclaimer: "별점·리뷰는 Google Play 공개 데이터이며, 포지셔닝 문구는 수집 데이터를 바탕으로 자동 생성한 제안입니다." },
+    rankRule: {
+      default: "기본 통합 랭킹 = 틈새 기회 점수와 따라할 인기앱 점수를 역할별 1위=100점으로 환산해 합친 순위",
+      gap: "🔥 틈새 기회 랭킹 = log₁₀(평점 수) × (1 − 평점/5) × 1~2★ 비중 × 최상위 불만 집중도 × (0.5 + 0.5 × 2026 리뷰 비중)",
+      benchmark: "⭐ 따라할 인기앱 랭킹 = 평점 × log₁₀(리뷰 수) × log₁₀(설치 수) × 4~5★ 강점 집중도",
+      product: "제품 본질만 = 제품 불만 비중 30% 이상 앱만 남기고 제품 기회 점수로 재정렬",
+      top: "리뷰·다운 TOP = log₁₀(리뷰 수) × log₁₀(설치 수) 종합순"
+    },
     positioning: {
       tpl: "4~5★가 칭찬한 강점 '{strength}' — 그대로 살리고, 1~2★·3★가 지적한 '{pain}' — 먼저 없앤 1인 개발 대안. {fix} {mono} 가격은 {price}.",
       noPain: "뚜렷한 제품 결함 태그가 적으니 '기능 강점 + 깔끔한 UX'를 전면에 내세우고, 바뀐 부분을 매주 리뷰로 검증",
@@ -195,13 +206,14 @@ window.APPRADAR_I18N = {
     meta: { title: "AppRadar — Play Store review niche radar", tagline: "Play review niche radar" },
     nav: { explore: "Explore", trends: "Trends", saved: "Saved", report: "Report", home: "Home" },
     app: {
-      chipsAll: "All", chipsLens: "Product core only", chipsLow50: "1–2★ 50%+", chipsHot: "Popular picks",
+      chipsAll: "Overall ranking", chipsGap: "🔥 Niche gaps", chipsBenchmark: "⭐ Popular apps to copy", chipsLens: "Product core only", chipsTop: "Reviews · Downloads TOP", chipsLow50: "1–2★ 50%+", chipsHot: "Popular picks",
       filter: "Filter", filterTitle: "Filter", count: "{n} apps", nApps: "Show {n} apps", clear: "Clear", noResults: "No app matches these filters",
       quickReset: "Clear filters", quickHint: "Filters applied"
     },
     sheet: {
       category: "Category", language: "Language", installs: "Min installs", rating: "Rating", productPain: "Product pain type",
-      monoPain: "Monetization pain", sort: "Sort", savedOnly: "★ Saved only", reset: "Reset", apply: "Apply", title: "Filter"
+      monoPain: "Monetization pain", sort: "Sort", savedOnly: "★ Saved only", reset: "Reset", apply: "Apply", title: "Filter",
+      appType: "App type", typeAll: "All", typeGap: "Niche gap (complaints)", typeBenchmark: "Popular app to copy (high rating)", minReviews: "Min reviews"
     },
     detail: { back: "Back", exportApp: "App report", exportAppMd: "Export this app report" },
     saved: {
@@ -217,7 +229,7 @@ window.APPRADAR_I18N = {
       exportSubAll: "Based on all apps — download CSV · JSON · Markdown.", exportCsv: "CSV", exportJson: "JSON", exportMd: "Markdown report",
       exportBookmarks: "Bookmarks JSON", weeklySub: "Weekly summary", nextIssue: "Next auto-collection", issue: "Issue"
     },
-    kpi: { apps: "Addressable apps", reviews: "Reviews analyzed", low: "1–2★", mid: "3★", high: "4–5★", updated: "Updated", method: "1.0–1.5s pacing · 429 backoff" },
+    kpi: { apps: "All apps", reviews: "Reviews analyzed", low: "1–2★", mid: "3★", high: "4–5★", updated: "Updated", gap: "Niche gaps", benchmark: "Apps to copy", method: "1.0–1.5s pacing · 429 backoff" },
     labels: {
       productCore: "Product core", monoOps: "Monetization & ops", productCoreSub: "Features · design · stability · backup",
       monoSub: "Ads · subscription · refund · account",
@@ -226,17 +238,19 @@ window.APPRADAR_I18N = {
       lowShare: "1–2★ share", installs: "Installs", rating: "Rating", ratings: "Ratings", updated: "Last update",
       openPlay: "Google Play ↗", save: "Save", saved: "Saved", compareAdd: "Add to compare", compareIn: "In compare",
       close: "Close", top5: "TOP", none: "—", all: "All", yes: "Feasible", caution: "Caution", no: "Limited",
-      productPain: "Top product pain", monoPain: "Monetization pain", strengthTop: "Top 4–5★ strength", midSignal: "Top 3★ friction",
+      productPain: "Top product pain", monoPain: "Monetization pain", strengthTop: "Top 4–5★ strength", benchmarkTop: "Strength to copy TOP", painTop: "Complaint TOP", roleGap: "Niche gap", roleBenchmark: "Popular app to copy", benchmarkScore: "Copy score", reviewShort: "reviews", midSignal: "Top 3★ friction",
       opportunityScore: "Opportunity score", productScore: "Product opportunity score", rank: "Rank", app: "App", lowStar: "1–2★", fresh: "2026 review share",
       appsFound: "apps", reviewsFound: "reviews"
     },
     filters: {
       search: "Search app, developer, complaint keyword…", language: "Language", allLang: "All languages", ko: "한국어", en: "English",
       genre: "Category", allGenre: "All categories", minInstalls: "Min installs", any: "Any", scoreRange: "Rating range", anyRating: "Any rating",
-      rLow: "2.5 – 3.2", rMid: "3.2 – 3.6", rHigh: "3.6 – 4.1",
+      rLow: "2.5 – 3.2", rMid: "3.2 – 3.6", rHigh: "3.6 – 4.1", r42plus: "4.2★+ (proven)", r36to42: "3.6 – 4.2", r32to36: "3.2 – 3.6", r25to32: "2.5 – 3.2",
+      minReviews: "Min reviews", rev1e4: "10K+", rev5e4: "50K+", rev1e5: "100K+", rev5e5: "500K+",
+      sortRank: "Overall ranking", sortBenchmark: "Popular apps to copy", sortReviews: "Most reviews", sortScoreDesc: "Highest rating", sortScoreAsc: "Lowest rating", sortTop: "Reviews · Downloads TOP",
       productPain: "Product pain type", anyProduct: "Any product pain", monoPain: "Monetization pain", anyMono: "Any",
       sort: "Sort", sortOpportunity: "Opportunity score", sortProduct: "Product opportunity score", sortDensity: "Product pain density",
-      sortLowScore: "Lowest rating", sortInstalls: "Most installs", sortFresh: "Freshest reviews", sortStrength: "4–5★ strength share",
+      sortLowScore: "Lowest rating", sortInstalls: "Most installs", sortFresh: "Freshest reviews", sortStrength: "4–5★ strength",
       lensTitle: "Product core only", lensDesc: "Drop ads/paywall complaints · re-rank on features, design & stability",
       savedOnly: "Saved only", reset: "Reset", export: "Export", exportCsv: "CSV", exportJson: "JSON", exportMd: "Markdown report",
       showing: "Showing", of: "/", lensOnNote: "Only apps with ≥30% product-core feedback · monetization muted, sorted by product score",
@@ -252,7 +266,7 @@ window.APPRADAR_I18N = {
       splitMono: "Monetization only", splitOther: "Other / untagged",
       overviewLeft: "1–2★ complaint breakdown", overviewRight: "Benchmark summary",
       benchmarkTitle: "🌟 What 4–5★ reviewers praise", balancedTitle: "⚖️ What 3★ reviewers say", painTitle: "⚠️ 1–2★ improvement openings",
-      positioning: "Solo-dev positioning", demand: "Google Autocomplete demand signals (measured)", feasibility: "OS & policy feasibility",
+      positioning: "Solo-dev positioning", benchmarkPositioning: "What to copy", demand: "Google Autocomplete demand signals (measured)", feasibility: "OS & policy feasibility",
       strengths: { intro: "Repeated praise in 4–5★ reviews. Copy these to protect your first ratings.", empty: "Not enough 4–5★ reviews collected for a strength analysis.", monoPraise: "Monetization & ops praise (4–5★)", copy: "What to copy" },
       balanced: { intro: "3★ is the most objective review. What they grant and what they miss, side by side.", posTitle: "What 3★ grants", negTitle: "What 3★ finds lacking", quotesTitle: "Representative 3★ reviews", empty: "No 3★ reviews collected." },
       pain: { intro: "1–2★ reviews split into product-core defects and monetization/ops complaints. The left side is where you can win on features, design and stability.", productTitle: "Product-core defects (features · design · stability · backup)", monoTitle: "Monetization & ops complaints (ads · subscription · refund · account)", empty: "No 1–2★ reviews collected.", otherNote: "Other: complaints without a keyword match" },
@@ -260,7 +274,7 @@ window.APPRADAR_I18N = {
       starBucketN: "Reviews", top5Label: "TOP", productRankTxt: "product lens", emptyOverview: "No reviews collected."
     },
     trends: {
-      title: "Evaluation trends & category heatmap", sub: "15,526 reviews cross-tabbed by star bucket, product core vs monetization, and category.",
+      title: "Evaluation trends & category heatmap", sub: "{apps} apps · {reviews} reviews cross-tabbed by star bucket, product core vs monetization, and category.",
       tagTable: "Tags by star bucket", tagTableSub: "4–5★ strengths / 3★ balance / 1–2★ complaints — with app coverage",
       heatTitle: "Category heatmap", heatSub: "Where each kind of feedback explodes — click a cell to filter the app list",
       heatModes: { product: "Product defects (1–2★)", strength: "Copy strengths (4–5★)", mono: "Monetization pain (1–2★)", mid: "3★ friction" },
@@ -275,6 +289,7 @@ window.APPRADAR_I18N = {
       issue: "Issue", preview: "Free preview", pro: "PRO",
       heroTitle: "This week's niches winnable on features & design", heroSub: "Re-scored using only product-core defects and 4–5★ strengths, with ads and paywall noise removed.",
       topOpportunities: "Top 5 by product lens", topOpportunitiesSub: "Product score = log₁₀(ratings) × (1 − rating/5) × 1–2★ share × top product pain share × freshness",
+      benchmarkBlock: "Top 5 popular apps to copy", benchmarkBlockSub: "Copy score = rating × log₁₀(reviews) × log₁₀(installs) × 4–5★ strength focus",
       copyBlock: "Strengths to copy this week", copyBlockSub: "Most-praised feature and design points in 4–5★ reviews",
       midBlock: "What 3★ wants fixed", midBlockSub: "Fix these to move 3★ to 4★",
       monoBlock: "Monetization & ops watchlist", monoBlockSub: "Ads, subscription and refund complaints tracked separately from product quality",
@@ -290,9 +305,16 @@ window.APPRADAR_I18N = {
     },
     bookmarks: { title: "Saved opportunities", empty: "No bookmarks yet. Press ★ in the table to save an opening.", note: "Note for this app (e.g. shortlist, revisit next week)", open: "Open details", remove: "Remove", saved: "Saved to bookmarks", removed: "Removed from bookmarks", export: "Export bookmarks JSON" },
     compare: { title: "Compare opportunities", empty: "Add at least two apps to compare. Compare up to four side by side.", add: "Add to compare", added: "Added to compare", removed: "Removed from compare", full: "Compare holds up to 4 apps", remove: "Remove", row: { title: "App", score: "Rating", installs: "Installs", lowShare: "1–2★ share", productScore: "Product score", productPain: "Top product pain", monoPain: "Monetization pain", strength: "Top 4–5★ strength", midSignal: "Top 3★ friction", positioning: "Solo-dev positioning", open: "Google Play" } },
-    export: { csvDone: "CSV downloaded", jsonDone: "JSON downloaded", mdDone: "Markdown report downloaded", csvCols: { rank: "rank", appId: "package", title: "app", developer: "developer", locale: "locale", genre: "genre", score: "rating", ratings: "ratings", installs: "installs", lowShare: "lowStarShare", productScore: "productScore", productPain: "topProductPain", productShare: "productPainShare", monoPain: "topMonoPain", monoShare: "monoPainShare", strength: "topStrength45", midNeg: "top3starFriction", nLow: "reviews12", n3: "reviews3", n45: "reviews45", positioning: "positioning", url: "playUrl" } },
+    export: { csvDone: "CSV downloaded", jsonDone: "JSON downloaded", mdDone: "Markdown report downloaded", csvCols: { rank: "rank", role: "appRole", appId: "package", title: "app", developer: "developer", locale: "locale", genre: "genre", score: "rating", ratings: "reviews", installs: "installs", lowShare: "lowStarShare", productScore: "productScore", benchmarkScore: "benchmarkScore", productPain: "topProductPain", productShare: "productPainShare", monoPain: "topMonoPain", monoShare: "monoPainShare", strength: "topStrength45", midNeg: "top3starFriction", nLow: "reviews12", n3: "reviews3", n45: "reviews45", positioning: "positioning", url: "playUrl" } },
     mics: { copied: "Copied", filtering: "Filters applied", dataError: "Failed to load data. Please refresh." },
-    footer: { company: "SeriesSnap", source: "Data: public Google Play reviews + Google Autocomplete (measured 2025-12-25) · review text shown as collected", disclaimer: "Ratings and reviews come from public Google Play data; positioning lines are auto-generated suggestions from the data." },
+    footer: { company: "SeriesSnap", source: "Data: public Google Play reviews, app info & Google Autocomplete (measured {day}) · review text shown as collected", disclaimer: "Ratings and reviews come from public Google Play data; positioning lines are auto-generated suggestions from the data." },
+    rankRule: {
+      default: "Overall ranking = niche-gap score and popular-app copy score, each normalized so its #1 is 100, combined",
+      gap: "🔥 Niche gap ranking = log₁₀(ratings) × (1 − rating/5) × 1–2★ share × top complaint focus × (0.5 + 0.5 × 2026 review share)",
+      benchmark: "⭐ Popular apps to copy = rating × log₁₀(reviews) × log₁₀(installs) × 4–5★ strength focus",
+      product: "Product core only = apps with ≥30% product complaints, re-ranked by product score",
+      top: "Reviews · Downloads TOP = log₁₀(reviews) × log₁₀(installs)"
+    },
     positioning: {
       tpl: "Keep the '{strength}' that 4–5★ praise, and remove the '{pain}' that 1–2★ and 3★ call out — a solo-dev alternative. {fix} {mono} Pricing: {price}.",
       noPain: "Few clear product-defect tags — lead with 'core feature strength + clean UX' and validate the change in reviews weekly",
@@ -372,13 +394,14 @@ window.APPRADAR_I18N = {
     meta: { title: "AppRadar — Playストアのレビュー隙間レーダー", tagline: "Playレビュー隙間レーダー" },
     nav: { explore: "探索", trends: "トレンド", saved: "保存", report: "レポート", home: "ホーム" },
     app: {
-      chipsAll: "すべて", chipsLens: "プロダクト本質だけ", chipsLow50: "1〜2★ 50%+", chipsHot: "人気の機会",
+      chipsAll: "総合ランキング", chipsGap: "🔥 隙間の機会", chipsBenchmark: "⭐ 真似すべき人気アプリ", chipsLens: "プロダクト本質だけ", chipsTop: "レビュー・DL TOP", chipsLow50: "1〜2★ 50%+", chipsHot: "人気の機会",
       filter: "フィルター", filterTitle: "フィルター", count: "{n}件のアプリ", nApps: "{n}件のアプリを見る", clear: "クリア", noResults: "条件に合うアプリがありません",
       quickReset: "フィルター解除", quickHint: "フィルター適用中"
     },
     sheet: {
       category: "カテゴリ", language: "言語", installs: "最低インストール", rating: "評価帯", productPain: "プロダクト不満の種類",
-      monoPain: "収益化不満", sort: "並び替え", savedOnly: "★ 保存したアプリのみ", reset: "リセット", apply: "適用", title: "フィルター"
+      monoPain: "収益化不満", sort: "並び替え", savedOnly: "★ 保存したアプリのみ", reset: "リセット", apply: "適用", title: "フィルター",
+      appType: "アプリ類型", typeAll: "すべて", typeGap: "隙間の機会（不満）", typeBenchmark: "真似すべき人気アプリ（高評価）", minReviews: "最低レビュー数"
     },
     detail: { back: "戻る", exportApp: "アプリレポート", exportAppMd: "このアプリのレポートを書き出す" },
     saved: {
@@ -394,7 +417,7 @@ window.APPRADAR_I18N = {
       exportSubAll: "全アプリ基準 — CSV・JSON・Markdownで保存します。", exportCsv: "CSV", exportJson: "JSON", exportMd: "Markdownレポート",
       exportBookmarks: "ブックマークJSON", weeklySub: "週次サマリー", nextIssue: "次回自動収集", issue: "号"
     },
-    kpi: { apps: "参入可能アプリ", reviews: "分析レビュー", low: "1〜2★", mid: "3★", high: "4〜5★", updated: "更新", method: "取得間隔 1.0〜1.5秒・429バックオフ" },
+    kpi: { apps: "全アプリ", reviews: "分析レビュー", low: "1〜2★", mid: "3★", high: "4〜5★", updated: "更新", gap: "隙間の機会", benchmark: "真似すべき人気アプリ", method: "取得間隔 1.0〜1.5秒・429バックオフ" },
     labels: {
       productCore: "プロダクト本質", monoOps: "収益化・運営", productCoreSub: "機能・デザイン・安定性・バックアップ",
       monoSub: "広告・サブスク・返金・アカウント",
@@ -403,17 +426,19 @@ window.APPRADAR_I18N = {
       lowShare: "1〜2★ 比率", installs: "インストール", rating: "評価", ratings: "評価数", updated: "最終更新",
       openPlay: "Google Play ↗", save: "保存", saved: "保存済み", compareAdd: "比較に追加", compareIn: "比較中",
       close: "閉じる", top5: "TOP", none: "—", all: "すべて", yes: "可能", caution: "注意", no: "制限",
-      productPain: "プロダクト不満 TOP", monoPain: "収益化・運営の不満", strengthTop: "4〜5★ 強み TOP", midSignal: "3★ 不満 TOP",
+      productPain: "プロダクト不満 TOP", monoPain: "収益化・運営の不満", strengthTop: "4〜5★ 強み TOP", benchmarkTop: "真似すべき強み TOP", painTop: "不満 TOP", roleGap: "隙間の機会", roleBenchmark: "真似すべき人気アプリ", benchmarkScore: "真似スコア", reviewShort: "レビュー", midSignal: "3★ 不満 TOP",
       opportunityScore: "機会スコア", productScore: "プロダクト機会スコア", rank: "順位", app: "アプリ", lowStar: "1〜2★", fresh: "2026レビュー比率",
       appsFound: "アプリ", reviewsFound: "件のレビュー"
     },
     filters: {
       search: "アプリ・開発者・不満キーワード検索…", language: "言語", allLang: "すべての言語", ko: "한국어", en: "English",
       genre: "カテゴリ", allGenre: "すべてのカテゴリ", minInstalls: "最低インストール", any: "すべて", scoreRange: "評価帯", anyRating: "すべての評価",
-      rLow: "2.5 – 3.2", rMid: "3.2 – 3.6", rHigh: "3.6 – 4.1",
+      rLow: "2.5 – 3.2", rMid: "3.2 – 3.6", rHigh: "3.6 – 4.1", r42plus: "4.2★+（好調アプリ）", r36to42: "3.6 – 4.2", r32to36: "3.2 – 3.6", r25to32: "2.5 – 3.2",
+      minReviews: "最低レビュー数", rev1e4: "1万+", rev5e4: "5万+", rev1e5: "10万+", rev5e5: "50万+",
+      sortRank: "基本ランキング順", sortBenchmark: "真似すべき人気アプリ順", sortReviews: "レビュー多い順", sortScoreDesc: "評価が高い順", sortScoreAsc: "評価が低い順", sortTop: "レビュー・DL TOP順",
       productPain: "プロダクト不満の種類", anyProduct: "すべてのプロダクト不満", monoPain: "収益化不満", anyMono: "すべて",
       sort: "並び替え", sortOpportunity: "機会スコア順", sortProduct: "プロダクト機会スコア順", sortDensity: "プロダクト不満密度順",
-      sortLowScore: "評価が低い順", sortInstalls: "インストール多い順", sortFresh: "最新レビュー比率順", sortStrength: "4〜5★ 強み集中度順",
+      sortLowScore: "評価が低い順", sortInstalls: "インストール多い順", sortFresh: "最新レビュー比率順", sortStrength: "4〜5★ 強み順",
       lensTitle: "プロダクト本質だけ表示", lensDesc: "広告・課金不満を除外 · 機能・デザイン・安定性の評価だけで再並び替え",
       savedOnly: "保存のみ", reset: "リセット", export: "エクスポート", exportCsv: "CSV", exportJson: "JSON", exportMd: "Markdownレポート",
       showing: "表示", of: "/", lensOnNote: "プロダクト本質フィードバックが30%以上のアプリのみ · 収益化不満を隠しプロダクト機会スコア順",
@@ -429,7 +454,7 @@ window.APPRADAR_I18N = {
       splitMono: "収益化・運営のみ", splitOther: "分類外（その他）",
       overviewLeft: "1〜2★ 不満の分布", overviewRight: "ベンチマーク要約",
       benchmarkTitle: "🌟 4〜5★ が称賛した強み", balancedTitle: "⚖️ 3★ が語る長所と短所", painTitle: "⚠️ 1〜2★ 改善機会",
-      positioning: "個人開発ポジショニング", demand: "Google サジェスト需要シグナル（実測）", feasibility: "OS・ポリシー限界チェック",
+      positioning: "個人開発ポジショニング", benchmarkPositioning: "真似すべきポイント", demand: "Google サジェスト需要シグナル（実測）", feasibility: "OS・ポリシー限界チェック",
       strengths: { intro: "4〜5★ レビューで繰り返される称賛ポイント。そのまま真似すれば最初の評価を守れます。", empty: "4〜5★ レビューの収集が少なく、強み分析が限定的です。", monoPraise: "収益化・運営への好評（4〜5★）", copy: "真似すべき点" },
       balanced: { intro: "3★ は最も客観的なレビュー。評価している点と物足りない点を並べて表示します。", posTitle: "3★ が認めた点", negTitle: "3★ が物足りなく思った点", quotesTitle: "3★ 代表レビュー", empty: "3★ レビューが収集されていません。" },
       pain: { intro: "1〜2★ を「プロダクト本質の欠陥」と「収益化・運営の不満」に分けました。左側が機能・デザイン・安定性で勝てる隙間です。", productTitle: "プロダクト本質の欠陥（機能・デザイン・安定性・バックアップ）", monoTitle: "収益化・運営の不満（広告・サブスク・返金・アカウント）", empty: "1〜2★ レビューが収集されていません。", otherNote: "分類外：キーワードに当たらないその他の不満" },
@@ -437,7 +462,7 @@ window.APPRADAR_I18N = {
       starBucketN: "収集レビュー", top5Label: "機会 TOP", productRankTxt: "プロダクト基準", emptyOverview: "レビューが収集されていません。"
     },
     trends: {
-      title: "評価トレンド & カテゴリヒートマップ", sub: "15,526件のレビューを評価帯・プロダクト本質/収益化・カテゴリ別にクロス分析しました。",
+      title: "評価トレンド & カテゴリヒートマップ", sub: "{apps}アプリ · {reviews}件のレビューを評価帯・プロダクト本質/収益化・カテゴリ別にクロス分析しました。",
       tagTable: "タグ別評価分布", tagTableSub: "4〜5★ 強み / 3★ バランス / 1〜2★ 不満 — アプリカバレッジ付き",
       heatTitle: "カテゴリヒートマップ", heatSub: "どのカテゴリでどの評価が爆発しているか — セルを押すと該当アプリ一覧へ",
       heatModes: { product: "プロダクト欠陥 (1〜2★)", strength: "真似すべき強み (4〜5★)", mono: "収益化・運営の不満 (1〜2★)", mid: "3★ 不満" },
@@ -452,6 +477,7 @@ window.APPRADAR_I18N = {
       issue: "号", preview: "無料プレビュー", pro: "PRO",
       heroTitle: "今週、機能・デザインで勝てる隙間 Top", heroSub: "広告・サブスク不満を除き、プロダクト本質の欠陥と4〜5★ の強みだけで再計算した週次機会リストです。",
       topOpportunities: "プロダクト基準の機会 Top 5", topOpportunitiesSub: "プロダクト機会スコア = log₁₀(評価数) × (1 − 評価/5) × 1〜2★比率 × プロダクト不満集中度 × 鮮度",
+      benchmarkBlock: "真似すべき人気アプリ Top 5", benchmarkBlockSub: "真似スコア = 評価 × log₁₀(レビュー数) × log₁₀(インストール数) × 4〜5★ 強み集中度",
       copyBlock: "今週真似すべき強み", copyBlockSub: "4〜5★ レビューで最も称賛された機能・デザインポイント",
       midBlock: "3★ が求める改善点", midBlockSub: "3★ を4★ に上げるにはここを直す",
       monoBlock: "収益化・運営の要注意アプリ", monoBlockSub: "広告・サブスク・返金の不満は製品競争力と分けて管理",
@@ -467,9 +493,16 @@ window.APPRADAR_I18N = {
     },
     bookmarks: { title: "保存した機会", empty: "まだ保存したアプリがありません。表の★を押して気になる機会を保存してください。", note: "このアプリのメモ（例：一次候補、来週確認）", open: "詳細を開く", remove: "削除", saved: "保存しました", removed: "保存から削除しました", export: "保存JSONをエクスポート" },
     compare: { title: "機会比較", empty: "比較するアプリを2つ以上追加してください。最大4つまで並べて比較します。", add: "比較に追加", added: "比較に追加しました", removed: "比較から外しました", full: "比較は最大4つまでです", remove: "外す", row: { title: "アプリ", score: "評価", installs: "インストール", lowShare: "1〜2★ 比率", productScore: "プロダクト機会スコア", productPain: "プロダクト不満 TOP", monoPain: "収益化・運営の不満", strength: "4〜5★ 強み TOP", midSignal: "3★ 不満 TOP", positioning: "個人開発ポジショニング", open: "Google Play" } },
-    export: { csvDone: "CSVをダウンロードしました", jsonDone: "JSONをダウンロードしました", mdDone: "Markdownレポートをダウンロードしました", csvCols: { rank: "順位", appId: "パッケージ", title: "アプリ", developer: "開発者", locale: "言語", genre: "カテゴリ", score: "評価", ratings: "評価数", installs: "インストール", lowShare: "1-2星比率", productScore: "プロダクト機会スコア", productPain: "プロダクト不満", productShare: "プロダクト不満比率", monoPain: "収益化不満", monoShare: "収益化不満比率", strength: "4-5星強み", midNeg: "3星不満", nLow: "1-2星レビュー数", n3: "3星レビュー数", n45: "4-5星レビュー数", positioning: "ポジショニング", url: "Play URL" } },
+    export: { csvDone: "CSVをダウンロードしました", jsonDone: "JSONをダウンロードしました", mdDone: "Markdownレポートをダウンロードしました", csvCols: { rank: "順位", role: "アプリ類型", appId: "パッケージ", title: "アプリ", developer: "開発者", locale: "言語", genre: "カテゴリ", score: "評価", ratings: "評価数", installs: "インストール", lowShare: "1-2星比率", productScore: "プロダクト機会スコア", benchmarkScore: "人気アプリスコア", productPain: "プロダクト不満", productShare: "プロダクト不満比率", monoPain: "収益化不満", monoShare: "収益化不満比率", strength: "4-5星強み", midNeg: "3星不満", nLow: "1-2星レビュー数", n3: "3星レビュー数", n45: "4-5星レビュー数", positioning: "ポジショニング", url: "Play URL" } },
     mics: { copied: "コピーしました", filtering: "フィルタ適用", dataError: "データを読み込めませんでした。再読み込みしてください。" },
-    footer: { company: "SeriesSnap", source: "データ：Google Play公開レビュー・Googleサジェスト（2026-12-25 実測） · レビュー本文は収集時のまま表示", disclaimer: "評価・レビューはGoogle Playの公開データであり、ポジショニング文はデータから自動生成した提案です。" },
+    footer: { company: "SeriesSnap", source: "データ：Google Play公開レビュー・アプリ情報・Googleサジェスト（{day} 実測） · レビュー本文は収集時のまま表示", disclaimer: "評価・レビューはGoogle Playの公開データであり、ポジショニング文はデータから自動生成した提案です。" },
+    rankRule: {
+      default: "総合ランキング = 隙間の機会スコアと真似すべき人気アプリスコアを、各1位=100点に換算して合成した順位",
+      gap: "🔥 隙間の機会ランキング = log₁₀(評価数) × (1 − 評価/5) × 1〜2★比率 × 上位不満集中度 × (0.5 + 0.5 × 2026レビュー比率)",
+      benchmark: "⭐ 真似すべき人気アプリ = 評価 × log₁₀(レビュー数) × log₁₀(インストール数) × 4〜5★ 強み集中度",
+      product: "プロダクト本質だけ = プロダクト不満が30%以上のアプリのみ・プロダクト機会スコア順",
+      top: "レビュー・DL TOP = log₁₀(レビュー数) × log₁₀(インストール数)"
+    },
     positioning: {
       tpl: "4〜5★ が称賛した「{strength}」はそのまま活かし、1〜2★・3★ が指摘した「{pain}」を先に消した個人開発の代替。{fix} {mono} 価格は{price}。",
       noPain: "明確なプロダクト欠陥タグが少ないので「機能の強み＋クリーンなUX」を前面に出し、毎週レビューで検証",
