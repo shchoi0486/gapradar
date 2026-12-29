@@ -1265,7 +1265,8 @@
     const list = listArg || filteredApps(); const Tt = T(); const m = state.meta; const w = Tt.weekly;
     const lines = [];
     const gen = new Date((m.generatedDay || "2026-12-25") + "T00:00:00+09:00"); const wk = isoWeek(gen); const issue = `${wk.year}-W${String(wk.week).padStart(2, "0")}`;
-    lines.push(`# ${CFG.APP_NAME} — ${w.title} (${issue})`);
+    const wTitle = String(w.title || "").replace(new RegExp("^" + CFG.APP_NAME + "\\s*"), "");
+    lines.push(`# ${CFG.APP_NAME} — ${wTitle} (${issue})`);
     lines.push("");
     lines.push(`- ${Tt.labels.updated}: ${m.generatedAt}`);
     lines.push(`- ${Tt.kpi.apps}: ${m.totals.apps} · ${Tt.kpi.reviews}: ${m.totals.reviews} (1~2★ ${m.totals.low} / 3★ ${m.totals.mid} / 4~5★ ${m.totals.high})`);
