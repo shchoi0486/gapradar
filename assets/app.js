@@ -209,6 +209,7 @@
   }
   function applyRoute() {
     if (state.loading) return;
+    if (state.report) closeReport(true);
     const h = location.hash || "";
     if (h === state.lastRoute) return;
     const r = parseRoute();
@@ -1410,6 +1411,7 @@
     }
     state.report = { kind, appId: appId || null, md, title, filename };
     renderReportViewer();
+    try { history.pushState({ report: true }, "", location.hash); state.lastRoute = location.hash; } catch (e) { /* ignore */ }
   }
   function renderReportViewer() {
     const root = $("#reportRoot"); const r = state.report; if (!root || !r) return;
@@ -1432,10 +1434,12 @@
     document.body.classList.add("rv-open");
     const sc = $("#rvScroll"); if (sc) sc.scrollTop = 0;
   }
-  function closeReport() {
+  function closeReport(fromRoute) {
+    if (!state.report) return;
     state.report = null;
     document.body.classList.remove("rv-open");
     const root = $("#reportRoot"); if (root) root.innerHTML = "";
+    if (!fromRoute && history.state && history.state.report) { try { history.back(); } catch (e) { /* ignore */ } }
   }
   function printReport() {
     const r = state.report; if (!r) return;
