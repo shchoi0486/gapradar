@@ -14,20 +14,6 @@
   const MONO_POS = ["m_ads_pos", "m_price_pos"];
   const PRODUCT_NEG_ALL = PRODUCT_NEG.concat(["c_other"]);
   const GENRE_ORDER = ["productivity", "health", "finance", "lifestyle", "family", "media", "daily", "other"];
-  // Rating buckets (Play store score). Multi-select: any subset, none = all ratings.
-  const SCORE_BUCKETS = [
-    { id: "42plus", min: 4.2, max: Infinity },
-    { id: "36to42", min: 3.6, max: 4.2 },
-    { id: "32to36", min: 3.2, max: 3.6 },
-    { id: "25to32", min: 2.5, max: 3.2 }
-  ];
-  function scoreInBuckets(ids, sc) {
-    if (sc == null) return false;
-    return (ids || []).some(id => {
-      const b = SCORE_BUCKETS.find(x => x.id === id);
-      return b ? (sc >= b.min && sc < b.max) : false;
-    });
-  }
 
   function defaultFilters() {
     return { q: "", lang: [], genre: [], role: [], installs: 0, minReviews: 0, score: [], productPain: [], monoPain: [], onlyProduct: false, savedOnly: false, sort: "rank", sortDir: "desc" };
@@ -580,15 +566,7 @@
   }
   function sheetChip(group, value) {
     const f = state.filters;
-    if (group === "score") {
-      const v = String(value == null ? "" : value);
-      if (!v) f.scores = [];
-      else {
-        const list = f.scores || (f.scores = []);
-        const i = list.indexOf(v);
-        if (i === -1) list.push(v); else list.splice(i, 1);
-      }
-    } else if (group === "installs" || group === "minReviews") { const v = Number(value) || 0; f[group] = f[group] === v ? 0 : v; }
+    if (group === "installs" || group === "minReviews") { const v = Number(value) || 0; f[group] = f[group] === v ? 0 : v; }
     else if (group === "sort") { f.sort = value; f.sortDir = "desc"; }
     else if (MULTI_KEYS.includes(group)) {
       if (value === "") f[group] = [];
