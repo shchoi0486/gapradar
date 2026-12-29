@@ -14,7 +14,8 @@ window.APPRADAR_CONFIG = {
 window.APPRADAR_I18N = {
   ko: {
     meta: { title: "AppRadar — Play 스토어 리뷰 틈새 레이더", tagline: "Play 리뷰 틈새 레이더" },
-    nav: { explore: "탐색", trends: "트렌드", saved: "저장", report: "리포트", home: "홈" },
+    nav: { explore: "탐색", popular: "인기앱", trends: "트렌드", saved: "저장", report: "리포트", home: "홈" },
+    popular: { title: "인기앱", sub: "평점·리뷰·설치 모두 높은 앱 {n}개를 따라할 강점과 함께 모았습니다." },
     app: {
       chipsAll: "전체 랭킹", chipsGap: "🔥 틈새 기회", chipsBenchmark: "⭐ 따라할 인기앱", chipsLens: "제품 본질만", chipsTop: "리뷰·다운 TOP", chipsLow50: "1~2★ 50%+", chipsHot: "인기 기회",
       filter: "필터", filterTitle: "필터", count: "{n}개 앱", nApps: "{n}개 앱 보기", clear: "초기화", noResults: "조건에 맞는 앱이 없습니다",
@@ -23,7 +24,8 @@ window.APPRADAR_I18N = {
     sheet: {
       category: "카테고리", language: "언어", installs: "최소 설치", rating: "평점 구간", productPain: "제품 불만 유형",
       monoPain: "수익화 불만", sort: "정렬", savedOnly: "★ 북마크한 앱만", reset: "초기화", apply: "적용", title: "필터",
-      appType: "앱 유형", typeAll: "전체", typeGap: "틈새 기회 (불만)", typeBenchmark: "따라할 인기앱 (고평점)", minReviews: "최소 리뷰 수", multiHint: "여러 개 선택 가능"
+      appType: "앱 유형", typeAll: "전체", typeGap: "틈새 기회 (불만)", typeBenchmark: "따라할 인기앱 (고평점)", minReviews: "최소 리뷰 수",
+      multiHint: "여러 개 선택 가능", selectedN: "{n}개 선택"
     },
     detail: { back: "뒤로", exportApp: "앱 리포트", exportAppMd: "이 앱 리포트 내보내기" },
     saved: {
@@ -50,16 +52,16 @@ window.APPRADAR_I18N = {
       lowShare: "1~2★ 비중", installs: "설치", rating: "평점", ratings: "평점 수", updated: "최근 업데이트",
       openPlay: "Google Play ↗", save: "북마크", saved: "북마크됨", compareAdd: "비교함 추가", compareIn: "비교함에 있음",
       close: "닫기", top5: "TOP", none: "—", all: "전체", yes: "가능", caution: "주의", no: "제한",
-      productPain: "제품 불만 TOP", monoPain: "수익화·운영 불만", strengthTop: "4~5★ 강점 TOP", benchmarkTop: "따라할 강점 TOP", painTop: "불만 TOP", roleGap: "틈새 기회", roleBenchmark: "따라할 인기앱", benchmarkScore: "따라할 점수", reviewShort: "리뷰", midSignal: "3★ 아쉬움 TOP",
+      productPain: "제품 불만 TOP", monoPain: "수익화·운영 불만", strengthTop: "4~5★ 강점 TOP", benchmarkTop: "따라할 강점 TOP", painTop: "불만 TOP", roleGap: "틈새 기회", roleBenchmark: "따라할 인기앱", benchmarkScore: "따라할 점수", reviewShort: "리뷰", reviewStat: "리뷰", midSignal: "3★ 아쉬움 TOP",
       opportunityScore: "기회 점수", productScore: "제품 기회 점수", rank: "순위", app: "앱", lowStar: "1~2★", fresh: "2026 리뷰 비중",
       appsFound: "개 앱", reviewsFound: "건 리뷰"
     },
     filters: {
       search: "앱·개발사·불만 키워드 검색…", language: "언어", allLang: "전체 언어", ko: "한국어", en: "English",
       genre: "카테고리", allGenre: "전체 카테고리", minInstalls: "최소 설치", any: "전체", scoreRange: "평점 구간", anyRating: "전체 평점",
-      rLow: "2.5 – 3.2", rMid: "3.2 – 3.6", rHigh: "3.6 – 4.1", r42plus: "4.2★+ (잘된 앱)", r36to42: "3.6 – 4.2", r32to36: "3.2 – 3.6", r25to32: "2.5 – 3.2",
+      rLow: "2.5 – 3.2", rMid: "3.2 – 3.6", rHigh: "3.6 – 4.1", r42plus: "4.2★+ (잘된 앱)", r45plus: "4.5★+", r42to45: "4.2 – 4.5", r36to42: "3.6 – 4.2", r32to36: "3.2 – 3.6", r25to32: "2.5 – 3.2",
       minReviews: "최소 리뷰 수", rev1e4: "1만+", rev5e4: "5만+", rev1e5: "10만+", rev5e5: "50만+",
-      sortRank: "기본 랭킹순", sortBenchmark: "따라할 인기앱순", sortReviews: "리뷰 많은순", sortScoreDesc: "평점 높은순", sortScoreAsc: "평점 낮은순", sortTop: "리뷰·다운 TOP순",
+      sortRank: "기본 랭킹순", sortBenchmark: "따라할 인기앱순", sortRecommended: "종합 추천순", sortReviews: "리뷰 많은순", sortScoreDesc: "평점 높은순", sortScoreAsc: "평점 낮은순", sortTop: "리뷰·다운 TOP순",
       productPain: "제품 불만 유형", anyProduct: "전체 제품 불만", monoPain: "수익화 불만", anyMono: "전체",
       sort: "정렬", sortOpportunity: "기회 점수순", sortProduct: "제품 기회 점수순", sortDensity: "제품 불만 밀도순",
       sortLowScore: "평점 낮은순", sortInstalls: "설치 많은순", sortFresh: "최신 리뷰 비중순", sortStrength: "4~5★ 강점순",
@@ -204,7 +206,8 @@ window.APPRADAR_I18N = {
 
   en: {
     meta: { title: "AppRadar — Play Store review niche radar", tagline: "Play review niche radar" },
-    nav: { explore: "Explore", trends: "Trends", saved: "Saved", report: "Report", home: "Home" },
+    nav: { explore: "Explore", popular: "Top Apps", trends: "Trends", saved: "Saved", report: "Report", home: "Home" },
+    popular: { title: "Top Apps", sub: "High-rated, heavily reviewed, widely installed apps ({n}) — with the strengths worth copying." },
     app: {
       chipsAll: "Overall ranking", chipsGap: "🔥 Niche gaps", chipsBenchmark: "⭐ Popular apps to copy", chipsLens: "Product core only", chipsTop: "Reviews · Downloads TOP", chipsLow50: "1–2★ 50%+", chipsHot: "Popular picks",
       filter: "Filter", filterTitle: "Filter", count: "{n} apps", nApps: "Show {n} apps", clear: "Clear", noResults: "No app matches these filters",
@@ -213,7 +216,8 @@ window.APPRADAR_I18N = {
     sheet: {
       category: "Category", language: "Language", installs: "Min installs", rating: "Rating", productPain: "Product pain type",
       monoPain: "Monetization pain", sort: "Sort", savedOnly: "★ Saved only", reset: "Reset", apply: "Apply", title: "Filter",
-      appType: "App type", typeAll: "All", typeGap: "Niche gap (complaints)", typeBenchmark: "Popular app to copy (high rating)", minReviews: "Min reviews", multiHint: "Pick several"
+      appType: "App type", typeAll: "All", typeGap: "Niche gap (complaints)", typeBenchmark: "Popular app to copy (high rating)", minReviews: "Min reviews",
+      multiHint: "Multi-select", selectedN: "{n} selected"
     },
     detail: { back: "Back", exportApp: "App report", exportAppMd: "Export this app report" },
     saved: {
@@ -238,16 +242,16 @@ window.APPRADAR_I18N = {
       lowShare: "1–2★ share", installs: "Installs", rating: "Rating", ratings: "Ratings", updated: "Last update",
       openPlay: "Google Play ↗", save: "Save", saved: "Saved", compareAdd: "Add to compare", compareIn: "In compare",
       close: "Close", top5: "TOP", none: "—", all: "All", yes: "Feasible", caution: "Caution", no: "Limited",
-      productPain: "Top product pain", monoPain: "Monetization pain", strengthTop: "Top 4–5★ strength", benchmarkTop: "Strength to copy TOP", painTop: "Complaint TOP", roleGap: "Niche gap", roleBenchmark: "Popular app to copy", benchmarkScore: "Copy score", reviewShort: "reviews", midSignal: "Top 3★ friction",
+      productPain: "Top product pain", monoPain: "Monetization pain", strengthTop: "Top 4–5★ strength", benchmarkTop: "Strength to copy TOP", painTop: "Complaint TOP", roleGap: "Niche gap", roleBenchmark: "Popular app to copy", benchmarkScore: "Copy score", reviewShort: "reviews", reviewStat: "Reviews", midSignal: "Top 3★ friction",
       opportunityScore: "Opportunity score", productScore: "Product opportunity score", rank: "Rank", app: "App", lowStar: "1–2★", fresh: "2026 review share",
       appsFound: "apps", reviewsFound: "reviews"
     },
     filters: {
       search: "Search app, developer, complaint keyword…", language: "Language", allLang: "All languages", ko: "한국어", en: "English",
       genre: "Category", allGenre: "All categories", minInstalls: "Min installs", any: "Any", scoreRange: "Rating range", anyRating: "Any rating",
-      rLow: "2.5 – 3.2", rMid: "3.2 – 3.6", rHigh: "3.6 – 4.1", r42plus: "4.2★+ (proven)", r36to42: "3.6 – 4.2", r32to36: "3.2 – 3.6", r25to32: "2.5 – 3.2",
+      rLow: "2.5 – 3.2", rMid: "3.2 – 3.6", rHigh: "3.6 – 4.1", r42plus: "4.2★+ (proven)", r45plus: "4.5★+", r42to45: "4.2 – 4.5", r36to42: "3.6 – 4.2", r32to36: "3.2 – 3.6", r25to32: "2.5 – 3.2",
       minReviews: "Min reviews", rev1e4: "10K+", rev5e4: "50K+", rev1e5: "100K+", rev5e5: "500K+",
-      sortRank: "Overall ranking", sortBenchmark: "Popular apps to copy", sortReviews: "Most reviews", sortScoreDesc: "Highest rating", sortScoreAsc: "Lowest rating", sortTop: "Reviews · Downloads TOP",
+      sortRank: "Overall ranking", sortBenchmark: "Popular apps to copy", sortRecommended: "Recommended", sortReviews: "Most reviews", sortScoreDesc: "Highest rating", sortScoreAsc: "Lowest rating", sortTop: "Reviews · Downloads TOP",
       productPain: "Product pain type", anyProduct: "Any product pain", monoPain: "Monetization pain", anyMono: "Any",
       sort: "Sort", sortOpportunity: "Opportunity score", sortProduct: "Product opportunity score", sortDensity: "Product pain density",
       sortLowScore: "Lowest rating", sortInstalls: "Most installs", sortFresh: "Freshest reviews", sortStrength: "4–5★ strength",
@@ -392,7 +396,8 @@ window.APPRADAR_I18N = {
 
   ja: {
     meta: { title: "AppRadar — Playストアのレビュー隙間レーダー", tagline: "Playレビュー隙間レーダー" },
-    nav: { explore: "探索", trends: "トレンド", saved: "保存", report: "レポート", home: "ホーム" },
+    nav: { explore: "探索", popular: "人気アプリ", trends: "トレンド", saved: "保存", report: "レポート", home: "ホーム" },
+    popular: { title: "人気アプリ", sub: "評価・レビュー・インストール数がいずれも高いアプリ {n}件を、真似すべき強みとともに。" },
     app: {
       chipsAll: "総合ランキング", chipsGap: "🔥 隙間の機会", chipsBenchmark: "⭐ 真似すべき人気アプリ", chipsLens: "プロダクト本質だけ", chipsTop: "レビュー・DL TOP", chipsLow50: "1〜2★ 50%+", chipsHot: "人気の機会",
       filter: "フィルター", filterTitle: "フィルター", count: "{n}件のアプリ", nApps: "{n}件のアプリを見る", clear: "クリア", noResults: "条件に合うアプリがありません",
@@ -401,7 +406,8 @@ window.APPRADAR_I18N = {
     sheet: {
       category: "カテゴリ", language: "言語", installs: "最低インストール", rating: "評価帯", productPain: "プロダクト不満の種類",
       monoPain: "収益化不満", sort: "並び替え", savedOnly: "★ 保存したアプリのみ", reset: "リセット", apply: "適用", title: "フィルター",
-      appType: "アプリ類型", typeAll: "すべて", typeGap: "隙間の機会（不満）", typeBenchmark: "真似すべき人気アプリ（高評価）", minReviews: "最低レビュー数", multiHint: "複数選択可"
+      appType: "アプリ類型", typeAll: "すべて", typeGap: "隙間の機会（不満）", typeBenchmark: "真似すべき人気アプリ（高評価）", minReviews: "最低レビュー数",
+      multiHint: "複数選択可", selectedN: "{n}件選択"
     },
     detail: { back: "戻る", exportApp: "アプリレポート", exportAppMd: "このアプリのレポートを書き出す" },
     saved: {
@@ -426,16 +432,16 @@ window.APPRADAR_I18N = {
       lowShare: "1〜2★ 比率", installs: "インストール", rating: "評価", ratings: "評価数", updated: "最終更新",
       openPlay: "Google Play ↗", save: "保存", saved: "保存済み", compareAdd: "比較に追加", compareIn: "比較中",
       close: "閉じる", top5: "TOP", none: "—", all: "すべて", yes: "可能", caution: "注意", no: "制限",
-      productPain: "プロダクト不満 TOP", monoPain: "収益化・運営の不満", strengthTop: "4〜5★ 強み TOP", benchmarkTop: "真似すべき強み TOP", painTop: "不満 TOP", roleGap: "隙間の機会", roleBenchmark: "真似すべき人気アプリ", benchmarkScore: "真似スコア", reviewShort: "レビュー", midSignal: "3★ 不満 TOP",
+      productPain: "プロダクト不満 TOP", monoPain: "収益化・運営の不満", strengthTop: "4〜5★ 強み TOP", benchmarkTop: "真似すべき強み TOP", painTop: "不満 TOP", roleGap: "隙間の機会", roleBenchmark: "真似すべき人気アプリ", benchmarkScore: "真似スコア", reviewShort: "レビュー", reviewStat: "レビュー", midSignal: "3★ 不満 TOP",
       opportunityScore: "機会スコア", productScore: "プロダクト機会スコア", rank: "順位", app: "アプリ", lowStar: "1〜2★", fresh: "2026レビュー比率",
       appsFound: "アプリ", reviewsFound: "件のレビュー"
     },
     filters: {
       search: "アプリ・開発者・不満キーワード検索…", language: "言語", allLang: "すべての言語", ko: "한국어", en: "English",
       genre: "カテゴリ", allGenre: "すべてのカテゴリ", minInstalls: "最低インストール", any: "すべて", scoreRange: "評価帯", anyRating: "すべての評価",
-      rLow: "2.5 – 3.2", rMid: "3.2 – 3.6", rHigh: "3.6 – 4.1", r42plus: "4.2★+（好調アプリ）", r36to42: "3.6 – 4.2", r32to36: "3.2 – 3.6", r25to32: "2.5 – 3.2",
+      rLow: "2.5 – 3.2", rMid: "3.2 – 3.6", rHigh: "3.6 – 4.1", r42plus: "4.2★+（好調アプリ）", r45plus: "4.5★+", r42to45: "4.2 – 4.5", r36to42: "3.6 – 4.2", r32to36: "3.2 – 3.6", r25to32: "2.5 – 3.2",
       minReviews: "最低レビュー数", rev1e4: "1万+", rev5e4: "5万+", rev1e5: "10万+", rev5e5: "50万+",
-      sortRank: "基本ランキング順", sortBenchmark: "真似すべき人気アプリ順", sortReviews: "レビュー多い順", sortScoreDesc: "評価が高い順", sortScoreAsc: "評価が低い順", sortTop: "レビュー・DL TOP順",
+      sortRank: "基本ランキング順", sortBenchmark: "真似すべき人気アプリ順", sortRecommended: "総合おすすめ順", sortReviews: "レビュー多い順", sortScoreDesc: "評価が高い順", sortScoreAsc: "評価が低い順", sortTop: "レビュー・DL TOP順",
       productPain: "プロダクト不満の種類", anyProduct: "すべてのプロダクト不満", monoPain: "収益化不満", anyMono: "すべて",
       sort: "並び替え", sortOpportunity: "機会スコア順", sortProduct: "プロダクト機会スコア順", sortDensity: "プロダクト不満密度順",
       sortLowScore: "評価が低い順", sortInstalls: "インストール多い順", sortFresh: "最新レビュー比率順", sortStrength: "4〜5★ 強み順",

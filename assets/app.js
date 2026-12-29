@@ -4,7 +4,10 @@
   const CFG = window.APPRADAR_CONFIG;
   const I18N = window.APPRADAR_I18N;
   const LANGS = ["ko", "en", "ja"];
-  const VIEWS = ["explore", "trends", "saved", "report"];
+  const VIEWS = ["explore", "popular", "trends", "saved", "report"];
+  const FILTER_VIEWS = ["explore", "popular"];
+  const MULTI_KEYS = ["role", "lang", "genre", "score", "productPain", "monoPain"];
+  const SCORE_BUCKETS = { "45plus": [4.5, Infinity], "42to45": [4.2, 4.5], "36to42": [3.6, 4.2], "32to36": [3.2, 3.6], "25to32": [2.5, 3.2] };
   const PRODUCT_NEG = ["c_missing", "c_bug", "c_design", "c_ux", "c_data", "c_notif", "c_update", "c_compat", "c_accuracy", "c_privacy"];
   const MONO_NEG = ["m_ads", "m_paywall", "m_billing", "m_account"];
   const PRODUCT_POS = ["c_feature_pos", "c_design_pos", "c_ux_pos", "c_speed_pos", "c_data_pos", "c_support_pos", "c_custom_pos", "c_offline_pos"];
@@ -27,8 +30,20 @@
   }
 
   function defaultFilters() {
-    return { q: "", lang: "", genre: "", role: "", installs: 0, minReviews: 0, scores: [], productPain: "", monoPain: "", onlyProduct: false, savedOnly: false, sort: "rank", sortDir: "desc" };
+    return { q: "", lang: [], genre: [], role: [], installs: 0, minReviews: 0, score: [], productPain: [], monoPain: [], onlyProduct: false, savedOnly: false, sort: "rank", sortDir: "desc" };
   }
+  function asArr(v) { return Array.isArray(v) ? v.filter(Boolean).map(String) : (v == null || v === "" ? [] : [String(v)]); }
+  function makeFilters(patch) {
+    const f = defaultFilters();
+    if (patch) Object.keys(patch).forEach(k => { f[k] = MULTI_KEYS.includes(k) ? asArr(patch[k]) : patch[k]; });
+    return f;
+  }
+  function defaultPopularFilters() { return makeFilters({ role: "benchmark", sort: "benchmark" }); }
+  function scoreInBucket(sc, key) {
+    const b = SCORE_BUCKETS[key]; if (!b) return true;
+    return sc >= b[0] && sc < b[1];
+  }
+  const filterStore = { explore: defaultFilters(), popular: defaultPopularFilters() };
 
   const state = {
     lang: "ko",
@@ -36,7 +51,7 @@
     apps: [],
     meta: null,
     tagMeta: {},
-    filters: defaultFilters(),
+    filters: filterStore.explore,
     detail: null,
     sheetOpen: false,
     sheetBound: false,
@@ -56,6 +71,7 @@
   // ---------- icons ----------
   const ICONS = {
     explore: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m15.6 8.4-2.3 5-4.9 2.2 2.3-5z" fill="currentColor"/></svg>`,
+    popular: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4 14.8 9l6.1.9-4.4 4.3 1 6.1L12 17.4l-5.5 2.9 1-6.1L3.1 9.9 9.2 9z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
     trends: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5M4 19.5h16M8 15l3.4-4 3 2.6L19 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     saved: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1V21l-6.5-4-6.5 4V4.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
     report: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12.5h6M9 16h6M13.5 3.5V8H18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -167,6 +183,7 @@
     const bmCount = Object.keys(state.bookmarks).length;
     const items = [
       ["explore", Tt.nav.explore, ICONS.explore, ""],
+      ["popular", Tt.nav.popular, ICONS.popular, ""],
       ["trends", Tt.nav.trends, ICONS.trends, ""],
       ["saved", Tt.nav.saved, ICONS.saved, bmCount ? `<span class="nav-badge">${bmCount}</span>` : ""],
       ["report", Tt.nav.report, ICONS.report, ""]
@@ -182,6 +199,16 @@
     if (VIEWS.includes(parts[0])) return { type: "view", view: parts[0] };
     return { type: "view", view: "explore" };
   }
+  function syncViewFilters(nextView) {
+    if (FILTER_VIEWS.includes(state.view) && state.view !== nextView) filterStore[state.view] = state.filters;
+    state.view = nextView;
+    if (FILTER_VIEWS.includes(nextView)) {
+      if (!filterStore[nextView]) filterStore[nextView] = nextView === "popular" ? defaultPopularFilters() : defaultFilters();
+      state.filters = filterStore[nextView];
+    } else {
+      state.filters = filterStore.explore;
+    }
+  }
   function applyRoute() {
     if (state.loading) return;
     const h = location.hash || "";
@@ -195,14 +222,14 @@
       return;
     }
     closeDetailUI();
-    state.view = r.view || "explore";
+    syncViewFilters(r.view || "explore");
     state.lastRoute = h;
     renderNav(); renderView(); window.scrollTo({ top: 0 });
   }
   function changeView(view) {
     if (!VIEWS.includes(view)) view = "explore";
     closeDetailUI();
-    state.view = view;
+    syncViewFilters(view);
     const target = "#/" + view;
     if ((location.hash || "") !== target) history.pushState({ view }, "", target);
     state.lastRoute = location.hash;
@@ -213,22 +240,22 @@
   function filteredApps() {
     const f = state.filters;
     const q = f.q.trim().toLowerCase();
-    const prodFilterSet = f.productPain === "c_other" ? ["c_other"] : (f.productPain ? [f.productPain] : null);
     let list = state.apps.filter(a => {
-      if (f.role && roleOf(a) !== f.role) return false;
-      if (f.lang && a.locale !== f.lang) return false;
-      if (f.genre && a.gg !== f.genre) return false;
+      if (f.role.length && !f.role.includes(roleOf(a))) return false;
+      if (f.lang.length && !f.lang.includes(a.locale)) return false;
+      if (f.genre.length && !f.genre.includes(a.gg)) return false;
       if (f.installs && (a.installs || 0) < f.installs) return false;
       if (f.minReviews && (a.ratings || 0) < f.minReviews) return false;
-      if (f.scores && f.scores.length) {
-        if (!scoreInBuckets(f.scores, a.score)) return false;
+      if (f.score.length) {
+        const sc = a.score;
+        if (!(sc != null && f.score.some(k => scoreInBucket(sc, k)))) return false;
       }
-      if (prodFilterSet) {
-        const hit = (a.lowTags || []).some(([id]) => prodFilterSet.includes(id));
+      if (f.productPain.length) {
+        const hit = (a.lowTags || []).some(([id]) => f.productPain.includes(id));
         if (!hit) return false;
       }
-      if (f.monoPain) {
-        const hit = (a.lowTags || []).some(([id]) => id === f.monoPain);
+      if (f.monoPain.length) {
+        const hit = (a.lowTags || []).some(([id]) => f.monoPain.includes(id));
         if (!hit) return false;
       }
       if (f.onlyProduct) {
@@ -273,8 +300,14 @@
   }
   function sheetFilterCount() {
     const f = state.filters; let n = 0;
-    if (f.role) n++; if (f.lang) n++; if (f.genre) n++; if (f.installs) n++; if (f.minReviews) n++; if (f.scores && f.scores.length) n++;
-    if (f.productPain) n++; if (f.monoPain) n++; if (f.savedOnly) n++; if (f.sort !== "rank") n++;
+    const defRole = state.view === "popular" ? ["benchmark"] : [];
+    const roleSame = f.role.length === defRole.length && f.role.every((r, i) => r === defRole[i]);
+    n += roleSame ? 0 : (f.role.length || 1);
+    n += f.lang.length + f.genre.length + f.score.length + f.productPain.length + f.monoPain.length;
+    if (f.installs) n++; if (f.minReviews) n++;
+    if (f.savedOnly) n++;
+    const baseSort = state.view === "popular" ? "benchmark" : "rank";
+    if (f.sort !== baseSort) n++;
     return n;
   }
   function hasAnyActiveFilter() {
@@ -287,28 +320,41 @@
     const main = $("#main"); if (!main) return;
     if (state.loading) { main.innerHTML = `<div class="empty">…</div>`; return; }
     if (state.error) { main.innerHTML = `<div class="empty">${esc(t("mics.dataError"))}</div>`; return; }
-    if (state.view === "explore") renderExplorer(main);
+    if (state.view === "explore" || state.view === "popular") renderExplorer(main);
     else if (state.view === "trends") renderTrends(main);
     else if (state.view === "saved") renderSaved(main);
     else if (state.view === "report") renderReport(main);
     renderNav();
   }
 
-  // ---------- Explore ----------
+  // ---------- Explore / Popular ----------
   function quickState() {
     const f = state.filters;
-    const base = !f.lang && !f.genre && !f.installs && !f.minReviews && !(f.scores && f.scores.length) && !f.productPain && !f.monoPain && !f.savedOnly && !f.q;
+    const base = !f.lang.length && !f.genre.length && !f.installs && !f.minReviews && !f.score.length && !f.productPain.length && !f.monoPain.length && !f.savedOnly && !f.q;
+    if (state.view === "popular") {
+      if (base && !f.onlyProduct && f.role.length === 1 && f.role[0] === "benchmark") {
+        if (f.sort === "benchmark") return "recommend";
+        if (f.sort === "scoreDesc") return "scoreDesc";
+        if (f.sort === "reviews") return "reviews";
+        if (f.sort === "installs") return "installs";
+        if (f.sort === "strength") return "strength";
+      }
+      return "";
+    }
     if (f.onlyProduct) return "product";
-    if (base && f.role === "gap" && f.sort === "opportunity") return "gap";
-    if (base && f.role === "benchmark" && f.sort === "benchmark") return "benchmark";
-    if (base && !f.role && f.sort === "top") return "top";
-    if (base && !f.role && f.sort === "rank") return "all";
+    if (base && f.role.length === 1 && f.role[0] === "gap" && f.sort === "opportunity") return "gap";
+    if (base && f.role.length === 1 && f.role[0] === "benchmark" && f.sort === "benchmark") return "benchmark";
+    if (base && !f.role.length && f.sort === "top") return "top";
+    if (base && !f.role.length && f.sort === "rank") return "all";
     return "";
   }
   function renderExplorer(main) {
     const Tt = T(); const f = state.filters;
+    const isPopular = state.view === "popular";
+    const popCount = state.apps.filter(a => roleOf(a) === "benchmark").length;
     main.innerHTML = `
-      <div class="view view-explore">
+      <div class="view view-explore${isPopular ? " view-popular" : ""}">
+        ${isPopular ? `<div class="popular-head"><h1 class="view-title">${esc(Tt.popular.title)}</h1><div class="view-sub">${esc(Tt.popular.sub.replace("{n}", fmt(popCount)))}</div></div>` : ""}
         <div class="explore-top">
           <div class="search-row">
             <label class="search">
@@ -329,29 +375,43 @@
   function renderQuickChips() {
     const Tt = T(); const el = $("#quickChips"); if (!el) return;
     const qs = quickState();
-    const chips = [
-      ["all", `<span>${esc(Tt.app.chipsAll)}</span><span class="qc-n">${fmt(state.apps.length)}</span>`],
-      ["gap", esc(Tt.app.chipsGap)],
-      ["benchmark", esc(Tt.app.chipsBenchmark)],
-      ["product", esc(Tt.app.chipsLens)],
-      ["top", esc(Tt.app.chipsTop)]
-    ];
+    const chips = state.view === "popular"
+      ? [
+          ["recommend", esc(Tt.filters.sortRecommended)],
+          ["scoreDesc", esc(Tt.filters.sortScoreDesc)],
+          ["reviews", esc(Tt.filters.sortReviews)],
+          ["installs", esc(Tt.filters.sortInstalls)],
+          ["strength", esc(Tt.filters.sortStrength)]
+        ]
+      : [
+          ["all", `<span>${esc(Tt.app.chipsAll)}</span><span class="qc-n">${fmt(state.apps.length)}</span>`],
+          ["gap", esc(Tt.app.chipsGap)],
+          ["benchmark", esc(Tt.app.chipsBenchmark)],
+          ["product", esc(Tt.app.chipsLens)],
+          ["top", esc(Tt.app.chipsTop)]
+        ];
     el.innerHTML = chips.map(([k, label]) => `<button type="button" class="qchip ${qs === k ? "on" : ""}" data-action="quick" data-q="${k}">${label}</button>`).join("");
   }
   function quickClick(kind) {
     const f = state.filters;
     const qEl = $("#f-q"); if (qEl) qEl.value = "";
+    if (state.view === "popular") {
+      const sortMap = { recommend: "benchmark", scoreDesc: "scoreDesc", reviews: "reviews", installs: "installs", strength: "strength" };
+      state.filters = makeFilters({ role: "benchmark", sort: sortMap[kind] || "benchmark" });
+      afterFilterChange();
+      return;
+    }
     if (kind === "all") {
       state.filters = defaultFilters();
     } else if (kind === "gap") {
-      state.filters = Object.assign(defaultFilters(), { role: "gap", sort: "opportunity" });
+      state.filters = makeFilters({ role: "gap", sort: "opportunity" });
     } else if (kind === "benchmark") {
-      state.filters = Object.assign(defaultFilters(), { role: "benchmark", sort: "benchmark" });
+      state.filters = makeFilters({ role: "benchmark", sort: "benchmark" });
     } else if (kind === "top") {
-      state.filters = Object.assign(defaultFilters(), { sort: "top" });
+      state.filters = makeFilters({ sort: "top" });
     } else if (kind === "product") {
       f.onlyProduct = !f.onlyProduct;
-      if (f.onlyProduct) { f.role = ""; if (f.sort === "rank" || f.sort === "opportunity") f.sort = "product"; }
+      if (f.onlyProduct) { f.role = []; if (f.sort === "rank" || f.sort === "opportunity") f.sort = "product"; }
       else if (f.sort === "product") f.sort = "rank";
     }
     afterFilterChange();
@@ -359,9 +419,11 @@
   function currentRuleKey() {
     const f = state.filters;
     if (f.onlyProduct) return "product";
-    if (f.role === "gap" || f.sort === "opportunity") return "gap";
-    if (f.role === "benchmark" || f.sort === "benchmark") return "benchmark";
+    if (f.sort === "opportunity") return "gap";
+    if (f.sort === "benchmark") return "benchmark";
     if (f.sort === "top") return "top";
+    if (f.role.length === 1 && f.role[0] === "gap") return "gap";
+    if (f.role.length === 1 && f.role[0] === "benchmark") return "benchmark";
     return "default";
   }
   function renderExplorerResults() {
@@ -418,7 +480,7 @@
     updateSheetUI();
   }
   function resetFilters() {
-    state.filters = defaultFilters();
+    state.filters = state.view === "popular" ? defaultPopularFilters() : defaultFilters();
     const q = $("#f-q"); if (q) q.value = "";
     afterFilterChange();
   }
@@ -441,29 +503,31 @@
     const root = $("#sheetRoot"); if (root) root.innerHTML = "";
     document.body.classList.remove("sheet-open");
   }
-  function sheetChipHtml(group, options, cur) {
+  function sheetChipHtml(group, options, cur, multi) {
+    if (multi) {
+      const arr = Array.isArray(cur) ? cur : asArr(cur);
+      const all = options[0]; const rest = options.slice(1);
+      return `<button type="button" class="pick ${arr.length === 0 ? "on" : ""}" data-action="sheetChip" data-group="${group}" data-value="" data-multi="1">${esc(all.label)}</button>` +
+        rest.map(o => `<button type="button" class="pick ${arr.includes(String(o.v)) ? "on" : ""}" data-action="sheetChip" data-group="${group}" data-value="${esc(o.v)}" data-multi="1" aria-pressed="${arr.includes(String(o.v)) ? "true" : "false"}">${esc(o.label)}</button>`).join("");
+    }
     return options.map(o => `<button type="button" class="pick ${String(cur) === String(o.v) ? "on" : ""}" data-action="sheetChip" data-group="${group}" data-value="${esc(o.v)}">${esc(o.label)}</button>`).join("");
   }
-  // Rating buckets are multi-select: "전체 평점" (v: "") is on only when nothing else is picked.
-  function sheetScoreHtml(options, sel) {
-    const list = sel || [];
-    return options.map(o => {
-      const on = o.v === "" ? list.length === 0 : list.indexOf(o.v) !== -1;
-      return `<button type="button" class="pick ${on ? "on" : ""}" data-action="sheetChip" data-group="score" data-value="${esc(o.v)}" aria-pressed="${on ? "true" : "false"}">${esc(o.label)}</button>`;
-    }).join("");
+  function multiGroupHtml(group, label, options) {
+    const Tt = T(); const arr = state.filters[group] || [];
+    const hint = arr.length ? Tt.sheet.selectedN.replace("{n}", arr.length) : Tt.sheet.multiHint;
+    return `<div class="fgroup" data-multi-group="${group}"><div class="fgroup-label"><span>${esc(label)}</span><span class="fgroup-hint${arr.length ? " on" : ""}">${esc(hint)}</span></div><div class="chip-row">${sheetChipHtml(group, options, arr, true)}</div></div>`;
   }
   function renderSheet() {
     const root = $("#sheetRoot"); if (!root) return;
     const Tt = T(); const f = state.filters;
-    const opt = (v, label, cur) => `<option value="${esc(v)}" ${String(cur) === String(v) ? "selected" : ""}>${esc(label)}</option>`;
-    const prodOpts = opt("", t("filters.anyProduct"), f.productPain) + PRODUCT_NEG_ALL.map(id => opt(id, tagLabel(id), f.productPain)).join("");
-    const monoOpts = opt("", t("filters.anyMono"), f.monoPain) + MONO_NEG.map(id => opt(id, tagLabel(id), f.monoPain)).join("");
     const genres = [{ v: "", label: t("filters.allGenre") }].concat(GENRE_ORDER.filter(g => g !== "other" || (state.meta.totals.genres || {}).other).map(g => ({ v: g, label: ggLabel(g) })));
     const langs = [{ v: "", label: t("filters.allLang") }, { v: "ko", label: t("filters.ko") }, { v: "en", label: "English" }];
     const roles = [{ v: "", label: t("sheet.typeAll") }, { v: "gap", label: t("sheet.typeGap") }, { v: "benchmark", label: t("sheet.typeBenchmark") }];
     const installs = [{ v: 0, label: t("filters.any") }, { v: 100000, label: "100K+" }, { v: 1000000, label: "1M+" }, { v: 5000000, label: "5M+" }, { v: 10000000, label: "10M+" }, { v: 50000000, label: "50M+" }];
     const reviews = [{ v: 0, label: t("filters.any") }, { v: 10000, label: t("filters.rev1e4") }, { v: 50000, label: t("filters.rev5e4") }, { v: 100000, label: t("filters.rev1e5") }, { v: 500000, label: t("filters.rev5e5") }];
-    const scores = [{ v: "", label: t("filters.anyRating") }].concat(SCORE_BUCKETS.map(b => ({ v: b.id, label: t("filters.r" + b.id) })));
+    const scores = [{ v: "", label: t("filters.anyRating") }, { v: "45plus", label: t("filters.r45plus") }, { v: "42to45", label: t("filters.r42to45") }, { v: "36to42", label: t("filters.r36to42") }, { v: "32to36", label: t("filters.r32to36") }, { v: "25to32", label: t("filters.r25to32") }];
+    const prodPains = [{ v: "", label: t("filters.anyProduct") }].concat(PRODUCT_NEG_ALL.map(id => ({ v: id, label: tagLabel(id) })));
+    const monoPains = [{ v: "", label: t("filters.anyMono") }].concat(MONO_NEG.map(id => ({ v: id, label: tagLabel(id) })));
     const sorts = [["rank", "filters.sortRank"], ["benchmark", "filters.sortBenchmark"], ["opportunity", "filters.sortOpportunity"], ["reviews", "filters.sortReviews"], ["installs", "filters.sortInstalls"], ["scoreDesc", "filters.sortScoreDesc"], ["scoreAsc", "filters.sortScoreAsc"], ["strength", "filters.sortStrength"]];
     const sortChips = sorts.map(([v, k]) => ({ v, label: t(k) }));
     root.innerHTML = `<div class="sheet-wrap">
@@ -472,15 +536,15 @@
         <div class="sheet-grab"></div>
         <div class="sheet-head"><h2>${esc(Tt.sheet.title)}</h2><button class="icon-btn" type="button" data-action="closeSheet" aria-label="${esc(Tt.labels.close)}">${ICONS.close}</button></div>
         <div class="sheet-body">
-          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.appType)}</div><div class="chip-row">${sheetChipHtml("role", roles, f.role)}</div></div>
-          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.rating)}<span class="fgroup-hint">${esc(Tt.sheet.multiHint)}</span></div><div class="chip-row">${sheetScoreHtml(scores, f.scores)}</div></div>
-          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.minReviews)}</div><div class="chip-row">${sheetChipHtml("minReviews", reviews, f.minReviews)}</div></div>
-          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.installs)}</div><div class="chip-row">${sheetChipHtml("installs", installs, f.installs)}</div></div>
-          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.sort)}</div><div class="chip-row">${sheetChipHtml("sort", sortChips, f.sort)}</div></div>
-          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.category)}</div><div class="chip-row">${sheetChipHtml("genre", genres, f.genre)}</div></div>
-          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.language)}</div><div class="chip-row">${sheetChipHtml("lang", langs, f.lang)}</div></div>
-          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.productPain)}</div><select class="fsel" id="f-prodpain" aria-label="${esc(Tt.sheet.productPain)}">${prodOpts}</select></div>
-          <div class="fgroup"><div class="fgroup-label">${esc(Tt.sheet.monoPain)}</div><select class="fsel" id="f-monopain" aria-label="${esc(Tt.sheet.monoPain)}">${monoOpts}</select></div>
+          ${multiGroupHtml("role", Tt.sheet.appType, roles)}
+          ${multiGroupHtml("score", Tt.sheet.rating, scores)}
+          <div class="fgroup"><div class="fgroup-label"><span>${esc(Tt.sheet.minReviews)}</span></div><div class="chip-row">${sheetChipHtml("minReviews", reviews, f.minReviews)}</div></div>
+          <div class="fgroup"><div class="fgroup-label"><span>${esc(Tt.sheet.installs)}</span></div><div class="chip-row">${sheetChipHtml("installs", installs, f.installs)}</div></div>
+          <div class="fgroup"><div class="fgroup-label"><span>${esc(Tt.sheet.sort)}</span></div><div class="chip-row">${sheetChipHtml("sort", sortChips, f.sort)}</div></div>
+          ${multiGroupHtml("genre", Tt.sheet.category, genres)}
+          ${multiGroupHtml("lang", Tt.sheet.language, langs)}
+          ${multiGroupHtml("productPain", Tt.sheet.productPain, prodPains)}
+          ${multiGroupHtml("monoPain", Tt.sheet.monoPain, monoPains)}
           <div class="fgroup"><label class="switch-row" for="f-saved"><span>${esc(Tt.sheet.savedOnly)}</span><input type="checkbox" id="f-saved" ${f.savedOnly ? "checked" : ""}></label></div>
         </div>
         <div class="sheet-foot">
@@ -496,17 +560,21 @@
     const f = state.filters;
     $$("#sheetRoot .pick[data-group]").forEach(b => {
       const g = b.dataset.group; const v = b.dataset.value;
-      if (g === "score") {
-        const list = f.scores || [];
-        const on = v === "" ? list.length === 0 : list.indexOf(v) !== -1;
-        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
-        return;
+      if (b.dataset.multi) {
+        const arr = Array.isArray(f[g]) ? f[g] : [];
+        const on = v === "" ? arr.length === 0 : arr.includes(v);
+        b.classList.toggle("on", on);
+        if (b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", on ? "true" : "false");
+      } else {
+        const cur = (g === "installs" || g === "minReviews") ? String(f[g] || 0) : String(f[g] == null ? "" : f[g]);
+        b.classList.toggle("on", cur === v);
       }
-      const cur = (g === "installs" || g === "minReviews") ? String(f[g] || 0) : String(f[g] == null ? "" : f[g]);
-      b.classList.toggle("on", cur === v);
     });
-    const pr = $("#f-prodpain"); if (pr) pr.value = f.productPain || "";
-    const mn = $("#f-monopain"); if (mn) mn.value = f.monoPain || "";
+    $$("#sheetRoot .fgroup[data-multi-group]").forEach(el => {
+      const g = el.dataset.multiGroup; const arr = Array.isArray(f[g]) ? f[g] : [];
+      const hint = el.querySelector(".fgroup-hint");
+      if (hint) { hint.textContent = arr.length ? T().sheet.selectedN.replace("{n}", arr.length) : T().sheet.multiHint; hint.classList.toggle("on", arr.length > 0); }
+    });
     const sv = $("#f-saved"); if (sv) sv.checked = !!f.savedOnly;
     const ap = $("#sheetApply"); if (ap) ap.textContent = T().app.nApps.replace("{n}", fmt(filteredApps().length));
   }
@@ -522,7 +590,19 @@
       }
     } else if (group === "installs" || group === "minReviews") { const v = Number(value) || 0; f[group] = f[group] === v ? 0 : v; }
     else if (group === "sort") { f.sort = value; f.sortDir = "desc"; }
-    else if (group === "role") { f.role = f.role === value ? "" : value; if (f.role === "benchmark" && f.sort === "opportunity") f.sort = "benchmark"; }
+    else if (MULTI_KEYS.includes(group)) {
+      if (value === "") f[group] = [];
+      else {
+        const arr = Array.isArray(f[group]) ? f[group].slice() : [];
+        const i = arr.indexOf(value);
+        if (i >= 0) arr.splice(i, 1); else arr.push(value);
+        f[group] = arr;
+      }
+      if (group === "role") {
+        if (f.role.length === 1 && f.role[0] === "benchmark" && f.sort === "opportunity") f.sort = "benchmark";
+        if (f.role.length === 1 && f.role[0] === "gap" && f.sort === "benchmark") f.sort = "opportunity";
+      }
+    }
     else { f[group] = String(f[group] || "") === value ? "" : value; }
     afterFilterChange();
   }
@@ -682,7 +762,7 @@
           <div class="d-stats">
             <div class="d-stat"><div class="k">${esc(Tt.labels.rating)}</div><div class="v ${ratingClass(app.score) === "hi" ? "blue" : (ratingClass(app.score) === "lo" ? "coral" : "")}">${app.score != null ? app.score.toFixed(2) : "—"}</div></div>
             <div class="d-stat"><div class="k">${esc(Tt.labels.installs)}</div><div class="v">${esc(fmtInstalls(app.installs))}</div></div>
-            <div class="d-stat"><div class="k">${roleOf(app) === "benchmark" ? esc(Tt.labels.reviewShort) : esc(Tt.labels.lowShare)}</div><div class="v ${(app.lowShare || 0) >= 0.4 && roleOf(app) !== "benchmark" ? "coral" : ""}">${roleOf(app) === "benchmark" ? esc(fmtCompact(app.ratings || 0)) : (app.lowShare != null ? pct(app.lowShare) : "—")}</div></div>
+            <div class="d-stat"><div class="k">${roleOf(app) === "benchmark" ? esc(Tt.labels.reviewStat) : esc(Tt.labels.lowShare)}</div><div class="v ${(app.lowShare || 0) >= 0.4 && roleOf(app) !== "benchmark" ? "coral" : ""}">${roleOf(app) === "benchmark" ? esc(fmtCompact(app.ratings || 0)) : (app.lowShare != null ? pct(app.lowShare) : "—")}</div></div>
             ${roleOf(app) === "benchmark"
               ? `<div class="d-stat"><div class="k">${esc(Tt.labels.benchmarkScore)}</div><div class="v blue">${(app.benchmarkScore || 0).toFixed(1)}<span class="rank-n">#${app.benchmarkRank || "—"}</span></div></div>`
               : `<div class="d-stat"><div class="k">${esc(Tt.labels.productScore)}</div><div class="v blue">${(app.productScore || 0).toFixed(3)}<span class="rank-n">#${app.productRank || "—"}</span></div></div>`}
@@ -1141,9 +1221,9 @@
     saveBookmarks();
     renderNav();
     if (state.detail) renderDetail({ keepScroll: true });
-    if (state.view === "explore" && !state.detail) renderExplorerResults();
+    if (FILTER_VIEWS.includes(state.view) && !state.detail) renderExplorerResults();
     if (state.view === "saved" && !state.detail) renderView();
-    if (state.view === "explore" && state.sheetOpen) updateSheetUI();
+    if (FILTER_VIEWS.includes(state.view) && state.sheetOpen) updateSheetUI();
   }
   function toggleCompare(id) {
     const i = state.compare.indexOf(id);
@@ -1167,8 +1247,9 @@
   }
   function jumpExplore(patch, toastKey) {
     closeDetailUI();
-    state.filters = Object.assign(defaultFilters(), patch || {});
+    state.filters = makeFilters(patch || {});
     state.view = "explore";
+    filterStore.explore = state.filters;
     if ((location.hash || "") !== "#/explore") history.pushState({ view: "explore" }, "", "#/explore");
     state.lastRoute = location.hash;
     renderChrome(); renderView(); window.scrollTo({ top: 0 });
@@ -1380,9 +1461,7 @@
     document.addEventListener("change", (e) => {
       const el = e.target; if (!el || !el.id) return;
       const f = state.filters;
-      if (el.id === "f-prodpain") { f.productPain = el.value; afterFilterChange(); }
-      else if (el.id === "f-monopain") { f.monoPain = el.value; afterFilterChange(); }
-      else if (el.id === "f-saved") { f.savedOnly = el.checked; afterFilterChange(); }
+      if (el.id === "f-saved") { f.savedOnly = el.checked; afterFilterChange(); }
       else if (el.id === "dr-tag") { if (state.detail) { state.detail.tag = el.value; state.detail.limit = 40; renderReviewList(); } }
       else if (el.id === "dr-sort") { if (state.detail) { state.detail.sort = el.value; state.detail.limit = 40; renderReviewList(); } }
     });
@@ -1405,7 +1484,7 @@
         const r = parseRoute();
         if (r.type === "app" && appById(r.id)) { openDetail(r.id, { push: false }); }
         else {
-          state.view = (r.type === "view" && VIEWS.includes(r.view)) ? r.view : "explore";
+          syncViewFilters((r.type === "view" && VIEWS.includes(r.view)) ? r.view : "explore");
           renderNav(); renderView();
         }
       })

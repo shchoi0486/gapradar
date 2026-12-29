@@ -1,9 +1,9 @@
-/data/*
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /assets/*
   Cache-Control: public, max-age=0, must-revalidate
+/data/*
+  Cache-Control: public, max-age=0, must-revalidate
 /manifest.webmanifest
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=0, must-revalidate
 /
   Cache-Control: public, max-age=0, must-revalidate
 /index.html
